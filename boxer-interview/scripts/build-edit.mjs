@@ -147,7 +147,7 @@ const buildPart = (lineNumbers) => {
   const words = [];
   let outFrame = 0;
   for (const ls of groups) {
-    const gStart = Math.round((ls[0].start - PRE) * FPS);
+    const gStart = Math.max(0, Math.round((ls[0].start - PRE) * FPS));
     const gEnd = Math.round((ls.at(-1).end + POST) * FPS);
     const shots = [];
     let cur = { speaker: ls[0].speaker, start: gStart };

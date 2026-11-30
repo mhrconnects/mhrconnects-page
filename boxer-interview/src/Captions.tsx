@@ -1,0 +1,93 @@
+import { createTikTokStyleCaptions, type TikTokPage } from "@remotion/captions";
+import { useMemo } from "react";
+import {
+  AbsoluteFill,
+  Easing,
+  interpolate,
+  Sequence,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { WORDS, type Speaker } from "./edit-data";
+import { bodyFont, COLORS } from "./fonts";
+
+const SWITCH_CAPTIONS_EVERY_MS = 1100;
+
+const speakerAt = (ms: number): Speaker =>
+  (WORDS.find((w) => w.startMs <= ms && w.endMs > ms) ?? WORDS.find((w) => w.startMs >= ms) ?? WORDS[0]).speaker;
+
+const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, speaker }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const absoluteTimeMs = page.startMs + (frame / fps) * 1000;
+  const highlight = COLORS[speaker];
+
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1260 }}>
+      <div
+        style={{
+          scale: interpolate(frame, [0, 6], [0.85, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.bezier(0.16, 1, 0.3, 1),
+          }),
+          width: 920,
+          textAlign: "center",
+          fontFamily: bodyFont,
+          fontWeight: 900,
+          fontSize: 82,
+          lineHeight: 1.1,
+          textTransform: "uppercase",
+          color: "white",
+          WebkitTextStroke: "14px black",
+          paintOrder: "stroke fill",
+          textShadow: "0 8px 24px rgba(0,0,0,0.6)",
+          whiteSpace: "pre-wrap",
+        }}
+      >
+        {page.tokens.map((token, i) => {
+          const active = token.fromMs <= absoluteTimeMs && token.toMs > absoluteTimeMs;
+          return (
+            <span
+              key={`${token.fromMs}-${i}`}
+              style={{
+                color: active ? highlight : "white",
+                display: "inline-block",
+                scale: active ? 1.08 : 1,
+              }}
+            >
+              {token.text}
+            </span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Captions: React.FC = () => {
+  const { fps } = useVideoConfig();
+  const { pages } = useMemo(
+    () => createTikTokStyleCaptions({ captions: WORDS, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }),
+    [],
+  );
+
+  return (
+    <AbsoluteFill>
+      {pages.map((page, index) => {
+        const next = pages[index + 1] ?? null;
+        const startFrame = Math.round((page.startMs / 1000) * fps);
+        const endFrame = Math.round(
+          Math.min(next ? (next.startMs / 1000) * fps : Infinity, startFrame + (SWITCH_CAPTIONS_EVERY_MS / 1000) * fps + 12),
+        );
+        const durationInFrames = endFrame - startFrame;
+        if (durationInFrames <= 0) return null;
+        return (
+          <Sequence key={index} name={`Caption ${index}`} from={startFrame} durationInFrames={durationInFrames}>
+            <CaptionPage page={page} speaker={speakerAt(page.startMs + 1)} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

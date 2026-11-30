@@ -9,6 +9,10 @@ import {
 } from "remotion";
 import { type Clip, type Speaker } from "./edit-data";
 import { bodyFont, COLORS, headlineFont } from "./fonts";
+import { SAFE, SAFE_WIDTH } from "./safe-zone";
+
+// Box covering the safe zone width; children are centred inside it.
+const safeBox = (top: number): React.CSSProperties => ({ top, left: SAFE.left, width: SAFE_WIDTH, alignItems: "center" });
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
@@ -18,12 +22,12 @@ export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 
   const { fps } = useVideoConfig();
   const out = interpolate(frame, [3.6 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 190 }}>
+    <AbsoluteFill style={safeBox(SAFE.top + 20)}>
       <Interactive.Div
         name="Hook line 1"
         style={{
           fontFamily: headlineFont,
-          fontSize: 104,
+          fontSize: 96,
           lineHeight: 1,
           color: "white",
           textTransform: "uppercase",
@@ -44,7 +48,7 @@ export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 
         style={{
           marginTop: 18,
           fontFamily: headlineFont,
-          fontSize: 104,
+          fontSize: 96,
           lineHeight: 1,
           color: COLORS.James,
           textTransform: "uppercase",
@@ -72,7 +76,7 @@ const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ n
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ top: 1080, left: 80 }}>
+    <AbsoluteFill style={{ top: 930, left: SAFE.left }}>
       <Interactive.Div
         name={`Name tag ${name}`}
         style={{
@@ -117,28 +121,9 @@ export const NameTags: React.FC<{ clips: Clip[] }> = ({ clips }) => {
   );
 };
 
-export const ProgressBar: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  return (
-    <AbsoluteFill>
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          height: 12,
-          width: `${(frame / durationInFrames) * 100}%`,
-          backgroundColor: COLORS.James,
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
 export const Brand: React.FC<{ label: string }> = ({ label }) => {
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 100 }}>
+    <AbsoluteFill style={safeBox(SAFE.top + 10)}>
       <Interactive.Div
         name="Brand"
         style={{
@@ -163,12 +148,12 @@ export const NextPart: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 230 }}>
+    <AbsoluteFill style={safeBox(SAFE.top + 110)}>
       <Interactive.Div
         name="Next part"
         style={{
           fontFamily: headlineFont,
-          fontSize: 110,
+          fontSize: 100,
           color: COLORS.James,
           textTransform: "uppercase",
           textShadow: "0 10px 40px rgba(0,0,0,0.7)",
@@ -186,3 +171,19 @@ export const NextPart: React.FC<{ text: string }> = ({ text }) => {
     </AbsoluteFill>
   );
 };
+
+// Preview-only guide showing the safe zone (off in renders).
+export const SafeZoneGuide: React.FC = () => (
+  <AbsoluteFill>
+    <div
+      style={{
+        position: "absolute",
+        top: SAFE.top,
+        left: SAFE.left,
+        width: SAFE_WIDTH,
+        height: SAFE.bottom - SAFE.top,
+        border: "6px dashed #ff3b3b",
+      }}
+    />
+  </AbsoluteFill>
+);

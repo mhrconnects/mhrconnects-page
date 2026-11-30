@@ -1,7 +1,7 @@
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
 import { PARTS } from "./edit-data";
-import { Brand, Hook, NameTags, NextPart, ProgressBar } from "./Overlays";
+import { Brand, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { SpeakerShots } from "./SpeakerShots";
 
 export type BoxerInterviewProps = {
@@ -10,9 +10,10 @@ export type BoxerInterviewProps = {
   hookLine1: string;
   hookLine2: string;
   nextPartText: string | null;
+  showSafeZone?: boolean;
 };
 
-export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hookLine1, hookLine2, nextPartText }) => {
+export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hookLine1, hookLine2, nextPartText, showSafeZone = false }) => {
   const { clips, words } = PARTS[part];
   const { fps, durationInFrames } = useVideoConfig();
   return (
@@ -38,7 +39,7 @@ export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hoo
           <NextPart text={nextPartText} />
         </Sequence>
       ) : null}
-      <ProgressBar />
+      {showSafeZone ? <SafeZoneGuide /> : null}
     </AbsoluteFill>
   );
 };

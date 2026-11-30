@@ -10,6 +10,7 @@ import {
 } from "remotion";
 import { type Speaker, type Word } from "./edit-data";
 import { bodyFont, COLORS } from "./fonts";
+import { SAFE, SAFE_WIDTH } from "./safe-zone";
 
 const SWITCH_CAPTIONS_EVERY_MS = 1100;
 
@@ -23,7 +24,7 @@ const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, s
   const highlight = COLORS[speaker];
 
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1260 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1050, left: SAFE.left, width: SAFE_WIDTH }}>
       <div
         style={{
           scale: interpolate(frame, [0, 6], [0.85, 1], {
@@ -31,11 +32,11 @@ const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, s
             extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
           }),
-          width: 920,
+          width: SAFE_WIDTH,
           textAlign: "center",
           fontFamily: bodyFont,
           fontWeight: 900,
-          fontSize: 82,
+          fontSize: 74,
           lineHeight: 1.1,
           textTransform: "uppercase",
           color: "white",

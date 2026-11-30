@@ -5,7 +5,9 @@ The MHRCONNECTS interview with James (boxer) as two vertical 9:16 parts (Part 1 
 - **Cut list** (`scripts/build-edit.mjs` → `PARTS`): which transcript lines are kept, by line number in `scripts/raw-transcript.srt`.
 - **Speaker framing**: the 1920×1080 source is cropped to 9:16 around whoever is talking. Face positions come from `scripts/faces.json` (OpenCV detections sampled at 4 fps), smoothed so the crop glides.
 - **Captions**: word-by-word, colour-coded by speaker (James gold, MHRCONNECTS blue). Clean caption text overrides live in `TEXT`.
-- **Overlays** (`src/Overlays.tsx`): per-part opening hook, James name tag, "MHRCONNECTS · PART n" badge, "Watch part 2" teaser, progress bar. Part settings live in `src/Root.tsx`.
+- **Overlays** (`src/Overlays.tsx`): per-part opening hook, James name tag, "MHRCONNECTS · PART n" badge, "Watch part 2" teaser. Part settings live in `src/Root.tsx`.
+
+- **Safe zone** (`src/safe-zone.ts`): all text stays inside the area TikTok, Reels and Shorts don't cover with their buttons and captions. Preview it with `--props='{"showSafeZone":true}'`.
 
 Descript is used only for the transcript (`raw-transcript.srt`).
 

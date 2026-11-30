@@ -8,13 +8,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { WORDS, type Speaker } from "./edit-data";
+import { type Speaker, type Word } from "./edit-data";
 import { bodyFont, COLORS } from "./fonts";
 
 const SWITCH_CAPTIONS_EVERY_MS = 1100;
 
-const speakerAt = (ms: number): Speaker =>
-  (WORDS.find((w) => w.startMs <= ms && w.endMs > ms) ?? WORDS.find((w) => w.startMs >= ms) ?? WORDS[0]).speaker;
+const speakerAt = (words: Word[], ms: number): Speaker =>
+  (words.find((w) => w.startMs <= ms && w.endMs > ms) ?? words.find((w) => w.startMs >= ms) ?? words[0]).speaker;
 
 const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, speaker }) => {
   const frame = useCurrentFrame();
@@ -65,11 +65,11 @@ const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, s
   );
 };
 
-export const Captions: React.FC = () => {
+export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const { fps } = useVideoConfig();
   const { pages } = useMemo(
-    () => createTikTokStyleCaptions({ captions: WORDS, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }),
-    [],
+    () => createTikTokStyleCaptions({ captions: words, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }),
+    [words],
   );
 
   return (
@@ -84,7 +84,7 @@ export const Captions: React.FC = () => {
         if (durationInFrames <= 0) return null;
         return (
           <Sequence key={index} name={`Caption ${index}`} from={startFrame} durationInFrames={durationInFrames}>
-            <CaptionPage page={page} speaker={speakerAt(page.startMs + 1)} />
+            <CaptionPage page={page} speaker={speakerAt(words, page.startMs + 1)} />
           </Sequence>
         );
       })}

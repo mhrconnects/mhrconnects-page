@@ -1,6 +1,6 @@
 import { Video } from "@remotion/media";
 import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { CLIPS, SRC_H, SRC_W, type Clip } from "./edit-data";
+import { SRC_H, SRC_W, type Clip } from "./edit-data";
 
 // Scale the 1920x1080 source so its height fills the 1920px-tall frame,
 // then slide it horizontally so the active speaker sits in the 1080px window.
@@ -48,10 +48,10 @@ const Shot: React.FC<{ clip: Clip }> = ({ clip }) => {
   );
 };
 
-export const SpeakerShots: React.FC = () => {
+export const SpeakerShots: React.FC<{ clips: Clip[] }> = ({ clips }) => {
   return (
     <AbsoluteFill>
-      {CLIPS.map((clip, i) => (
+      {clips.map((clip, i) => (
         <Sequence
           key={i}
           name={`${clip.speaker} @ ${(clip.trimBefore / 30).toFixed(1)}s`}

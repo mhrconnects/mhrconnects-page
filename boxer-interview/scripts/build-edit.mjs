@@ -12,29 +12,31 @@ const CROP_W = (SRC_H * 9) / 16; // 607.5px wide window in the source
 const PRE = 0.1; // seconds of air before a kept line
 const POST = 0.15; // seconds of air after a kept line
 
-// The cut: each group is a run of transcript lines played continuously.
-const GROUPS = [
-  [3, 8], // "What made you get into it?" -> bullied as a kid, boxing changed my life
-  [21, 21], // "What made you stay, though?"
-  [22, 25], // the pride
-  [27, 28], // young person watching, what advice
-  [29, 29], // jump on in
-  [31, 32], // day one is now
-  [34, 38], // just go to the gym...
-  [43, 43], // have you lost any fights?
-  [44, 45], // couple of losses
-  [74, 75], // where do you see yourself in five years?
-  [76, 76], // DAZN
-  [78, 79], // big paychecks, champion
-  [80, 83], // I just turned 18 today
-  [84, 88], // start now, don't let anybody...
-  [90, 91], // jump into it, smash it
-  [95, 99], // scared of failing
-  [100, 102], // we're all gonna be buried one day
-];
+// The cut, as two parts. Each entry is a transcript line number (scripts/raw-transcript.srt).
+// Consecutive lines play continuously; pauses longer than MAX_GAP are tightened out.
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const PARTS = {
+  // Intro -> bullied as a kid -> passion -> wanting to quit -> pride -> advice -> losses ("we keep on going")
+  Part1: [...range(1, 29), ...range(31, 41), ...range(43, 47)],
+  // Learning from losses -> advice to young people -> younger self -> five years -> 18 today -> fear of failing
+  // (skips the "link in bio" lines: he didn't have a link to give)
+  Part2: [...range(49, 54), ...range(55, 58), ...range(62, 88), ...range(90, 102)],
+};
+const MAX_GAP = 0.6;
 
 // Clean caption text (the audio keeps natural stutters; captions read cleanly).
 const TEXT = {
+  20: "But we must do it because it's what makes us men.",
+  33: "That's the most important part.",
+  41: "Just keep it going.",
+  46: "So tonight, we're hoping to keep that momentum going.",
+  62: "Just get into it.",
+  70: "Of course.",
+  71: "We always wanted to do boxing when we were younger, and we're still at it now.",
+  72: "We keep training hard, and that's all that matters.",
+  77: "We're gonna be a big fighter.",
+  101: "So what does it matter, you know?",
+  49: "I'm guessing every single time you lost in this ring, it always showed you",
   6: "I got bullied as a kid in school, and it always happened until one day I",
   22: "The pride.",
   24: "I go into that ring on the night, and I show everything I've",
@@ -131,75 +133,85 @@ const cropKeys = (who, a, b) => {
   return keys;
 };
 
-// --- build clips + captions ---------------------------------------------------
-const clips = [];
-const words = [];
-let outFrame = 0;
-for (const [a, b] of GROUPS) {
-  const ls = [];
-  for (let n = a; n <= b; n++) ls.push(line(n));
-  const gStart = Math.round((ls[0].start - PRE) * FPS);
-  const gEnd = Math.round((ls.at(-1).end + POST) * FPS);
-  // split into shots at speaker changes (cut at the midpoint of the gap)
-  const shots = [];
-  let cur = { speaker: ls[0].speaker, start: gStart };
-  for (let i = 1; i < ls.length; i++) {
-    if (ls[i].speaker !== ls[i - 1].speaker) {
-      const cut = Math.round(((ls[i - 1].end + ls[i].start) / 2) * FPS);
-      shots.push({ ...cur, end: cut });
-      cur = { speaker: ls[i].speaker, start: cut };
+// --- build clips + captions -----------------------------------------------------
+const buildPart = (lineNumbers) => {
+  // group consecutive line numbers whose gap is small
+  const groups = [];
+  for (const n of lineNumbers) {
+    const g = groups.at(-1);
+    const prev = g?.at(-1);
+    if (prev && prev.idx === n - 1 && line(n).start - prev.end <= MAX_GAP) g.push(line(n));
+    else groups.push([line(n)]);
+  }
+  const clips = [];
+  const words = [];
+  let outFrame = 0;
+  for (const ls of groups) {
+    const gStart = Math.round((ls[0].start - PRE) * FPS);
+    const gEnd = Math.round((ls.at(-1).end + POST) * FPS);
+    const shots = [];
+    let cur = { speaker: ls[0].speaker, start: gStart };
+    for (let i = 1; i < ls.length; i++) {
+      if (ls[i].speaker !== ls[i - 1].speaker) {
+        const cut = Math.round(((ls[i - 1].end + ls[i].start) / 2) * FPS);
+        shots.push({ ...cur, end: cut });
+        cur = { speaker: ls[i].speaker, start: cut };
+      }
     }
-  }
-  shots.push({ ...cur, end: gEnd });
-  for (const s of shots) {
-    clips.push({
-      from: outFrame + (s.start - gStart),
-      durationInFrames: s.end - s.start,
-      trimBefore: s.start,
-      speaker: s.speaker,
-      cropKeys: cropKeys(s.speaker, s.start / FPS, s.end / FPS),
-    });
-  }
-  // words: spread each line's duration over its words, weighted by length
-  const offsetMs = (outFrame - gStart) * (1000 / FPS);
-  for (const l of ls) {
-    const ws = l.text.split(" ").filter(Boolean);
-    const weights = ws.map((w) => w.length + 2);
-    const total = weights.reduce((x, y) => x + y, 0);
-    let t = l.start * 1000;
-    const dur = (l.end - l.start) * 1000;
-    ws.forEach((w, i) => {
-      const d = (weights[i] / total) * dur;
-      words.push({
-        text: " " + w,
-        startMs: Math.round(t + offsetMs),
-        endMs: Math.round(t + d + offsetMs),
-        timestampMs: Math.round(t + d / 2 + offsetMs),
-        confidence: null,
-        speaker: l.speaker,
-        pageBreakAfter: i === ws.length - 1 && /[.?!]$/.test(w),
+    shots.push({ ...cur, end: gEnd });
+    for (const s of shots) {
+      if (s.end - s.start <= 0) continue;
+      clips.push({
+        from: outFrame + (s.start - gStart),
+        durationInFrames: s.end - s.start,
+        trimBefore: s.start,
+        speaker: s.speaker,
+        cropKeys: cropKeys(s.speaker, s.start / FPS, s.end / FPS),
       });
-      t += d;
-    });
+    }
+    const offsetMs = (outFrame - gStart) * (1000 / FPS);
+    for (const l of ls) {
+      const ws = l.text.split(" ").filter(Boolean);
+      const weights = ws.map((w) => w.length + 2);
+      const total = weights.reduce((x, y) => x + y, 0);
+      let t = l.start * 1000;
+      const dur = (l.end - l.start) * 1000;
+      ws.forEach((w, i) => {
+        const d = (weights[i] / total) * dur;
+        words.push({
+          text: " " + w,
+          startMs: Math.round(t + offsetMs),
+          endMs: Math.round(t + d + offsetMs),
+          timestampMs: Math.round(t + d / 2 + offsetMs),
+          confidence: null,
+          speaker: l.speaker,
+          pageBreakAfter: i === ws.length - 1 && /[.?!]$/.test(w),
+        });
+        t += d;
+      });
+    }
+    outFrame += gEnd - gStart;
   }
-  outFrame += gEnd - gStart;
-}
-for (let i = 0; i < words.length - 1; i++) {
-  if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
-}
+  for (let i = 0; i < words.length - 1; i++) {
+    if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
+  }
+  return { totalFrames: outFrame, clips, words };
+};
+
+const parts = Object.fromEntries(Object.entries(PARTS).map(([k, v]) => [k, buildPart(v)]));
 
 const header = `// Generated by scripts/build-edit.mjs — do not edit by hand.\n`;
 const body = `export type Speaker = "James" | "MHRCONNECTS";
 export type Clip = { from: number; durationInFrames: number; trimBefore: number; speaker: Speaker; cropKeys: number[] };
 export type Word = { text: string; startMs: number; endMs: number; timestampMs: number; confidence: null; speaker: Speaker; pageBreakAfter: boolean };
+export type PartData = { totalFrames: number; clips: Clip[]; words: Word[] };
 export const FPS = ${FPS};
 export const SRC_W = ${SRC_W};
 export const SRC_H = ${SRC_H};
-export const TOTAL_FRAMES = ${outFrame};
-export const CLIPS: Clip[] = ${JSON.stringify(clips, null, 1)};
-export const WORDS: Word[] = ${JSON.stringify(words)};
+export const PARTS: Record<"Part1" | "Part2", PartData> = ${JSON.stringify(parts)};
 `;
 fs.writeFileSync(new URL("../src/edit-data.ts", import.meta.url), header + body);
-console.log(`clips=${clips.length} words=${words.length} duration=${(outFrame / FPS).toFixed(2)}s`);
-console.log(clips.map((c) => `${(c.from / FPS).toFixed(1)}s ${c.speaker.padEnd(11)} x=${c.cropKeys.join(',')} (${(c.durationInFrames / FPS).toFixed(1)}s, raw ${(c.trimBefore / FPS).toFixed(1)}s)`).join("\n"));
-console.log("james samples", jamesAt.length, "interviewer samples", interviewerAt.length);
+for (const [k, p] of Object.entries(parts)) {
+  const sec = p.totalFrames / FPS;
+  console.log(`${k}: ${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")} (${sec.toFixed(1)}s), ${p.clips.length} shots, ${p.words.length} words`);
+}

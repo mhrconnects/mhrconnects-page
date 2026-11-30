@@ -7,13 +7,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { CLIPS, TOTAL_FRAMES, type Speaker } from "./edit-data";
+import { type Clip, type Speaker } from "./edit-data";
 import { bodyFont, COLORS, headlineFont } from "./fonts";
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
 // Opening hook: shown over the first question so viewers know why to stay.
-export const Hook: React.FC = () => {
+export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = interpolate(frame, [3.6 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -23,7 +23,7 @@ export const Hook: React.FC = () => {
         name="Hook line 1"
         style={{
           fontFamily: headlineFont,
-          fontSize: 118,
+          fontSize: 104,
           lineHeight: 1,
           color: "white",
           textTransform: "uppercase",
@@ -37,14 +37,14 @@ export const Hook: React.FC = () => {
           }),
         }}
       >
-        Bullied as a kid.
+        {line1}
       </Interactive.Div>
       <Interactive.Div
         name="Hook line 2"
         style={{
           marginTop: 18,
           fontFamily: headlineFont,
-          fontSize: 118,
+          fontSize: 104,
           lineHeight: 1,
           color: COLORS.James,
           textTransform: "uppercase",
@@ -62,7 +62,7 @@ export const Hook: React.FC = () => {
           }),
         }}
       >
-        Now he fights.
+        {line2}
       </Interactive.Div>
     </AbsoluteFill>
   );
@@ -105,9 +105,9 @@ const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ n
 };
 
 // Name tag the first time each person is on screen.
-export const NameTags: React.FC = () => {
+export const NameTags: React.FC<{ clips: Clip[] }> = ({ clips }) => {
   const { fps } = useVideoConfig();
-  const firstJames = CLIPS.find((c) => c.speaker === "James")!;
+  const firstJames = clips.find((c) => c.speaker === "James")!;
   return (
     <>
       <Sequence name="Tag: James" from={firstJames.from + Math.round(1.6 * fps)} durationInFrames={Math.round(3 * fps)}>
@@ -119,6 +119,7 @@ export const NameTags: React.FC = () => {
 
 export const ProgressBar: React.FC = () => {
   const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill>
       <div
@@ -127,7 +128,7 @@ export const ProgressBar: React.FC = () => {
           bottom: 0,
           left: 0,
           height: 12,
-          width: `${(frame / TOTAL_FRAMES) * 100}%`,
+          width: `${(frame / durationInFrames) * 100}%`,
           backgroundColor: COLORS.James,
         }}
       />
@@ -135,7 +136,7 @@ export const ProgressBar: React.FC = () => {
   );
 };
 
-export const Brand: React.FC = () => {
+export const Brand: React.FC<{ label: string }> = ({ label }) => {
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 100 }}>
       <Interactive.Div
@@ -151,7 +152,36 @@ export const Brand: React.FC = () => {
           backgroundColor: "rgba(0,0,0,0.55)",
         }}
       >
-        MHRCONNECTS
+        MHRCONNECTS · {label}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+// "Part 2" teaser over the last seconds of Part 1.
+export const NextPart: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ alignItems: "center", top: 230 }}>
+      <Interactive.Div
+        name="Next part"
+        style={{
+          fontFamily: headlineFont,
+          fontSize: 110,
+          color: COLORS.James,
+          textTransform: "uppercase",
+          textShadow: "0 10px 40px rgba(0,0,0,0.7)",
+          opacity: interpolate(frame, [0, 0.3 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          scale: interpolate(frame, [0, 0.5 * fps], [1.3, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: ease,
+            output: "perceptual-scale",
+          }),
+        }}
+      >
+        {text}
       </Interactive.Div>
     </AbsoluteFill>
   );

@@ -1,12 +1,23 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
-import { Brand, Hook, NameTags, ProgressBar } from "./Overlays";
+import { PARTS } from "./edit-data";
+import { Brand, Hook, NameTags, NextPart, ProgressBar } from "./Overlays";
 import { SpeakerShots } from "./SpeakerShots";
 
-export const BoxerInterview: React.FC = () => {
+export type BoxerInterviewProps = {
+  part: keyof typeof PARTS;
+  label: string;
+  hookLine1: string;
+  hookLine2: string;
+  nextPartText: string | null;
+};
+
+export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hookLine1, hookLine2, nextPartText }) => {
+  const { clips, words } = PARTS[part];
+  const { fps, durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      <SpeakerShots />
+      <SpeakerShots clips={clips} />
       {/* Soft gradients so text stays readable over a bright gym background */}
       <AbsoluteFill
         style={{
@@ -15,13 +26,18 @@ export const BoxerInterview: React.FC = () => {
         }}
       />
       <Sequence name="Hook" durationInFrames={125}>
-        <Hook />
+        <Hook line1={hookLine1} line2={hookLine2} />
       </Sequence>
       <Sequence name="Brand" from={125}>
-        <Brand />
+        <Brand label={label} />
       </Sequence>
-      <NameTags />
-      <Captions />
+      <NameTags clips={clips} />
+      <Captions words={words} />
+      {nextPartText ? (
+        <Sequence name="Next part" from={durationInFrames - Math.round(2.5 * fps)}>
+          <NextPart text={nextPartText} />
+        </Sequence>
+      ) : null}
       <ProgressBar />
     </AbsoluteFill>
   );

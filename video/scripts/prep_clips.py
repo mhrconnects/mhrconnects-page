@@ -12,12 +12,22 @@ def name(s):
 done = set()
 for variant in segs.values():
     for s in variant:
+        if "freeze" in s:
+            out = os.path.join(root, "public", f"still_{s['freeze']}".replace(".", "p") + ".png")
+            if not os.path.exists(out):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["freeze"]), "-i", src,
+                                "-frames:v", "1", out], check=True)
+                print("made", os.path.basename(out))
+            continue
         out = os.path.join(root, "public", name(s))
         if out in done or os.path.exists(out):
             done.add(out); continue
         r = s["rate"]
         blend = int(r) if r >= 2 else (2 if r > 1 else 1)
         vf = []
+        if r < 1:
+            # smooth slow motion via motion interpolation
+            vf.append(f"minterpolate=fps={30 / r:g}:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
         if blend > 1:
             vf.append(f"tmix=frames={blend}:weights=1")
         if r != 1:

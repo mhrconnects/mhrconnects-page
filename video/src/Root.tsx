@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { RoyalBagel, totalFrames, FPS, VariantId } from "./Composition";
+import { SocialCut, SOCIAL_TOTAL } from "./SocialCut";
 
 const VERSIONS: { id: string; variant: VariantId }[] = [
   { id: "RoyalBagel-A-WarmCinematic", variant: "A" },
@@ -22,6 +23,14 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ variant: v.variant }}
         />
       ))}
+      <Composition
+        id="RoyalBagel-D-SocialHook"
+        component={SocialCut}
+        durationInFrames={SOCIAL_TOTAL}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

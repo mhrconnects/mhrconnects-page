@@ -11,3 +11,6 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// OffthreadVideo occasionally returned scrambled frames with parallel rendering.
+Config.setConcurrency(1);

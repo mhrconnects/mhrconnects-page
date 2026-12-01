@@ -23,7 +23,7 @@ for variant in segs.values():
         if out in done or os.path.exists(out):
             done.add(out); continue
         r = s["rate"]
-        blend = int(r) if r >= 2 else (2 if r > 1 else 1)
+        blend = min(int(r), 3) if r >= 2 else (2 if r > 1 else 1)  # cap to avoid ghosting
         vf = []
         if r < 1:
             # smooth slow motion via motion interpolation

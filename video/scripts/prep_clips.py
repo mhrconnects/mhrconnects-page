@@ -1,0 +1,30 @@
+"""Pre-render speed-ramped, motion-blended clips for every segment in src/segments.json.
+Usage: python3 scripts/prep_clips.py  (expects public/bagels.mp4)"""
+import json, os, subprocess
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+segs = json.load(open(os.path.join(root, "src", "segments.json")))
+src = os.path.join(root, "public", "bagels.mp4")
+
+def name(s):
+    return f"clip_{s['from']}_{s['to']}_{s['rate']}".replace(".", "p") + ".mp4"
+
+done = set()
+for variant in segs.values():
+    for s in variant:
+        out = os.path.join(root, "public", name(s))
+        if out in done or os.path.exists(out):
+            done.add(out); continue
+        r = s["rate"]
+        blend = int(r) if r >= 2 else (2 if r > 1 else 1)
+        vf = []
+        if blend > 1:
+            vf.append(f"tmix=frames={blend}:weights=1")
+        if r != 1:
+            vf.append(f"setpts=PTS/{r}")
+        vf += ["fps=30", "tpad=stop_mode=clone:stop_duration=1"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["from"]), "-t", str(s["to"] - s["from"]),
+                        "-i", src, "-an", "-vf", ",".join(vf), "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "18", "-pix_fmt", "yuv420p", "-g", "15", out], check=True)
+        done.add(out)
+        print("made", os.path.basename(out))

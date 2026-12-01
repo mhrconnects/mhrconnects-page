@@ -10,6 +10,17 @@ questions, filmed handheld in landscape with both people in frame. Every intervi
 with the `interview-editor/` Remotion project in this repo. Claude does the editing;
 **Descript is only used for the transcript.**
 
+## Brand
+
+- **Motto: "Real people, real talk."** Edits should feel like an honest conversation: natural
+  pacing, nothing staged, no heavy effects. Captions and copy should sound like a real person
+  talking, not marketing.
+- **Platforms: TikTok, Instagram (Reels) and YouTube only** (YouTube = the full interview as a
+  normal video, plus Shorts). Don't write captions for Snapchat, X, Facebook or Threads unless asked.
+- **TikTok has two accounts** (MHRCONNECTS main, mhrdaily). TikTok marks the same footage on
+  both as "unoriginal content" and stops recommending it, so **the same footage never goes on
+  both TikTok accounts**.
+
 ## House style (follow unless the user says otherwise)
 
 - **Format:** 1080×1920 (9:16), 30fps, H.264.
@@ -69,7 +80,6 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
    (in cloud sessions set `BROWSER_EXECUTABLE` to the preinstalled Chrome Headless Shell).
    Send the parts to the user.
 7. **Post captions:** write `interviews/<slug>/POST-CAPTIONS.md` — per part, per platform
-   (TikTok, Instagram Reels, YouTube Shorts title + description, Snapchat Spotlight, X,
-   Facebook Reels, Threads), 3–5 hashtags
+   (TikTok, Instagram Reels, YouTube title + description; Shorts title if there are clips), 3–5 hashtags
    (`#streetinterview #interview` + topic tags; never `#fyp`/`#viral`), first line hooks on a
    story/quote, one CTA, Part 1 posted first and pointing to Part 2.

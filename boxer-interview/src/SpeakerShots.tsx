@@ -24,19 +24,10 @@ const Shot: React.FC<{ clip: Clip }> = ({ clip }) => {
       <AbsoluteFill
         style={{
           // Slow push-in through each shot keeps the frame alive.
-          // Slow push-in through the shot, plus a quick punch-in on the cut.
-          scale:
-            interpolate(frame, [0, clip.durationInFrames], [1.0, 1.05], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }) *
-            (clip.punch
-              ? interpolate(frame, [0, 7], [1.08, 1], {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                })
-              : 1),
+          scale: interpolate(frame, [0, clip.durationInFrames], [1.0, 1.05], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          }),
           transformOrigin: "50% 35%",
         }}
       >

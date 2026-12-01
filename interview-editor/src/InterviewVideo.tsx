@@ -20,7 +20,13 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
 
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      <SpeakerShots clips={part.clips} slug={slug} srcWidth={interview.srcWidth} srcHeight={interview.srcHeight} />
+      <SpeakerShots
+        clips={part.clips}
+        slug={slug}
+        srcWidth={interview.srcWidth}
+        srcHeight={interview.srcHeight}
+        layout={interview.layout}
+      />
       {/* Soft gradients so text stays readable over a bright background */}
       <AbsoluteFill
         style={{

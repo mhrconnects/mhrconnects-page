@@ -15,6 +15,8 @@ export type Part = {
 };
 export type Interview = {
   slug: string;
+  // "speaker": crop follows whoever talks; "both": both people in frame, no quick cuts
+  layout: "speaker" | "both";
   // "parts": a numbered series (Part 1, Part 2…); "clips": standalone short clips
   format: "parts" | "clips";
   title: string;

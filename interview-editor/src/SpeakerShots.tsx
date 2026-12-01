@@ -46,12 +46,57 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
   );
 };
 
-export const SpeakerShots: React.FC<{ clips: Clip[]; slug: string; srcWidth: number; srcHeight: number }> = ({
-  clips,
-  slug,
-  srcWidth,
-  srcHeight,
-}) => {
+// "both" layout: a wide window (as wide as the source is tall) around the two people,
+// shown full-width in the middle of the vertical frame over a blurred copy of the shot.
+const BOTH_TOP = 420;
+const BothShot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: number }> = ({ clip, src, srcWidth, srcHeight }) => {
+  const win = Math.min(srcWidth, srcHeight);
+  const f = 1080 / win;
+  const cover = Math.max(1920 / srcHeight, 1080 / srcWidth);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "black" }}>
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Video
+          src={src}
+          trimBefore={clip.trimBefore}
+          muted
+          style={{
+            position: "absolute",
+            width: srcWidth * cover,
+            height: srcHeight * cover,
+            left: 540 - (srcWidth * cover) / 2,
+            top: 0,
+            maxWidth: "none",
+            filter: "blur(40px) brightness(0.45)",
+            scale: 1.1,
+          }}
+        />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", top: BOTH_TOP, left: 0, width: 1080, height: srcHeight * f, overflow: "hidden" }}>
+        <Video
+          src={src}
+          trimBefore={clip.trimBefore}
+          style={{
+            position: "absolute",
+            width: srcWidth * f,
+            height: srcHeight * f,
+            left: 540 - clip.cropX * f,
+            top: 0,
+            maxWidth: "none",
+          }}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const SpeakerShots: React.FC<{
+  clips: Clip[];
+  slug: string;
+  srcWidth: number;
+  srcHeight: number;
+  layout: "speaker" | "both";
+}> = ({ clips, slug, srcWidth, srcHeight, layout }) => {
   const src = staticFile(`interviews/${slug}.mp4`);
   return (
     <AbsoluteFill>
@@ -63,7 +108,11 @@ export const SpeakerShots: React.FC<{ clips: Clip[]; slug: string; srcWidth: num
           durationInFrames={clip.durationInFrames}
           premountFor={30}
         >
-          <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
+          {layout === "both" ? (
+            <BothShot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
+          ) : (
+            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
+          )}
         </Sequence>
       ))}
     </AbsoluteFill>

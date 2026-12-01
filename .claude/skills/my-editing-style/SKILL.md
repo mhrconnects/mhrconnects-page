@@ -13,20 +13,22 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
 ## House style (follow unless the user says otherwise)
 
 - **Format:** 1080×1920 (9:16), 30fps, H.264.
-- **Length — default to short standalone clips:** cut **3–6 clips of 15–45s** from each
-  interview (`"format": "clips"` in the config). Each clip must make sense on its own and
-  **open on its strongest line or question** (a cold open — it's fine to play that line again
-  later in the clip). Views on new accounts depend on people not swiping in the first 1–2s and
-  watching to the end; long videos and "Part 2"s that need Part 1 get pushed less.
-- **Long parts** (`"format": "parts"`, ~1:25–1:40 each) only when the user asks for them —
-  and **say up front** that long multi-part videos usually get fewer views than short clips
-  for a growing account, then let them decide.
+- **What Claude edits: the full video only.** The user cuts their own short clips. Edit the
+  full interview they give (`"format": "parts"`, or one part if it's short enough); only make
+  clips (`"format": "clips"`) when the user asks — e.g. after their own clips do badly.
+- **Framing: both people in frame** (`"layout": "both"`): the wide shot of host and guest sits
+  full-width in the middle of the 9:16 frame over a blurred copy of the shot. No switching
+  between speakers, no zooming in.
+- **No quick cuts:** keep natural pauses (the "both" layout keeps gaps up to 3s); only cut between
+  separate moments, and remove filler / private bits.
+- **Length:** if the user wants it split into parts, say up front that long multi-part videos
+  usually get fewer views than short ones for a growing account, then let them decide.
 - **Always flag risks before building:** if a request (length, slow opening, Part 2 that depends
   on Part 1, anything else) is likely to hurt views, say so and suggest the alternative first.
-- **Framing:** the frame follows whoever is talking (guest when the guest speaks, host when the
-  host speaks), **locked per shot — never panning**. Gentle 5% push-in during each shot.
+- **Older style** (`"layout": "speaker"`, used for the boxer interview): the 9:16 crop follows
+  whoever is talking, locked per shot. Only use it if the user asks.
 - **Cuts:** cut between transcript lines only; drop filler lines (um/uh-only lines, false starts,
-  "link in bio" promises the guest can't keep). Pauses longer than 0.6s are cut out.
+  "link in bio" promises the guest can't keep).
 - **Captions:** word-by-word, uppercase Montserrat Black with black outline; active word
   highlighted **gold for the guest, blue for the host**. Caption text is cleaned of stutters
   (`captionFixes`) even though the audio keeps them.

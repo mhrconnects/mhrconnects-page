@@ -6,9 +6,11 @@ import path from "node:path";
 import { parseSrt } from "@remotion/captions";
 
 const FPS = 30;
-const PRE = 0.1; // seconds of air before a kept line
-const POST = 0.15; // seconds of air after a kept line
-const MAX_GAP = 0.6; // pauses longer than this between kept lines are cut out
+// Cut timing per layout. "speaker": tight jump cuts. "both": natural pace, pauses kept.
+const TIMING = {
+  speaker: { pre: 0.1, post: 0.15, maxGap: 0.6 },
+  both: { pre: 0.35, post: 0.5, maxGap: 3 },
+};
 const root = path.resolve(import.meta.dirname, "..");
 
 const median = (a) => {
@@ -28,7 +30,11 @@ const buildInterview = (slug) => {
   const { captions } = parseSrt({ input: fs.readFileSync(path.join(dir, "transcript.srt"), "utf8") });
   const W = faces.width;
   const H = faces.height;
-  const CROP_W = Math.min(W, (H * 9) / 16);
+  // layout "speaker": 9:16 crop that follows whoever is talking.
+  // layout "both": both people in one wide shot, no speaker switching, no quick cuts.
+  const layout = config.layout === "both" ? "both" : "speaker";
+  const { pre: PRE, post: POST, maxGap: MAX_GAP } = { ...TIMING[layout], ...(config.maxGap ? { maxGap: config.maxGap } : {}) };
+  const CROP_W = layout === "both" ? Math.min(W, H) : Math.min(W, (H * 9) / 16);
 
   // --- transcript lines, with speaker = "host" | "guest" ---------------------------------
   const labelRe = /^([^:]{1,40}):\s*/;
@@ -120,6 +126,15 @@ const buildInterview = (slug) => {
     for (let t = a; t <= b + 1e-6; t += 0.5) ks.push(track[who][Math.min(N - 1, Math.round(t / faces.step))]);
     return Math.round(clamp(median(ks))); // locked per shot: no panning
   };
+  // Centre of the two people, for the "both" layout.
+  const pairCenter = (a, b) => {
+    const ks = [];
+    for (let t = a; t <= b + 1e-6; t += 0.5) {
+      const k = Math.min(N - 1, Math.round(t / faces.step));
+      ks.push((track.guest[k] + track.host[k]) / 2);
+    }
+    return Math.round(clamp(median(ks)));
+  };
 
   // --- parts --------------------------------------------------------------------------------
   const buildPart = (part) => {
@@ -140,7 +155,7 @@ const buildInterview = (slug) => {
       const shots = [];
       let cur = { speaker: ls[0].speaker, start: gStart };
       for (let i = 1; i < ls.length; i++) {
-        if (ls[i].speaker !== ls[i - 1].speaker) {
+        if (layout === "speaker" && ls[i].speaker !== ls[i - 1].speaker) {
           const cut = Math.round(((ls[i - 1].end + ls[i].start) / 2) * FPS);
           shots.push({ ...cur, end: cut });
           cur = { speaker: ls[i].speaker, start: cut };
@@ -155,7 +170,7 @@ const buildInterview = (slug) => {
           durationInFrames: s.end - s.start,
           trimBefore: s.start,
           speaker: s.speaker,
-          cropX: cropFor(s.speaker, s.start / FPS, s.end / FPS),
+          cropX: layout === "both" ? pairCenter(s.start / FPS, s.end / FPS) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
         });
       }
       const offsetMs = (outFrame - gStart) * (1000 / FPS);
@@ -206,7 +221,7 @@ const buildInterview = (slug) => {
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, format: config.format === "clips" ? "clips" : "parts", title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, layout, format: config.format === "clips" ? "clips" : "parts", title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

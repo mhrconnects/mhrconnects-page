@@ -1,5 +1,6 @@
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
+import { Quotes, Stickers } from "./MotionGraphics";
 import { PARTS } from "./edit-data";
 import { Brand, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { SpeakerShots } from "./SpeakerShots";
@@ -14,7 +15,7 @@ export type BoxerInterviewProps = {
 };
 
 export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hookLine1, hookLine2, nextPartText, showSafeZone = false }) => {
-  const { clips, words } = PARTS[part];
+  const { clips, words, quotes, stickers } = PARTS[part];
   const { fps, durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
@@ -33,7 +34,9 @@ export const BoxerInterview: React.FC<BoxerInterviewProps> = ({ part, label, hoo
         <Brand label={label} />
       </Sequence>
       <NameTags clips={clips} />
-      <Captions words={words} />
+      <Captions words={words} quotes={quotes} />
+      <Quotes quotes={quotes} />
+      <Stickers stickers={stickers} />
       {nextPartText ? (
         <Sequence name="Next part" from={durationInFrames - Math.round(2.5 * fps)}>
           <NextPart text={nextPartText} />

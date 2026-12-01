@@ -17,56 +17,74 @@ const safeBox = (top: number): React.CSSProperties => ({ top, left: SAFE.left, w
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
 // Opening hook: shown over the first question so viewers know why to stay.
+// Line 1 slams in word by word; line 2 lands on a highlighter bar.
 export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = interpolate(frame, [3.6 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const words1 = line1.split(" ");
+  const line2Start = words1.length * 4 + 4;
+  const slam = (start: number) => ({
+    opacity: interpolate(frame, [start, start + 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+    scale: interpolate(frame, [start, start + 6], [1.8, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: ease,
+      output: "perceptual-scale",
+    }),
+  });
   return (
     <AbsoluteFill style={safeBox(SAFE.top + 20)}>
       <Interactive.Div
-        name="Hook line 1"
+        name="Hook"
         style={{
-          fontFamily: headlineFont,
-          fontSize: 96,
-          lineHeight: 1,
-          color: "white",
-          textTransform: "uppercase",
-          textAlign: "center",
-          textShadow: "0 10px 40px rgba(0,0,0,0.7)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 14,
           opacity: out,
-          translate: interpolate(frame, [0, 0.5 * fps], ["0px -60px", "0px 0px"], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: ease,
-          }),
-        }}
-      >
-        {line1}
-      </Interactive.Div>
-      <Interactive.Div
-        name="Hook line 2"
-        style={{
-          marginTop: 18,
+          rotate: "-2deg",
           fontFamily: headlineFont,
-          fontSize: 96,
-          lineHeight: 1,
-          color: COLORS.James,
           textTransform: "uppercase",
-          textAlign: "center",
-          textShadow: "0 10px 40px rgba(0,0,0,0.7)",
-          opacity: Math.min(
-            out,
-            interpolate(frame, [0.6 * fps, 1.0 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-          ),
-          scale: interpolate(frame, [0.6 * fps, 1.1 * fps], [1.4, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: ease,
-            output: "perceptual-scale",
-          }),
+          lineHeight: 1,
+          whiteSpace: "nowrap",
         }}
       >
-        {line2}
+        <div style={{ display: "flex", gap: 20, fontSize: 92 }}>
+          {words1.map((w, i) => (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                color: "white",
+                WebkitTextStroke: "10px black",
+                paintOrder: "stroke fill",
+                textShadow: "0 10px 40px rgba(0,0,0,0.7)",
+                ...slam(i * 4),
+              }}
+            >
+              {w}
+            </span>
+          ))}
+        </div>
+        <div style={{ position: "relative", padding: "8px 24px 2px", fontSize: 96, color: "#111" }}>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundColor: COLORS.James,
+              borderRadius: 14,
+              transformOrigin: "0% 50%",
+              boxShadow: "0 12px 40px rgba(0,0,0,0.45)",
+              scale: `${interpolate(frame, [line2Start, line2Start + 8], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: ease,
+              })} 1`,
+            }}
+          />
+          <span style={{ position: "relative", display: "inline-block", ...slam(line2Start + 3) }}>{line2}</span>
+        </div>
       </Interactive.Div>
     </AbsoluteFill>
   );

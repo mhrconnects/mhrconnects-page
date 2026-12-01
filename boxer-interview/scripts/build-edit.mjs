@@ -39,7 +39,7 @@ const QUOTES = {
 const STICKERS = {
   45: "More wins than losses",
   67: "Age 30",
-  76: "5-year goal: DAZN",
+  76: "5-year goal: Zone",
   82: "18 today",
 };
 
@@ -60,7 +60,7 @@ const TEXT = {
   22: "The pride.",
   24: "I go into that ring on the night, and I show everything I've",
   43: "Have you lost in any fights or anything like that?",
-  76: "We see ourselves fighting on DAZN, the big fights.",
+  76: "We see ourselves fighting on Zone, the big fights.",
   79: "We're gonna be a champion.",
   84: "Start now.",
   86: "Don't let any negative thoughts, don't let anybody tell",

@@ -94,13 +94,13 @@ Part 2 with James, on fight night 🥊
 #streetinterview #interviews #mindset #motivation #boxing
 ```
 
-**Option C — DAZN goal**
+**Option C — 5-year goal**
 ```
-Where does a 30-year-old boxer see himself in 5 years? "Fighting on DAZN. Champion." 🏆
+Where does a 30-year-old boxer see himself in 5 years? "Fighting on Zone. Champion." 🏆
 
 Part 2/2 — do you think he'll make it? 👇
 
-#streetinterview #boxing #dazn #interview #motivation
+#streetinterview #boxing #boxer #interview #motivation
 ```
 
 *Why A:* it's your story (turning 18) plus a strong quote, which is the most shareable moment of the whole interview, and it points people back to Part 1.
@@ -123,7 +123,7 @@ Tag someone who's scared to start. 👇
 
 **Description:**
 ```
-Part 2 of my fight-night interview with James, 30. Advice for young people, his younger self, his 5-year goal (DAZN), and what to do when you're scared of failing.
+Part 2 of my fight-night interview with James, 30. Advice for young people, his younger self, his 5-year goal (fighting on Zone), and what to do when you're scared of failing.
 
 Watch Part 1 first. Subscribe for more interviews 🎤
 
@@ -141,7 +141,7 @@ Use **3–5 per post**. Hashtags mostly tell the app *what* the video is; the ca
 | Core (every interview) | Your niche | `#streetinterview` `#interview` `#interviews` `#askingstrangers` |
 | Boxing (this series) | Topic | `#boxing` `#boxinglife` `#fightnight` `#boxer` |
 | Message | Part 1 | `#motivation` `#bullying` `#mindset` |
-| Message | Part 2 | `#lifeadvice` `#motivation` `#mindset` `#dazn` |
+| Message | Part 2 | `#lifeadvice` `#motivation` `#mindset` |
 | YouTube | Shorts | `#shorts` + 2–3 from above |
 
 Skip `#fyp` / `#viral` / `#foryou` — they don't tell the app who to show it to.

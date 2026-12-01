@@ -5,8 +5,8 @@ import {
   staticFile,
   useCurrentFrame,
   Easing,
+  OffthreadVideo,
 } from "remotion";
-import { Video } from "@remotion/media";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { loadFont as loadSerif } from "@remotion/google-fonts/PlayfairDisplay";
@@ -50,7 +50,7 @@ const Clip: React.FC<{ seg: Seg; index: number }> = ({ seg, index }) => {
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${scale})` }}>
-        <Video
+        <OffthreadVideo
           src={staticFile(`seg${index}.mp4`)}
           muted
           style={{ width: "100%", height: "100%", objectFit: "cover" }}

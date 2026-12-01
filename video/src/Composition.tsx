@@ -40,7 +40,7 @@ const BODY_FRAMES = SEGMENTS.reduce((a, s) => a + segFrames(s), 0);
 export const TOTAL_FRAMES =
   BODY_FRAMES + END_CARD - TRANSITION * SEGMENTS.length;
 
-const Clip: React.FC<{ seg: Seg }> = ({ seg }) => {
+const Clip: React.FC<{ seg: Seg; index: number }> = ({ seg, index }) => {
   const frame = useCurrentFrame();
   const dur = segFrames(seg);
   const scale = interpolate(frame, [0, dur], seg.zoom, {
@@ -51,9 +51,7 @@ const Clip: React.FC<{ seg: Seg }> = ({ seg }) => {
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${scale})` }}>
         <Video
-          src={staticFile("bagels.mp4")}
-          trimBefore={Math.round(seg.from * FPS)}
-          playbackRate={seg.rate}
+          src={staticFile(`seg${index}.mp4`)}
           muted
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
@@ -78,14 +76,14 @@ const Grade: React.FC = () => {
         style={{ background: "rgba(255,160,40,0.10)", mixBlendMode: "overlay" }}
       />
       {/* film grain */}
-      <AbsoluteFill style={{ opacity: 0.16, mixBlendMode: "overlay" }}>
+      <AbsoluteFill style={{ opacity: 0.1, mixBlendMode: "overlay" }}>
         <svg width="100%" height="100%">
           <filter id="g">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.8"
               numOctaves="2"
-              seed={frame % 24}
+              seed={Math.floor(frame / 3) % 24}
             />
             <feColorMatrix type="saturate" values="0" />
           </filter>
@@ -232,7 +230,7 @@ export const RoyalBagel: React.FC = () => {
         <TransitionSeries>
           {SEGMENTS.flatMap((s, i) => [
             <TransitionSeries.Sequence key={`s${i}`} durationInFrames={segFrames(s)}>
-              <Clip seg={s} />
+              <Clip seg={s} index={i} />
             </TransitionSeries.Sequence>,
             <TransitionSeries.Transition
               key={`t${i}`}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+.env
+out
+
+# Footage and renders stay local (too large for git)
+raw/*
+!raw/.gitkeep
+references/*
+!references/.gitkeep
+!references/README.md
+exports/*
+!exports/.gitkeep
+public/interviews/

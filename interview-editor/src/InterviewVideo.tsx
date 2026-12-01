@@ -1,0 +1,49 @@
+import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { Captions } from "./Captions";
+import { INTERVIEWS } from "./interviews.generated";
+import { Quotes, Stickers } from "./MotionGraphics";
+import { Brand, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { SpeakerShots } from "./SpeakerShots";
+
+export type InterviewVideoProps = {
+  slug: string;
+  partIndex: number;
+  showSafeZone?: boolean;
+};
+
+export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex, showSafeZone = false }) => {
+  const interview = INTERVIEWS.find((i) => i.slug === slug)!;
+  const part = interview.parts[partIndex];
+  const multiPart = interview.parts.length > 1;
+  const isLast = partIndex === interview.parts.length - 1;
+  const { fps, durationInFrames } = useVideoConfig();
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "black" }}>
+      <SpeakerShots clips={part.clips} slug={slug} srcWidth={interview.srcWidth} srcHeight={interview.srcHeight} />
+      {/* Soft gradients so text stays readable over a bright background */}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)",
+        }}
+      />
+      <Sequence name="Hook" durationInFrames={125}>
+        <Hook line1={part.hook[0]} line2={part.hook[1]} animated={part.motionGraphics} />
+      </Sequence>
+      <Sequence name="Brand" from={125}>
+        <Brand label={multiPart ? `PART ${partIndex + 1}` : null} host={interview.host} />
+      </Sequence>
+      <NameTags clips={part.clips} name={interview.guest.name} role={interview.guest.role} />
+      <Captions words={part.words} quotes={part.quotes} />
+      <Quotes quotes={part.quotes} />
+      <Stickers stickers={part.stickers} />
+      {multiPart && !isLast ? (
+        <Sequence name="Next part" from={durationInFrames - Math.round(2.5 * fps)}>
+          <NextPart text={`Watch part ${partIndex + 2}`} />
+        </Sequence>
+      ) : null}
+      {showSafeZone ? <SafeZoneGuide /> : null}
+    </AbsoluteFill>
+  );
+};

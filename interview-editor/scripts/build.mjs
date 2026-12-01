@@ -1,0 +1,216 @@
+// Turn every interviews/<slug>/ (config.json + transcript.srt + faces.json) into
+// src/interviews.generated.ts, which the Remotion compositions read.
+//   node scripts/build.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { parseSrt } from "@remotion/captions";
+
+const FPS = 30;
+const PRE = 0.1; // seconds of air before a kept line
+const POST = 0.15; // seconds of air after a kept line
+const MAX_GAP = 0.6; // pauses longer than this between kept lines are cut out
+const root = path.resolve(import.meta.dirname, "..");
+
+const median = (a) => {
+  const s = [...a].sort((x, y) => x - y);
+  return s.length ? s[Math.floor(s.length / 2)] : null;
+};
+const parseLines = (spec) =>
+  spec.split(",").flatMap((r) => {
+    const [a, b] = r.trim().split("-").map(Number);
+    return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
+  });
+
+const buildInterview = (slug) => {
+  const dir = path.join(root, "interviews", slug);
+  const config = JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8"));
+  const faces = JSON.parse(fs.readFileSync(path.join(dir, "faces.json"), "utf8"));
+  const { captions } = parseSrt({ input: fs.readFileSync(path.join(dir, "transcript.srt"), "utf8") });
+  const W = faces.width;
+  const H = faces.height;
+  const CROP_W = Math.min(W, (H * 9) / 16);
+
+  // --- transcript lines, with speaker = "host" | "guest" ---------------------------------
+  const labelRe = /^([^:]{1,40}):\s*/;
+  let speaker = "host";
+  const lines = captions.map((c, i) => {
+    let text = c.text.replace(/\s+/g, " ").trim();
+    const m = text.match(labelRe);
+    if (m) {
+      speaker = m[1].trim().toLowerCase() === config.host.toLowerCase() ? "host" : "guest";
+      text = text.slice(m[0].length);
+    }
+    const n = i + 1;
+    return { idx: n, start: c.startMs / 1000, end: c.endMs / 1000, speaker, text: config.captionFixes?.[n] ?? text };
+  });
+  const line = (n) => {
+    if (!lines[n - 1]) throw new Error(`${slug}: transcript has no line ${n}`);
+    return lines[n - 1];
+  };
+
+  // --- face tracks for host and guest -----------------------------------------------------
+  const N = faces.samples.length;
+  const minSize = W * 0.07;
+  const maxGap = W * 0.34; // the two people stand within ~1/3 of the frame width of each other
+  const guestLeft = (config.guestSide ?? "left") === "left";
+  const big = faces.samples.map(({ faces: fs_ }) => fs_.filter((f) => f[2] >= minSize && f[1] < H * 0.65));
+  // Pass 1: where does the guest usually stand? Use frames with two people side by side.
+  const pairGuestX = [];
+  for (const fs_ of big) {
+    const two = [...fs_].sort((p, q) => q[2] - p[2]).slice(0, 2).sort((p, q) => p[0] - q[0]);
+    if (two.length === 2 && two[1][0] - two[0][0] > W * 0.13 && two[1][0] - two[0][0] < maxGap)
+      pairGuestX.push(guestLeft ? two[0][0] : two[1][0]);
+  }
+  const guestHome =
+    median(pairGuestX) ?? median(big.flatMap((fs_) => fs_.map((f) => f[0]))) ?? W * (guestLeft ? 0.42 : 0.62);
+  // Pass 2: guest = biggest face near their usual spot; host = a face beside the guest at a
+  // sensible distance (anything further away is someone in the background).
+  const gRaw = new Array(N).fill(null);
+  const hRaw = new Array(N).fill(null);
+  big.forEach((fs_, k) => {
+    const g = fs_.filter((f) => Math.abs(f[0] - guestHome) < W * 0.17).sort((p, q) => q[2] - p[2])[0];
+    if (g) gRaw[k] = g[0];
+    const ref = g ? g[0] : guestHome;
+    const h = fs_
+      .filter((f) => {
+        const d = guestLeft ? f[0] - ref : ref - f[0];
+        return d > W * 0.13 && d < maxGap;
+      })
+      .sort((p, q) => q[2] - p[2])[0];
+    if (h) hRaw[k] = h[0];
+  });
+  const fill = (arr, fallback) => {
+    const out = [...arr];
+    let last = -1;
+    for (let i = 0; i < N; i++) {
+      if (out[i] == null) continue;
+      if (last === -1) for (let k = 0; k < i; k++) out[k] = out[i];
+      else for (let k = last + 1; k < i; k++) out[k] = out[last] + ((out[i] - out[last]) * (k - last)) / (i - last);
+      last = i;
+    }
+    if (last === -1) return out.map(() => fallback);
+    for (let k = last + 1; k < N; k++) out[k] = out[last];
+    return out;
+  };
+  const gFilled = fill(gRaw, W * (guestLeft ? 0.42 : 0.62));
+  // host is often in profile (fewer detections): fill gaps from the local offset to the guest
+  const offs = hRaw.map((x, k) => (x == null ? null : x - gFilled[k]));
+  const globalOff = median(offs.filter((o) => o != null)) ?? W * (guestLeft ? 0.25 : -0.25);
+  const hFilled = gFilled.map((gx, k) => {
+    if (hRaw[k] != null) return hRaw[k];
+    const local = offs.slice(Math.max(0, k - 16), k + 17).filter((o) => o != null);
+    return gx + (median(local) ?? globalOff);
+  });
+  const smooth = (arr, r) =>
+    arr.map((_, i) => {
+      const w = arr.slice(Math.max(0, i - r), i + r + 1).sort((a, b) => a - b);
+      return w[Math.floor(w.length / 2)];
+    });
+  const avg = (arr, r) =>
+    arr.map((_, i) => {
+      const w = arr.slice(Math.max(0, i - r), i + r + 1);
+      return w.reduce((a, b) => a + b, 0) / w.length;
+    });
+  const track = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4) };
+  // A host in profile faces the guest: shift slightly away from the guest to leave looking room.
+  track.host = track.host.map((x, k) => x + (guestLeft ? 20 : -20));
+  const clamp = (x) => Math.min(W - CROP_W / 2, Math.max(CROP_W / 2, x));
+  const cropFor = (who, a, b) => {
+    const ks = [];
+    for (let t = a; t <= b + 1e-6; t += 0.5) ks.push(track[who][Math.min(N - 1, Math.round(t / faces.step))]);
+    return Math.round(clamp(median(ks))); // locked per shot: no panning
+  };
+
+  // --- parts --------------------------------------------------------------------------------
+  const buildPart = (part) => {
+    const groups = [];
+    for (const n of parseLines(part.lines)) {
+      const g = groups.at(-1);
+      const prev = g?.at(-1);
+      if (prev && prev.idx === n - 1 && line(n).start - prev.end <= MAX_GAP) g.push(line(n));
+      else groups.push([line(n)]);
+    }
+    const clips = [];
+    const words = [];
+    const lineTimes = {};
+    let outFrame = 0;
+    for (const ls of groups) {
+      const gStart = Math.max(0, Math.round((ls[0].start - PRE) * FPS));
+      const gEnd = Math.round((ls.at(-1).end + POST) * FPS);
+      const shots = [];
+      let cur = { speaker: ls[0].speaker, start: gStart };
+      for (let i = 1; i < ls.length; i++) {
+        if (ls[i].speaker !== ls[i - 1].speaker) {
+          const cut = Math.round(((ls[i - 1].end + ls[i].start) / 2) * FPS);
+          shots.push({ ...cur, end: cut });
+          cur = { speaker: ls[i].speaker, start: cut };
+        }
+      }
+      shots.push({ ...cur, end: gEnd });
+      for (const s of shots) {
+        if (s.end <= s.start) continue;
+        clips.push({
+          punch: !!part.motionGraphics,
+          from: outFrame + (s.start - gStart),
+          durationInFrames: s.end - s.start,
+          trimBefore: s.start,
+          speaker: s.speaker,
+          cropX: cropFor(s.speaker, s.start / FPS, s.end / FPS),
+        });
+      }
+      const offsetMs = (outFrame - gStart) * (1000 / FPS);
+      for (const l of ls) {
+        lineTimes[l.idx] = { startMs: Math.round(l.start * 1000 + offsetMs), endMs: Math.round(l.end * 1000 + offsetMs) };
+        const ws = l.text.split(" ").filter(Boolean);
+        const weights = ws.map((w) => w.length + 2);
+        const total = weights.reduce((x, y) => x + y, 0);
+        let t = l.start * 1000;
+        const dur = (l.end - l.start) * 1000;
+        ws.forEach((w, i) => {
+          const d = (weights[i] / total) * dur;
+          words.push({
+            text: " " + w,
+            startMs: Math.round(t + offsetMs),
+            endMs: Math.round(t + d + offsetMs),
+            timestampMs: Math.round(t + d / 2 + offsetMs),
+            confidence: null,
+            speaker: l.speaker,
+            pageBreakAfter: i === ws.length - 1 && /[.?!]$/.test(w),
+          });
+          t += d;
+        });
+      }
+      outFrame += gEnd - gStart;
+    }
+    for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
+    const mg = !!part.motionGraphics;
+    const quotes = mg
+      ? Object.entries(config.quotes ?? {})
+          .filter(([n]) => lineTimes[n])
+          .map(([n, l]) => ({ ...lineTimes[n], lines: l, speaker: line(Number(n)).speaker }))
+      : [];
+    const stickers = mg
+      ? Object.entries(config.stickers ?? {})
+          .filter(([n]) => lineTimes[n])
+          .map(([n, text]) => ({ startMs: lineTimes[n].startMs, text }))
+      : [];
+    return { totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+  };
+
+  const parts = config.parts.map(buildPart);
+  parts.forEach((p, i) => {
+    const sec = p.totalFrames / FPS;
+    console.log(
+      `${slug} part ${i + 1}: ${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}, ${p.clips.length} shots` +
+        (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
+    );
+  });
+  return { slug, title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+};
+
+const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));
+const all = slugs.map(buildInterview);
+fs.writeFileSync(
+  path.join(root, "src", "interviews.generated.ts"),
+  `// Generated by scripts/build.mjs — do not edit by hand.\nimport type { Interview } from "./types";\nexport const INTERVIEWS: Interview[] = ${JSON.stringify(all)};\n`,
+);

@@ -1,0 +1,56 @@
+{
+  "title": "Boxer James — fight night",
+  "raw": "IMG_2804.MOV",
+  "host": "MHRCONNECTS",
+  "guest": { "name": "James", "role": "Boxer" },
+  "guestSide": "left",
+  "parts": [
+    {
+      "lines": "1-29, 31-41, 43-47",
+      "hook": ["Bullied as a kid.", "Now he fights."],
+      "motionGraphics": false
+    },
+    {
+      "lines": "49-58, 62-88, 90-102",
+      "hook": ["His advice to me", "on my 18th birthday"],
+      "motionGraphics": true
+    }
+  ],
+  "captionFixes": {
+    "6": "I got bullied as a kid in school, and it always happened until one day I",
+    "20": "But we must do it because it's what makes us men.",
+    "22": "The pride.",
+    "24": "I go into that ring on the night, and I show everything I've",
+    "33": "That's the most important part.",
+    "41": "Just keep it going.",
+    "43": "Have you lost in any fights or anything like that?",
+    "46": "So tonight, we're hoping to keep that momentum going.",
+    "49": "I'm guessing every single time you lost in this ring, it always showed you",
+    "62": "Just get into it.",
+    "70": "Of course.",
+    "71": "We always wanted to do boxing when we were younger, and we're still at it now.",
+    "72": "We keep training hard, and that's all that matters.",
+    "76": "We see ourselves fighting on DAZN, the big fights.",
+    "77": "We're gonna be a big fighter.",
+    "79": "We're gonna be a champion.",
+    "84": "Start now.",
+    "86": "Don't let any negative thoughts, don't let anybody tell",
+    "87": "you anything different.",
+    "88": "Just go.",
+    "101": "So what does it matter, you know?"
+  },
+  "quotes": {
+    "8": ["Boxing changed", "my life"],
+    "22": ["The", "pride"],
+    "31": ["Day one", "is now"],
+    "79": ["Gonna be a", "champion"],
+    "84": ["Start", "now"],
+    "100": ["We're all gonna be", "buried one day"]
+  },
+  "stickers": {
+    "45": "More wins than losses",
+    "67": "Age 30",
+    "76": "5-year goal: DAZN",
+    "82": "18 today"
+  }
+}

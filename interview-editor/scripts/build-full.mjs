@@ -1,0 +1,140 @@
+// Build the long-form (YouTube, 16:9) edits: every interviews/<slug>/config.json with a "keep"
+// list becomes a <slug>-youtube composition. Writes src/full.generated.ts.
+//   node scripts/build-full.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { parseSrt } from "@remotion/captions";
+
+const FPS = 30;
+const PRE = 0.3;
+const POST = 0.6;
+const MAX_GAP = 3;
+const TEASER_PAD = 0.25;
+const END_CARD = 8; // seconds; room for YouTube end-screen elements
+const root = path.resolve(import.meta.dirname, "..");
+
+const parseLines = (spec) =>
+  spec.split(",").flatMap((r) => {
+    const [a, b] = r.trim().split("-").map(Number);
+    return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
+  });
+
+const build = (slug) => {
+  const dir = path.join(root, "interviews", slug);
+  const c = JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8"));
+  const { captions } = parseSrt({ input: fs.readFileSync(path.join(dir, "transcript.srt"), "utf8") });
+  let speaker = "host";
+  const lines = captions.map((cap, i) => {
+    let text = cap.text.replace(/\s+/g, " ").trim();
+    const m = text.match(/^([^:]{1,40}):\s*/);
+    if (m) {
+      speaker = m[1].trim().toLowerCase() === c.host.toLowerCase() ? "host" : "guest";
+      text = text.slice(m[0].length);
+    }
+    return { idx: i + 1, start: cap.startMs / 1000, end: cap.endMs / 1000, speaker, text: c.captionFixes?.[i + 1] ?? text };
+  });
+  const line = (n) => lines[n - 1];
+
+  // runs of kept lines (pauses up to MAX_GAP stay in)
+  const runs = [];
+  for (const n of parseLines(c.keep)) {
+    const r = runs.at(-1);
+    if (r && r.at(-1).idx === n - 1 && line(n).start - r.at(-1).end <= MAX_GAP) r.push(line(n));
+    else runs.push([line(n)]);
+  }
+
+  const segments = [];
+  const words = [];
+  const lineAt = {};
+  let out = 0; // seconds in the output timeline
+  const addSegment = (ls, s, e, kind) => {
+    const from = Math.round(out * FPS);
+    const durationInFrames = Math.round((e - s) * FPS);
+    segments.push({ kind, from, durationInFrames, trimBefore: Math.round(s * FPS) });
+    const shift = out - s;
+    for (const l of ls) {
+      if (kind === "main") lineAt[l.idx] = { startMs: Math.round((l.start + shift) * 1000), endMs: Math.round((l.end + shift) * 1000) };
+      const ws = l.text.split(" ").filter(Boolean);
+      const wts = ws.map((w) => w.length + 2);
+      const tot = wts.reduce((a, b) => a + b, 0);
+      let t = l.start;
+      ws.forEach((w, i) => {
+        const d = ((l.end - l.start) * wts[i]) / tot;
+        words.push({
+          text: " " + w,
+          startMs: Math.round((t + shift) * 1000),
+          endMs: Math.round((t + d + shift) * 1000),
+          timestampMs: null,
+          confidence: null,
+          speaker: l.speaker,
+          pageBreakAfter: i === ws.length - 1 && /[.?!]$/.test(w),
+        });
+        t += d;
+      });
+    }
+    out += durationInFrames / FPS;
+  };
+
+  // cold-open teaser
+  let teaserFrames = 0;
+  if (c.teaser) {
+    const l = line(c.teaser);
+    addSegment([l], l.start - TEASER_PAD, l.end + TEASER_PAD, "teaser");
+    teaserFrames = segments[0].durationInFrames;
+  }
+  runs.forEach((ls, i) => {
+    const s = Math.max(0, ls[0].start - PRE);
+    let e = ls.at(-1).end + POST;
+    if (runs[i + 1]) e = Math.min(e, runs[i + 1][0].start - PRE - 0.05);
+    addSegment(ls, s, e, "main");
+  });
+  for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
+  const mainEnd = Math.round(out * FPS);
+
+  const at = (n) => lineAt[n];
+  const chapters = Object.entries(c.chapters ?? {})
+    .filter(([n]) => at(n))
+    .map(([n, label]) => ({ startMs: at(n).startMs, label }));
+  const quotes = Object.entries(c.quotes ?? {})
+    .filter(([n]) => at(n))
+    .map(([n, l]) => ({ ...at(n), lines: l, speaker: line(Number(n)).speaker }));
+  const stickers = Object.entries(c.stickers ?? {})
+    .filter(([n]) => at(n))
+    .map(([n, text]) => ({ startMs: at(n).startMs, text }));
+  const firstGuest = segments.find((s) => s.kind === "main");
+  const guestLine = lines.find((l) => l.speaker === "guest" && lineAt[l.idx] && l.end - l.start > 2);
+
+  const total = mainEnd + END_CARD * FPS;
+  console.log(`${slug}-youtube: ${Math.floor(total / FPS / 60)}:${String(Math.round((total / FPS) % 60)).padStart(2, "0")} (teaser ${(teaserFrames / FPS).toFixed(1)}s, ${chapters.length} chapters)`);
+  // chapter times for the YouTube description
+  console.log(chapters.map((ch) => `${Math.floor(ch.startMs / 60000)}:${String(Math.floor((ch.startMs / 1000) % 60)).padStart(2, "0")} ${ch.label}`).join("\n"));
+  return {
+    slug,
+    source: c.source,
+    host: c.host,
+    guest: c.guest,
+    motto: c.motto ?? "Real people, real talk",
+    hook: c.hook,
+    teaserFrames,
+    mainEnd,
+    totalFrames: total,
+    nameTagMs: guestLine ? lineAt[guestLine.idx].startMs : (firstGuest.from / FPS) * 1000,
+    subscribeAt: (c.subscribeAt ?? []).map((s) => Math.round(s * FPS)),
+    segments,
+    words,
+    chapters,
+    quotes,
+    stickers,
+  };
+};
+
+const slugs = fs
+  .readdirSync(path.join(root, "interviews"))
+  .filter((d) => {
+    const f = path.join(root, "interviews", d, "config.json");
+    return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, "utf8")).keep;
+  });
+fs.writeFileSync(
+  path.join(root, "src", "full.generated.ts"),
+  `// Generated by scripts/build-full.mjs — do not edit by hand.\nimport type { FullInterview } from "./FullInterview";\nexport const FULL_INTERVIEWS: FullInterview[] = ${JSON.stringify(slugs.map(build))};\n`,
+);

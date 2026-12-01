@@ -1,6 +1,8 @@
 import { Composition, Folder } from "remotion";
 import { InterviewVideo } from "./InterviewVideo";
 import { INTERVIEWS } from "./interviews.generated";
+import { FULL_INTERVIEWS } from "./full.generated";
+import { FullInterviewVideo } from "./FullInterview";
 import { compositionId, FPS } from "./types";
 
 // One composition per part (<slug>-part1…) or clip (<slug>-clip1…).
@@ -22,6 +24,19 @@ export const RemotionRoot: React.FC = () => {
             />
           ))}
         </Folder>
+      ))}
+      {/* Long-form 16:9 versions for YouTube: <slug>-youtube */}
+      {FULL_INTERVIEWS.map((data) => (
+        <Composition
+          key={data.slug}
+          id={`${data.slug}-youtube`}
+          component={FullInterviewVideo}
+          durationInFrames={data.totalFrames}
+          fps={FPS}
+          width={1920}
+          height={1080}
+          defaultProps={{ data }}
+        />
       ))}
     </>
   );

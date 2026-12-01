@@ -1,7 +1,7 @@
 # Post captions — Boxer interview (MHRCONNECTS)
 
 Goal for both parts: **comments + follows** (to get people into Part 2 and the next interview).
-Post Part 1 first. Each platform gets its own version; don't paste one caption everywhere.
+Post Part 1 first. Each platform gets its own version (TikTok, Instagram, YouTube Shorts, Snapchat, X, Facebook, Threads); don't paste one caption everywhere.
 
 > If James has an Instagram/TikTok handle, tag him in the first line — it's the easiest extra reach you'll get.
 
@@ -129,6 +129,97 @@ Watch Part 1 first. Subscribe for more interviews 🎤
 
 #streetinterview #lifeadvice #boxing #shorts
 ```
+
+---
+
+## More platforms — Snapchat, X, Facebook, Threads
+
+### Snapchat Spotlight
+Keep it short (Spotlight shows ~160 characters). Add 2–3 #Topics.
+
+**Part 1**
+```
+Bullied as a kid… then he found boxing 🥊 Part 1
+#boxing #streetinterview #motivation
+```
+
+**Part 2**
+```
+I turned 18 and asked a boxer for life advice 🎂🥊 Part 2
+#streetinterview #lifeadvice #boxing
+```
+
+### X (Twitter)
+One strong line + the video. 1–2 hashtags max. Both parts are under X's 2:20 video limit.
+
+**Part 1**
+```
+He got bullied every day at school.
+
+Then he walked into a boxing gym and "came back a different man." 🥊
+
+Part 1 of my fight-night interview 👇 #boxing
+```
+
+**Part 2** — post as a reply to Part 1 so they stay together as a thread
+```
+Part 2: I turned 18 the day I filmed this, so I asked him for advice.
+
+"We're all gonna be buried one day… so what does it matter?" #boxing
+```
+
+### Facebook Reels
+Same audience as Instagram but older; a bit more context works. 2–3 hashtags.
+
+**Part 1**
+```
+Bullied as a kid. Now he fights. 🥊
+
+I asked James (30) what got him into boxing on fight night. "Day one is now — you might not be any good, it doesn't matter, just turn up."
+
+Part 2 coming next. Who needs to hear this? Tag them 👇
+
+#boxing #motivation #streetinterview
+```
+
+**Part 2**
+```
+I turned 18 the day I filmed this, so I asked a boxer for life advice. 🎂🥊
+
+"Start now. Don't let anybody tell you anything different."
+
+Part 2 of my interview with James — Part 1 is on my page.
+
+#lifeadvice #boxing #streetinterview
+```
+
+### Threads
+Conversational, one topic tag (Threads allows one).
+
+**Part 1**
+```
+Asked a boxer on fight night what got him into it. He said he got bullied every day at school until he started boxing — "I came back and I was a different man." 🥊
+
+What changed your life? (Part 1)
+
+#Boxing
+```
+
+**Part 2**
+```
+I turned 18 the day I filmed this, so I asked him for advice.
+
+"We're all gonna be buried one day, aren't we? So what does it matter?"
+
+Hard to argue with that. (Part 2)
+
+#Boxing
+```
+
+### Posting order (all platforms)
+1. **Day 1:** Part 1 everywhere — TikTok, Instagram Reels, YouTube Shorts, Snapchat Spotlight, Facebook Reels, X, Threads.
+2. **Day 2:** Part 2 everywhere. On X, post it as a reply to Part 1. On Instagram/Facebook, pin a "Part 2 is up" comment on Part 1.
+3. **Snapchat Spotlight:** turn off "Allow remixes" if you don't want people stitching it; keep "Show on Spotlight" on.
 
 ---
 

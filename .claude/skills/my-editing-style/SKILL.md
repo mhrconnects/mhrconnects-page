@@ -57,6 +57,7 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
    (in cloud sessions set `BROWSER_EXECUTABLE` to the preinstalled Chrome Headless Shell).
    Send the parts to the user.
 7. **Post captions:** write `interviews/<slug>/POST-CAPTIONS.md` — per part, per platform
-   (TikTok, Instagram Reels, YouTube Shorts title + description), 3–5 hashtags
+   (TikTok, Instagram Reels, YouTube Shorts title + description, Snapchat Spotlight, X,
+   Facebook Reels, Threads), 3–5 hashtags
    (`#streetinterview #interview` + topic tags; never `#fyp`/`#viral`), first line hooks on a
    story/quote, one CTA, Part 1 posted first and pointing to Part 2.

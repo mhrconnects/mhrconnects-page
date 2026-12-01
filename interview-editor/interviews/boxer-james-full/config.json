@@ -77,5 +77,15 @@
   "subscribeAt": [
     70,
     132
-  ]
+  ],
+  "thumbnail": {
+    "frameSec": 1.6,
+    "cropX": 200,
+    "cropY": 40,
+    "cropW": 960,
+    "lines": [
+      "BULLIED",
+      "NOW HE FIGHTS"
+    ]
+  }
 }

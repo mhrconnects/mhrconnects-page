@@ -36,6 +36,7 @@ export type FullInterview = {
   chapters: { startMs: number; label: string }[];
   quotes: { startMs: number; endMs: number; lines: string[]; speaker: Speaker }[];
   stickers: { startMs: number; text: string }[];
+  thumbnail: { frameSec: number; cropX: number; cropY: number; cropW: number; lines: [string, string] } | null;
 };
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);

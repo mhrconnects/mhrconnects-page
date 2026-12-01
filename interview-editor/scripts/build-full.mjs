@@ -125,6 +125,7 @@ const build = (slug) => {
     chapters,
     quotes,
     stickers,
+    thumbnail: c.thumbnail ?? null,
   };
 };
 

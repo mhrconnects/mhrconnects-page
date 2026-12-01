@@ -1,8 +1,9 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
 import { InterviewVideo } from "./InterviewVideo";
 import { INTERVIEWS } from "./interviews.generated";
 import { FULL_INTERVIEWS } from "./full.generated";
 import { FullInterviewVideo } from "./FullInterview";
+import { Thumbnail, type ThumbnailSpec } from "./Thumbnail";
 import { compositionId, FPS } from "./types";
 
 // One composition per part (<slug>-part1…) or clip (<slug>-clip1…).
@@ -36,6 +37,16 @@ export const RemotionRoot: React.FC = () => {
           width={1920}
           height={1080}
           defaultProps={{ data }}
+        />
+      ))}
+      {FULL_INTERVIEWS.filter((d) => d.thumbnail).map((data) => (
+        <Still
+          key={`${data.slug}-thumb`}
+          id={`${data.slug}-thumbnail`}
+          component={Thumbnail}
+          width={1280}
+          height={720}
+          defaultProps={{ data: data as typeof data & { thumbnail: ThumbnailSpec } }}
         />
       ))}
     </>

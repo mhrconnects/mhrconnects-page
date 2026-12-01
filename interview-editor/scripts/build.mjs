@@ -194,18 +194,19 @@ const buildInterview = (slug) => {
           .filter(([n]) => lineTimes[n])
           .map(([n, text]) => ({ startMs: lineTimes[n].startMs, text }))
       : [];
-    return { totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    return { name: part.name ?? null, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);
+  const part_name = (p) => (p.name ? ` (${p.name})` : "");
   parts.forEach((p, i) => {
     const sec = p.totalFrames / FPS;
     console.log(
-      `${slug} part ${i + 1}: ${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}, ${p.clips.length} shots` +
+      `${slug} ${config.format === "clips" ? "clip" : "part"} ${i + 1}${part_name(p)}: ${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}, ${p.clips.length} shots` +
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, format: config.format === "clips" ? "clips" : "parts", title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

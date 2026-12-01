@@ -1,0 +1,90 @@
+{
+  "title": "Boxer James \u2014 short clips",
+  "format": "clips",
+  "raw": "IMG_2804.MOV",
+  "host": "MHRCONNECTS",
+  "guest": {
+    "name": "James",
+    "role": "Boxer"
+  },
+  "guestSide": "left",
+  "parts": [
+    {
+      "name": "bullied",
+      "lines": "6-8, 10-13",
+      "hook": [
+        "Bullied every day",
+        "then he found boxing"
+      ],
+      "motionGraphics": false
+    },
+    {
+      "name": "day-one",
+      "lines": "31, 27-29, 32-41",
+      "hook": [
+        "Want to box?",
+        "Day one is now"
+      ],
+      "motionGraphics": false
+    },
+    {
+      "name": "quit",
+      "lines": "14-20, 22-25",
+      "hook": [
+        "Ever want to quit?",
+        "\"All the time\""
+      ],
+      "motionGraphics": false
+    },
+    {
+      "name": "losses",
+      "lines": "43-45, 47, 53-54",
+      "hook": [
+        "Has he ever lost?",
+        "What he does next"
+      ],
+      "motionGraphics": false
+    },
+    {
+      "name": "champion",
+      "lines": "79, 68-76, 78-79",
+      "hook": [
+        "Where will he be",
+        "in 5 years?"
+      ],
+      "motionGraphics": false
+    },
+    {
+      "name": "18th-birthday",
+      "lines": "100, 80-88, 95-102",
+      "hook": [
+        "I turned 18 today",
+        "so I asked a boxer"
+      ],
+      "motionGraphics": false
+    }
+  ],
+  "captionFixes": {
+    "6": "I got bullied as a kid in school, and it always happened until one day I",
+    "20": "But we must do it because it's what makes us men.",
+    "22": "The pride.",
+    "24": "I go into that ring on the night, and I show everything I've",
+    "33": "That's the most important part.",
+    "41": "Just keep it going.",
+    "43": "Have you lost in any fights or anything like that?",
+    "46": "So tonight, we're hoping to keep that momentum going.",
+    "49": "I'm guessing every single time you lost in this ring, it always showed you",
+    "62": "Just get into it.",
+    "70": "Of course.",
+    "71": "We always wanted to do boxing when we were younger, and we're still at it now.",
+    "72": "We keep training hard, and that's all that matters.",
+    "76": "We see ourselves fighting on Zone, the big fights.",
+    "77": "We're gonna be a big fighter.",
+    "79": "We're gonna be a champion.",
+    "84": "Start now.",
+    "86": "Don't let any negative thoughts, don't let anybody tell",
+    "87": "you anything different.",
+    "88": "Just go.",
+    "101": "So what does it matter, you know?"
+  }
+}

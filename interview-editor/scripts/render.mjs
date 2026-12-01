@@ -1,4 +1,4 @@
-// Render every part of an interview to exports/<slug>/part<N>.mp4
+// Render every part/clip of an interview to exports/<slug>/part<N>.mp4 (or clip<N>-<name>.mp4)
 //   node scripts/render.mjs <slug>
 // Set BROWSER_EXECUTABLE to use a locally installed Chrome Headless Shell.
 import { execFileSync } from "node:child_process";
@@ -14,10 +14,14 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = process.env.BROWSER_EXECUTABLE ? [`--browser-executable=${process.env.BROWSER_EXECUTABLE}`] : [];
 
 execFileSync("node", [path.join(root, "scripts", "build.mjs")], { stdio: "inherit", cwd: root });
-config.parts.forEach((_, i) => {
-  const out = path.join(outDir, `part${i + 1}.mp4`);
-  console.log(`rendering ${slug}-part${i + 1} -> ${path.relative(root, out)}`);
-  execFileSync("npx", ["remotion", "render", `${slug}-part${i + 1}`, out, "--codec=h264", "--crf=18", "--log=error", ...browser], {
+const kind = config.format === "clips" ? "clip" : "part";
+const only = process.argv[3] ? Number(process.argv[3]) : null; // optional: render just one part/clip
+config.parts.forEach((part, i) => {
+  if (only && only !== i + 1) return;
+  const out = path.join(outDir, `${kind}${i + 1}${part.name ? `-${part.name}` : ""}.mp4`);
+  console.log(`rendering ${slug}-${kind}${i + 1} -> ${path.relative(root, out)}`);
+  // crf 20 keeps files well under the 100 MB limit many apps have for sharing
+  execFileSync("npx", ["remotion", "render", `${slug}-${kind}${i + 1}`, out, "--codec=h264", "--crf=20", "--log=error", ...browser], {
     stdio: "inherit",
     cwd: root,
   });

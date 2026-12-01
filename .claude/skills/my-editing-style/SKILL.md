@@ -13,8 +13,16 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
 ## House style (follow unless the user says otherwise)
 
 - **Format:** 1080×1920 (9:16), 30fps, H.264.
-- **Length:** split the interview into **parts of ~1:25–1:40** each. Use nearly the whole
-  interview; don't cut it down to a single short. Each part ends on a strong line.
+- **Length — default to short standalone clips:** cut **3–6 clips of 15–45s** from each
+  interview (`"format": "clips"` in the config). Each clip must make sense on its own and
+  **open on its strongest line or question** (a cold open — it's fine to play that line again
+  later in the clip). Views on new accounts depend on people not swiping in the first 1–2s and
+  watching to the end; long videos and "Part 2"s that need Part 1 get pushed less.
+- **Long parts** (`"format": "parts"`, ~1:25–1:40 each) only when the user asks for them —
+  and **say up front** that long multi-part videos usually get fewer views than short clips
+  for a growing account, then let them decide.
+- **Always flag risks before building:** if a request (length, slow opening, Part 2 that depends
+  on Part 1, anything else) is likely to hurt views, say so and suggest the alternative first.
 - **Framing:** the frame follows whoever is talking (guest when the guest speaks, host when the
   host speaks), **locked per shot — never panning**. Gentle 5% push-in during each shot.
 - **Cuts:** cut between transcript lines only; drop filler lines (um/uh-only lines, false starts,
@@ -23,8 +31,8 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
   highlighted **gold for the guest, blue for the host**. Caption text is cleaned of stutters
   (`captionFixes`) even though the audio keeps them.
 - **Hook:** two lines over the first ~4s (line 2 in gold), e.g. "Bullied as a kid. / Now he fights."
-- **Branding:** "MHRCONNECTS · PART n" pill after the hook; guest name tag ("JAMES · Boxer") the
-  first time they appear; "Watch part n+1" over the last 2.5s of every part but the last.
+- **Branding:** "MHRCONNECTS" pill after the hook ("MHRCONNECTS · PART n" for parts); guest name tag
+  ("JAMES · Boxer") on their first proper shot; for parts, "Watch part n+1" over the last 2.5s.
 - **Safe zone:** all text stays inside x 90–930, y 260–1420 so TikTok / Reels / Shorts buttons
   and captions never cover it. No progress bar.
 - **Motion graphics:** **off by default.** Only turn on for a part when the user asks
@@ -45,7 +53,8 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
    `interview-editor/interviews/<slug>/transcript.srt`.
 3. **Write `interviews/<slug>/config.json`** (copy `interviews/boxer-james/config.json`):
    `raw`, `host`, `guest {name, role}`, `guestSide` (which side of frame the guest stands on),
-   `parts[]` with `lines` (transcript line ranges like `"1-29, 31-41"`) and a two-line `hook`,
+   `format` (`"clips"` or `"parts"`), `parts[]` with a `name`, `lines` (transcript line numbers in
+   play order, e.g. `"31, 27-29, 32-41"` for a cold open) and a two-line `hook` (≤ ~20 characters per line),
    `captionFixes`, and (only if motion graphics are on) `quotes` / `stickers` keyed by line.
 4. **Prepare:** `node scripts/prepare.mjs <slug>` (proxy video + face detection; needs
    `pip install "opencv-python-headless<5"`).
@@ -53,7 +62,8 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
    parts are ~1:25–1:40. Render stills with the safe-zone guide and look at them:
    `npx remotion still <slug>-part1 out.png --frame=<n> --scale=0.25 --props='{"showSafeZone":true}'`.
    Check the framing is on the right person in host and guest shots.
-6. **Render:** `node scripts/render.mjs <slug>` → `exports/<slug>/part1.mp4`, `part2.mp4`, …
+6. **Render:** `node scripts/render.mjs <slug>` → `exports/<slug>/clip1-<name>.mp4`… (or `part1.mp4`…).
+   Files stay well under 100 MB so they can be shared from a phone.
    (in cloud sessions set `BROWSER_EXECUTABLE` to the preinstalled Chrome Headless Shell).
    Send the parts to the user.
 7. **Post captions:** write `interviews/<slug>/POST-CAPTIONS.md` — per part, per platform

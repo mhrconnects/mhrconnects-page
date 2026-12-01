@@ -14,7 +14,7 @@ export type InterviewVideoProps = {
 export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex, showSafeZone = false }) => {
   const interview = INTERVIEWS.find((i) => i.slug === slug)!;
   const part = interview.parts[partIndex];
-  const multiPart = interview.parts.length > 1;
+  const multiPart = interview.format === "parts" && interview.parts.length > 1;
   const isLast = partIndex === interview.parts.length - 1;
   const { fps, durationInFrames } = useVideoConfig();
 

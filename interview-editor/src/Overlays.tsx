@@ -188,11 +188,14 @@ const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ n
 // Name tag the first time each person is on screen.
 export const NameTags: React.FC<{ clips: Clip[]; name: string; role: string }> = ({ clips, name, role }) => {
   const { fps } = useVideoConfig();
-  const firstGuest = clips.find((c) => c.speaker === "guest");
-  if (!firstGuest) return null;
+  // Show the tag on the guest's first proper shot (not a 1-second cold open), while they're on screen.
+  const shot = clips.find((c) => c.speaker === "guest" && c.durationInFrames >= 2.5 * fps);
+  if (!shot) return null;
+  const delay = Math.round(0.5 * fps);
+  const duration = Math.min(Math.round(3 * fps), shot.durationInFrames - delay);
   return (
     <>
-      <Sequence name={`Tag: ${name}`} from={firstGuest.from + Math.round(1.6 * fps)} durationInFrames={Math.round(3 * fps)}>
+      <Sequence name={`Tag: ${name}`} from={shot.from + delay} durationInFrames={duration}>
         <NameTag name={name} role={role} speaker="guest" />
       </Sequence>
     </>

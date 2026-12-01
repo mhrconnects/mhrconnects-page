@@ -4,6 +4,7 @@ export type Word = { text: string; startMs: number; endMs: number; timestampMs: 
 export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: Speaker };
 export type Sticker = { startMs: number; text: string };
 export type Part = {
+  name: string | null;
   totalFrames: number;
   hook: [string, string];
   motionGraphics: boolean;
@@ -14,6 +15,8 @@ export type Part = {
 };
 export type Interview = {
   slug: string;
+  // "parts": a numbered series (Part 1, Part 2…); "clips": standalone short clips
+  format: "parts" | "clips";
   title: string;
   host: string;
   guest: { name: string; role: string };
@@ -22,3 +25,7 @@ export type Interview = {
   parts: Part[];
 };
 export const FPS = 30;
+
+// Composition id for a part/clip, e.g. boxer-james-part1 or boxer-james-clips-clip3.
+export const compositionId = (interview: Pick<Interview, "slug" | "format">, index: number) =>
+  `${interview.slug}-${interview.format === "clips" ? "clip" : "part"}${index + 1}`;

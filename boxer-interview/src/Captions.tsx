@@ -8,7 +8,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { type Speaker, type Word } from "./edit-data";
+import { type Quote, type Speaker, type Word } from "./edit-data";
+import { QUOTE_HOLD_MS } from "./MotionGraphics";
 import { bodyFont, COLORS } from "./fonts";
 import { SAFE, SAFE_WIDTH } from "./safe-zone";
 
@@ -66,7 +67,12 @@ const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, s
   );
 };
 
-export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[]; quotes: Quote[] }> = ({ words: allWords, quotes }) => {
+  // Words covered by a kinetic quote are shown by the quote instead.
+  const words = useMemo(
+    () => allWords.filter((w) => !quotes.some((q) => w.startMs >= q.startMs - 50 && w.startMs < q.endMs + QUOTE_HOLD_MS)),
+    [allWords, quotes],
+  );
   const { fps } = useVideoConfig();
   const { pages } = useMemo(
     () => createTikTokStyleCaptions({ captions: words, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }),

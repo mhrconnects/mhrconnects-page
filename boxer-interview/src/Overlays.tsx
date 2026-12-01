@@ -18,7 +18,7 @@ const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
 // Opening hook: shown over the first question so viewers know why to stay.
 // Line 1 slams in word by word; line 2 lands on a highlighter bar.
-export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
+const AnimatedHook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = interpolate(frame, [3.6 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -89,6 +89,65 @@ export const Hook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 
     </AbsoluteFill>
   );
 };
+
+// Plain (original) hook, used when motion graphics are off.
+const PlainHook: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const out = interpolate(frame, [3.6 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={safeBox(SAFE.top + 20)}>
+      <Interactive.Div
+        name="Hook line 1"
+        style={{
+          fontFamily: headlineFont,
+          fontSize: 96,
+          lineHeight: 1,
+          color: "white",
+          textTransform: "uppercase",
+          textAlign: "center",
+          textShadow: "0 10px 40px rgba(0,0,0,0.7)",
+          opacity: out,
+          translate: interpolate(frame, [0, 0.5 * fps], ["0px -60px", "0px 0px"], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: ease,
+          }),
+        }}
+      >
+        {line1}
+      </Interactive.Div>
+      <Interactive.Div
+        name="Hook line 2"
+        style={{
+          marginTop: 18,
+          fontFamily: headlineFont,
+          fontSize: 96,
+          lineHeight: 1,
+          color: COLORS.James,
+          textTransform: "uppercase",
+          textAlign: "center",
+          textShadow: "0 10px 40px rgba(0,0,0,0.7)",
+          opacity: Math.min(
+            out,
+            interpolate(frame, [0.6 * fps, 1.0 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          ),
+          scale: interpolate(frame, [0.6 * fps, 1.1 * fps], [1.4, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: ease,
+            output: "perceptual-scale",
+          }),
+        }}
+      >
+        {line2}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+export const Hook: React.FC<{ line1: string; line2: string; animated: boolean }> = ({ animated, ...props }) =>
+  animated ? <AnimatedHook {...props} /> : <PlainHook {...props} />;
 
 const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ name, role, speaker }) => {
   const frame = useCurrentFrame();

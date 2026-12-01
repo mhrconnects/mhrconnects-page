@@ -7,7 +7,7 @@ The MHRCONNECTS interview with James (boxer) as two vertical 9:16 parts (Part 1 
 - **Captions**: word-by-word, colour-coded by speaker (James gold, MHRCONNECTS blue). Clean caption text overrides live in `TEXT`.
 - **Overlays** (`src/Overlays.tsx`): per-part opening hook, James name tag, "MHRCONNECTS · PART n" badge, "Watch part 2" teaser. Part settings live in `src/Root.tsx`.
 
-- **Motion graphics** (`src/MotionGraphics.tsx`): kinetic quote slams on the strongest lines and pop-up fact stickers — pick them in `QUOTES` / `STICKERS` in `scripts/build-edit.mjs`. Every cut gets a quick punch-in zoom.
+- **Motion graphics** (`src/MotionGraphics.tsx`): kinetic quote slams on the strongest lines and pop-up fact stickers — pick them in `QUOTES` / `STICKERS` in `scripts/build-edit.mjs`. Every cut gets a quick punch-in zoom. Switched on per part with `motionGraphics` in `src/Root.tsx` (currently Part 2 only).
 - **Safe zone** (`src/safe-zone.ts`): all text stays inside the area TikTok, Reels and Shorts don't cover with their buttons and captions. Preview it with `--props='{"showSafeZone":true}'`.
 
 Descript is used only for the transcript (`raw-transcript.srt`).

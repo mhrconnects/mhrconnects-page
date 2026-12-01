@@ -21,6 +21,7 @@ const parts: { id: string; props: BoxerInterviewProps }[] = [
       hookLine1: "His advice to me",
       hookLine2: "on my 18th birthday",
       nextPartText: null,
+      motionGraphics: true,
     },
   },
 ];

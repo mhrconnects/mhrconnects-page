@@ -17,6 +17,11 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
   talking, not marketing.
 - **Platforms: TikTok, Instagram (Reels) and YouTube only** (YouTube = the full interview as a
   normal video, plus Shorts). Don't write captions for Snapchat, X, Facebook or Threads unless asked.
+- **YouTube long-form length: aim for 8–15 minutes.** The user found a 3½-minute upload too
+  short. If one interview's footage is short, suggest combining several interviews into one
+  themed video (e.g. "I asked 5 boxers what made them start"), and remind the user to film
+  longer conversations (10–15 min, with follow-up questions) when they plan the next shoot.
+  8+ minutes also allows mid-roll ads later.
 - **TikTok has two accounts** (MHRCONNECTS main, mhrdaily). TikTok marks the same footage on
   both as "unoriginal content" and stops recommending it, so **the same footage never goes on
   both TikTok accounts**.

@@ -10,6 +10,32 @@ questions, filmed handheld in landscape with both people in frame. Every intervi
 with the `interview-editor/` Remotion project in this repo. Claude does the editing;
 **Descript is only used for the transcript.**
 
+## Learning loop (do this every time)
+
+1. **Before editing, read `rules.md`** (next to this file) and apply every rule in it.
+2. **Review in one pass.** After the first cut, ask the user to watch it and send notes with
+   timestamps (e.g. "0:12 zoom out", "1:40 cut this"). Apply all the notes together in one
+   render, not one at a time.
+3. **Save what you learn.** Add each note that is a general preference (not a one-off content
+   fix) to `rules.md` as one line. The editor gets better with every edit.
+4. **Learn a style from references.** When the user shares videos they like (their own best
+   ones, or someone else's), sample frames (ffmpeg, a few per second) plus the transcript, write
+   down pacing, caption style, text placement, cut rhythm, colours, hook style, and save it as a
+   short "Reference styles" section in this file. Ask for ~5 videos; their own 10k+ videos are the
+   best reference for what already works for them.
+5. **Check the finished file** (frames, length, size, audio) before sending it.
+
+## Other installed skills
+
+- `hyperframes`, `hyperframes-cli`, `media-use` (from HeyGen's open-source HyperFrames,
+  Apache-2.0): build videos from HTML, plus music, sound effects, voiceover and transcripts.
+  Use when the user wants animated/motion-graphics videos or sound effects. Our interview edits
+  stay in the Remotion project (`interview-editor/`). These skills say to send HyperFrames a usage
+  note — tell the user first and skip it if they say no. `media-use` sign-in/credits are the
+  user's choice; don't sign them in or spend credits without asking.
+- `yt-dlp` (pip) can download reference videos for style study, but only from hosts allowed in
+  the cloud environment.
+
 ## Brand
 
 - **Motto: "Real people, real talk."** Edits should feel like an honest conversation: natural

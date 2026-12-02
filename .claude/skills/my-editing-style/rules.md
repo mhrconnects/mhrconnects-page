@@ -1,0 +1,25 @@
+# Editing rules learned from the user's feedback
+
+Every time the user asks for a change, add one line here (what they said → the rule), then follow
+it on every future edit. Check this file at the start of every edit. Newest at the bottom.
+
+- Camera framing must stay locked per shot; a background face once made the frame drift at the
+  start of a video ("the camera isn't focusing, it's moving"). → Track only the two people; never pan.
+- The user wanted text kept clear of app buttons and captions. → Keep all text inside the safe
+  zone (src/safe-zone.ts); no progress bar.
+- Motion graphics (quote slams, stickers, punch-in zooms) only where the user asks, not by default.
+  → They asked for them on Part 2 only.
+- A 110 MB file wouldn't share from a phone. → Keep exports under 100 MB (render at crf 20, or
+  make a "-share" copy).
+- Never include phone numbers or contact-detail swaps said on camera.
+- The user cuts their own short clips for now. → Edit only the full video unless asked for clips.
+- Next videos: both people in frame the whole time, no quick cuts, natural pauses kept
+  (`"layout": "both"`).
+- A 3½-minute YouTube video was "too short". → Aim for 8–15 minutes; combine interviews if needed.
+- Canva misspelled the thumbnail's main word ("BULIED"). → Always read the words in any
+  AI-generated design before sending it.
+- The user was not told that long, two-part videos usually get fewer views. → Flag likely
+  view-killers (length, slow opening, parts that need each other) BEFORE building.
+- A spoken brand motto: "Real people, real talk."
+- Sending the user a file counts only after checking frames from the finished render, not just
+  the preview stills.

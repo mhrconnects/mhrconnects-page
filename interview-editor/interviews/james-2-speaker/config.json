@@ -20,7 +20,7 @@
       ],
       "motionGraphics": true,
       "coldOpen": true,
-      "episodeLabel": "Boxer series · Episode 2"
+      "episodeLabel": "Ringside Real Talk · EP 2"
     }
   ],
   "captionFixes": {
@@ -72,5 +72,6 @@
     "17": "6 years MMA & Muay Thai",
     "42": "Goal: Misfits"
   },
-  "brandPosition": "under-captions"
+  "brandPosition": "under-captions",
+  "series": "Ringside Real Talk"
 }

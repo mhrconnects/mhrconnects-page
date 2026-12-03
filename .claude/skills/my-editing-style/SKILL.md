@@ -36,6 +36,14 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
 - `yt-dlp` (pip) can download reference videos for style study, but only from hosts allowed in
   the cloud environment.
 
+## Series
+
+- **Ringside Real Talk**: the boxer interview series. On screen: "RINGSIDE REAL TALK · EP n" pill at
+  the top after the hook, small MHRCONNECTS under the captions. Hashtag `#RingsideRealTalk` on every
+  episode. EP 1 = boxer James (fight night, long-form on YouTube); EP 2 = James Acheson.
+- Core questions every episode: how did you get into boxing, record, biggest lesson, biggest
+  mistake, ever want to quit, where in 5 years, advice for someone starting out — plus one unique one.
+
 ## Brand
 
 - **Motto: "Real people, real talk."** Edits should feel like an honest conversation: natural

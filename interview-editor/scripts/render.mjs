@@ -25,4 +25,12 @@ config.parts.forEach((part, i) => {
     stdio: "inherit",
     cwd: root,
   });
+  // Keep files under ~95 MB so they can be shared from a phone (many apps cap at 100 MB).
+  if (fs.statSync(out).size > 95 * 1024 * 1024) {
+    const tmp = out.replace(/\.mp4$/, ".big.mp4");
+    fs.renameSync(out, tmp);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", tmp, "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "4.5M", "-bufsize", "9M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], { stdio: "inherit" });
+    fs.rmSync(tmp);
+    console.log(`  compressed to ${(fs.statSync(out).size / 1048576).toFixed(0)} MB for sharing`);
+  }
 });

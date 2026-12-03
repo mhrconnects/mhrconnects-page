@@ -85,5 +85,6 @@
     "42": "Goal: Misfits"
   },
   "brandPosition": "under-captions",
-  "series": "Ringside Real Talk"
+  "series": "Ringside Real Talk",
+  "minShot": 2.5
 }

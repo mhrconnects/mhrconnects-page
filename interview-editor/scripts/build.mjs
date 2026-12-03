@@ -173,6 +173,23 @@ const buildInterview = (slug) => {
         }
       }
       shots.push({ ...cur, end: gEnd });
+      // minShot: a shot shorter than this keeps the camera on whoever was on screen before
+      // (or after, at the start of a group), so short questions don't cause quick switches.
+      // The captions still colour the words by who is speaking.
+      if (layout === "speaker" && config.minShot) {
+        const min = config.minShot * FPS;
+        for (let i = 0; i < shots.length; i++) {
+          if (shots[i].end - shots[i].start >= min || shots.length < 2) continue;
+          const nb = i > 0 ? shots[i - 1] : shots.find((x, j) => j > i && x.end - x.start >= min) ?? shots[i + 1];
+          shots[i].speaker = nb.speaker;
+        }
+        for (let i = shots.length - 1; i > 0; i--) {
+          if (shots[i].speaker === shots[i - 1].speaker) {
+            shots[i - 1].end = shots[i].end;
+            shots.splice(i, 1);
+          }
+        }
+      }
       for (const s of shots) {
         if (s.end <= s.start) continue;
         clips.push({

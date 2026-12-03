@@ -29,3 +29,5 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - If the host asks the same question twice (or the guest repeats the same answer), cut the repeat.
 - Open on the strongest line (cold open with "COMING UP"), not on the host's first question.
 - The user asked for graphics on the James Acheson video: quote slams, fact stickers, punch-in cuts.
+- Episodes for TikTok/Instagram: split the full episode into two standalone ~60s videos (e.g. "the loss" / "the comeback"), each with its own cold open and hook; the full episode goes to YouTube. Topic clips only when asked.
+- Do not open a video on a drug/alcohol mention (reach risk); keep it in the middle instead.

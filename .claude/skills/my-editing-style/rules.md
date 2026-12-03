@@ -31,4 +31,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - The user asked for graphics on the James Acheson video: quote slams, fact stickers, punch-in cuts.
 - Episodes for TikTok/Instagram: split the full episode into two standalone ~60s videos (e.g. "the loss" / "the comeback"), each with its own cold open and hook; the full episode goes to YouTube. Topic clips only when asked.
 - Do not open a video on a drug/alcohol mention (reach risk); keep it in the middle instead.
-- Too many camera switches felt busy ("too much extra camera shots"). → Shot-by-shot edits use minShot 2.5s: short questions stay on the guest (captions still blue), and each person keeps one framing for the whole video.
+- Too many camera switches felt busy ("too much extra camera shots"). → Shot-by-shot edits use minShot 2.5s: short questions stay on the guest (captions still blue), Framing still follows each person per shot (locking one framing per person looked "off"; keep lockCrops off).

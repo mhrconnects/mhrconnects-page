@@ -229,9 +229,9 @@ const buildInterview = (slug) => {
       if (gi === 0 && part.coldOpen) teaserFrames = outFrame;
     }
     for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
-    // minShot also steadies the framing: one crop per person for the whole video, so cuts
-    // between moments of the same person don't jump to a slightly different frame.
-    if (layout === "speaker" && config.minShot) {
+    // lockCrops (off by default): one crop per person for the whole video. Only for footage where
+    // nobody moves; it misframes people who shift around, so per-shot framing is the default.
+    if (layout === "speaker" && config.lockCrops) {
       for (const who of ["guest", "host"]) {
         const mine = clips.filter((c) => c.speaker === who);
         if (!mine.length) continue;

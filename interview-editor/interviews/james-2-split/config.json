@@ -12,8 +12,8 @@
   "format": "clips",
   "parts": [
     {
-      "name": "the-loss",
-      "lines": "23-24, 1-4, 11, 13-14, 19-22, 26-31, 34-38",
+      "name": "half-1",
+      "lines": "23-24, 1-14, 19-31",
       "coldOpen": true,
       "hook": [
         "Just lost his fight",
@@ -23,8 +23,8 @@
       "episodeLabel": "Ringside Real Talk · EP 2"
     },
     {
-      "name": "the-comeback",
-      "lines": "54-57, 1-4, 17, 40-57",
+      "name": "half-2",
+      "lines": "54-57, 34-57",
       "coldOpen": true,
       "hook": [
         "He lost his fight",

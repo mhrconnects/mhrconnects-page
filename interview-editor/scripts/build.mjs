@@ -229,6 +229,21 @@ const buildInterview = (slug) => {
       if (gi === 0 && part.coldOpen) teaserFrames = outFrame;
     }
     for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
+    // minShot also steadies the framing: one crop per person for the whole video, so cuts
+    // between moments of the same person don't jump to a slightly different frame.
+    if (layout === "speaker" && config.minShot) {
+      for (const who of ["guest", "host"]) {
+        const mine = clips.filter((c) => c.speaker === who);
+        if (!mine.length) continue;
+        const mx = median(mine.map((c) => c.cropX));
+        const ys = mine.map((c) => c.cropY).filter((y) => y != null);
+        const my = ys.length ? median(ys) : null;
+        for (const c of mine) {
+          c.cropX = mx;
+          if (c.cropY != null) c.cropY = my;
+        }
+      }
+    }
     const mg = !!part.motionGraphics;
     const quotes = mg
       ? Object.entries(config.quotes ?? {})

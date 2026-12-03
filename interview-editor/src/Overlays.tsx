@@ -7,7 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { type Clip, type Speaker } from "./types";
+import { type Speaker } from "./types";
 import { bodyFont, COLORS, headlineFont } from "./fonts";
 import { SAFE, SAFE_WIDTH } from "./safe-zone";
 
@@ -186,19 +186,13 @@ const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ n
 };
 
 // Name tag the first time each person is on screen.
-export const NameTags: React.FC<{ clips: Clip[]; name: string; role: string }> = ({ clips, name, role }) => {
+export const NameTags: React.FC<{ from: number | null; name: string; role: string }> = ({ from, name, role }) => {
   const { fps } = useVideoConfig();
-  // Show the tag on the guest's first proper shot (not a 1-second cold open), while they're on screen.
-  const shot = clips.find((c) => c.speaker === "guest" && c.durationInFrames >= 2.5 * fps);
-  if (!shot) return null;
-  const delay = Math.round(0.5 * fps);
-  const duration = Math.min(Math.round(3 * fps), shot.durationInFrames - delay);
+  if (from == null) return null;
   return (
-    <>
-      <Sequence name={`Tag: ${name}`} from={shot.from + delay} durationInFrames={duration}>
-        <NameTag name={name} role={role} speaker="guest" />
-      </Sequence>
-    </>
+    <Sequence name={`Tag: ${name}`} from={from + Math.round(0.3 * fps)} durationInFrames={Math.round(3 * fps)}>
+      <NameTag name={name} role={role} speaker="guest" />
+    </Sequence>
   );
 };
 

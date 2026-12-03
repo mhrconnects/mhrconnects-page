@@ -1,0 +1,48 @@
+{
+  "title": "James Acheson \u2014 first fight (both)",
+  "raw": "james-2.MOV",
+  "host": "MHRCONNECTS",
+  "guest": {
+    "name": "James",
+    "role": "Boxer"
+  },
+  "guestSide": "left",
+  "layout": "both",
+  "maxGap": 3,
+  "format": "parts",
+  "parts": [
+    {
+      "name": "both",
+      "lines": "1-57",
+      "hook": [
+        "Just lost his fight",
+        "What he learned"
+      ],
+      "motionGraphics": false
+    }
+  ],
+  "captionFixes": {
+    "1": "Who am I here with today?",
+    "4": "Right now? Just turned twenty yesterday.",
+    "9": "My records?",
+    "11": "This is my first proper boxing match.",
+    "12": "I've only ever had a boxing match on a live stream before.",
+    "17": "But I've been doing MMA and Muay Thai for the last six years, seven years.",
+    "21": "Keep your head high.",
+    "22": "I came into the fight, I wasn't nervous.",
+    "26": "And what's the biggest mistake you made in boxing",
+    "27": "that you wish you didn't?",
+    "31": "You just lost a match right now, yeah?",
+    "34": "And when you were fighting him, how",
+    "35": "did you analyse the opponent?",
+    "36": "That's the problem.",
+    "37": "I didn't analyse the opponent",
+    "38": "too much as it was a one-minute round, and it was quite intense.",
+    "44": "Just go one step at a time, honestly.",
+    "46": "Stop smoking weed, stop drinking.",
+    "47": "Try to keep it as low as possible, really.",
+    "49": "confidence and ability to just jump in the ring and be really",
+    "52": "I was prepared to win."
+  },
+  "hostLabel": "Speaker"
+}

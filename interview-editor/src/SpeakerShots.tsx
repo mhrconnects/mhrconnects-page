@@ -5,8 +5,18 @@ import type { Clip } from "./types";
 
 // Scale the source so its height fills the 1920px-tall frame, then slide it
 // horizontally so the active speaker sits in the middle of the 1080px window.
-const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: number }> = ({ clip, src, srcWidth, srcHeight }) => {
-  const scale = Math.max(1920 / srcHeight, 1080 / srcWidth);
+const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: number; still?: boolean }> = ({
+  clip,
+  src,
+  srcWidth,
+  srcHeight,
+  still = false,
+}) => {
+  const zoom = clip.zoom ?? 1;
+  const scale = Math.max(1920 / srcHeight, 1080 / srcWidth) * zoom;
+  // Zoomed shots: put the speaker's face 40% down, between the hook and the captions.
+  const top =
+    zoom > 1 && clip.cropY != null ? Math.min(0, Math.max(1920 - srcHeight * scale, 1920 * 0.4 - clip.cropY * scale)) : 0;
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "black" }}>
@@ -15,7 +25,7 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
           // Slow push-in through each shot keeps the frame alive.
           // Slow push-in through the shot, plus a quick punch-in on the cut.
           scale:
-            interpolate(frame, [0, clip.durationInFrames], [1.0, 1.05], {
+            interpolate(frame, [0, clip.durationInFrames], [1.0, still ? 1.0 : 1.05], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }) *
@@ -36,8 +46,8 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
             position: "absolute",
             width: srcWidth * scale,
             height: srcHeight * scale,
-            left: 540 - clip.cropX * scale,
-            top: 0,
+            left: Math.min(0, Math.max(1080 - srcWidth * scale, 540 - clip.cropX * scale)),
+            top,
             maxWidth: "none",
           }}
         />
@@ -108,7 +118,9 @@ export const SpeakerShots: React.FC<{
           durationInFrames={clip.durationInFrames}
           premountFor={30}
         >
-          {layout === "both" ? (
+          {layout === "both" && srcHeight > srcWidth ? (
+            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} still />
+          ) : layout === "both" ? (
             <BothShot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
           ) : (
             <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />

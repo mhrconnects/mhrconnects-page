@@ -34,7 +34,9 @@ const buildInterview = (slug) => {
   // layout "both": both people in one wide shot, no speaker switching, no quick cuts.
   const layout = config.layout === "both" ? "both" : "speaker";
   const { pre: PRE, post: POST, maxGap: MAX_GAP } = { ...TIMING[layout], ...(config.maxGap ? { maxGap: config.maxGap } : {}) };
-  const CROP_W = layout === "both" ? Math.min(W, H) : Math.min(W, (H * 9) / 16);
+  const vertical = H > W;
+  const zoom = layout === "speaker" && vertical ? (config.speakerZoom ?? 1.8) : 1;
+  const CROP_W = layout === "both" ? (vertical ? W : Math.min(W, H)) : Math.min(W, (H * 9) / 16) / zoom;
 
   // --- transcript lines, with speaker = "host" | "guest" ---------------------------------
   const labelRe = /^([^:]{1,40}):\s*/;
@@ -43,7 +45,7 @@ const buildInterview = (slug) => {
     let text = c.text.replace(/\s+/g, " ").trim();
     const m = text.match(labelRe);
     if (m) {
-      speaker = m[1].trim().toLowerCase() === config.host.toLowerCase() ? "host" : "guest";
+      speaker = m[1].trim().toLowerCase() === (config.hostLabel ?? config.host).toLowerCase() ? "host" : "guest";
       text = text.slice(m[0].length);
     }
     const n = i + 1;
@@ -57,7 +59,7 @@ const buildInterview = (slug) => {
   // --- face tracks for host and guest -----------------------------------------------------
   const N = faces.samples.length;
   const minSize = W * 0.07;
-  const maxGap = W * 0.34; // the two people stand within ~1/3 of the frame width of each other
+  const maxGap = W * (vertical ? 0.7 : 0.34); // how far apart the two people can stand
   const guestLeft = (config.guestSide ?? "left") === "left";
   const big = faces.samples.map(({ faces: fs_ }) => fs_.filter((f) => f[2] >= minSize && f[1] < H * 0.65));
   // Pass 1: where does the guest usually stand? Use frames with two people side by side.
@@ -73,9 +75,11 @@ const buildInterview = (slug) => {
   // sensible distance (anything further away is someone in the background).
   const gRaw = new Array(N).fill(null);
   const hRaw = new Array(N).fill(null);
+  const gY = [];
+  const hY = [];
   big.forEach((fs_, k) => {
     const g = fs_.filter((f) => Math.abs(f[0] - guestHome) < W * 0.17).sort((p, q) => q[2] - p[2])[0];
-    if (g) gRaw[k] = g[0];
+    if (g) { gRaw[k] = g[0]; gY.push({ t: faces.samples[k].t, y: g[1] }); }
     const ref = g ? g[0] : guestHome;
     const h = fs_
       .filter((f) => {
@@ -83,7 +87,7 @@ const buildInterview = (slug) => {
         return d > W * 0.13 && d < maxGap;
       })
       .sort((p, q) => q[2] - p[2])[0];
-    if (h) hRaw[k] = h[0];
+    if (h) { hRaw[k] = h[0]; hY.push({ t: faces.samples[k].t, y: h[1] }); }
   });
   const fill = (arr, fallback) => {
     const out = [...arr];
@@ -125,6 +129,11 @@ const buildInterview = (slug) => {
     const ks = [];
     for (let t = a; t <= b + 1e-6; t += 0.5) ks.push(track[who][Math.min(N - 1, Math.round(t / faces.step))]);
     return Math.round(clamp(median(ks))); // locked per shot: no panning
+  };
+  // Face height for zoomed shots: median face y near the shot, else over the whole video.
+  const cropYFor = (who, a, b) => {
+    const ys = who === "guest" ? gY : hY;
+    return Math.round(median(ys.filter((p) => p.t >= a - 1 && p.t <= b + 1).map((p) => p.y)) ?? median(ys.map((p) => p.y)) ?? H * 0.3);
   };
   // Centre of the two people, for the "both" layout.
   const pairCenter = (a, b) => {
@@ -170,7 +179,9 @@ const buildInterview = (slug) => {
           durationInFrames: s.end - s.start,
           trimBefore: s.start,
           speaker: s.speaker,
-          cropX: layout === "both" ? pairCenter(s.start / FPS, s.end / FPS) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
+          cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
+          zoom,
+          cropY: zoom > 1 ? cropYFor(s.speaker, s.start / FPS, s.end / FPS) : null,
         });
       }
       const offsetMs = (outFrame - gStart) * (1000 / FPS);
@@ -209,7 +220,10 @@ const buildInterview = (slug) => {
           .filter(([n]) => lineTimes[n])
           .map(([n, text]) => ({ startMs: lineTimes[n].startMs, text }))
       : [];
-    return { name: part.name ?? null, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    // Name tag: when the guest first talks for 2s+ (works with one continuous shot too).
+    const firstGuestLine = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.endMs - t.startMs >= 2000);
+    const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
+    return { name: part.name ?? null, nameTagFrom, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);
@@ -221,7 +235,7 @@ const buildInterview = (slug) => {
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, layout, format: config.format === "clips" ? "clips" : "parts", title: config.title, host: config.host, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, layout, host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

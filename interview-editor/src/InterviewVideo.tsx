@@ -40,7 +40,7 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
       <Sequence name="Brand" from={125}>
         <Brand label={multiPart ? `PART ${partIndex + 1}` : null} host={interview.host} />
       </Sequence>
-      <NameTags clips={part.clips} name={interview.guest.name} role={interview.guest.role} />
+      <NameTags from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />
       <Captions words={part.words} quotes={part.quotes} />
       <Quotes quotes={part.quotes} />
       <Stickers stickers={part.stickers} />

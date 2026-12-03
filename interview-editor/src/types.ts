@@ -1,10 +1,21 @@
 export type Speaker = "host" | "guest";
-export type Clip = { punch: boolean; from: number; durationInFrames: number; trimBefore: number; speaker: Speaker; cropX: number };
+export type Clip = {
+  punch: boolean;
+  from: number;
+  durationInFrames: number;
+  trimBefore: number;
+  speaker: Speaker;
+  cropX: number;
+  // zoom > 1: punch in on the speaker (portrait footage); cropY = their face height in the source
+  zoom?: number;
+  cropY?: number | null;
+};
 export type Word = { text: string; startMs: number; endMs: number; timestampMs: number; confidence: null; speaker: Speaker; pageBreakAfter: boolean };
 export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: Speaker };
 export type Sticker = { startMs: number; text: string };
 export type Part = {
   name: string | null;
+  nameTagFrom: number | null;
   totalFrames: number;
   hook: [string, string];
   motionGraphics: boolean;

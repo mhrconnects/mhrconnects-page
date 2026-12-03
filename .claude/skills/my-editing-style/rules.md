@@ -23,3 +23,6 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - A spoken brand motto: "Real people, real talk."
 - Sending the user a file counts only after checking frames from the finished render, not just
   the preview stills.
+- Portrait (upright) footage: "both" = the full frame as filmed; "speaker" = zoom ~1.8x on whoever is
+  talking, face 40% down the frame so it clears the hook and captions.
+- Descript labels the host "Speaker"; keep that as hostLabel and show MHRCONNECTS on screen.

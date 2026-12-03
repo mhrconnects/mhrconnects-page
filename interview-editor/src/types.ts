@@ -15,6 +15,8 @@ export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: 
 export type Sticker = { startMs: number; text: string };
 export type Part = {
   name: string | null;
+  // e.g. "Episode 2": shown in the top pill after the hook
+  episodeLabel: string | null;
   nameTagFrom: number | null;
   // frames of cold-open teaser at the start (0 = none)
   teaserFrames: number;
@@ -30,6 +32,8 @@ export type Interview = {
   slug: string;
   // "speaker": crop follows whoever talks; "both": both people in frame, no quick cuts
   layout: "speaker" | "both";
+  // "top": MHRCONNECTS pill at the top; "under-captions": small, under the captions
+  brandPosition: "top" | "under-captions";
   // "parts": a numbered series (Part 1, Part 2…); "clips": standalone short clips
   format: "parts" | "clips";
   title: string;

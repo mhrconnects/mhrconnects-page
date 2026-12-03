@@ -19,7 +19,8 @@
         "What he learned"
       ],
       "motionGraphics": true,
-      "coldOpen": true
+      "coldOpen": true,
+      "episodeLabel": "Episode 2"
     }
   ],
   "captionFixes": {
@@ -70,5 +71,6 @@
     "11": "First proper fight",
     "17": "6 years MMA & Muay Thai",
     "42": "Goal: Misfits"
-  }
+  },
+  "brandPosition": "under-captions"
 }

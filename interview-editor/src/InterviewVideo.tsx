@@ -2,7 +2,7 @@ import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Quotes, Stickers } from "./MotionGraphics";
-import { Brand, ComingUp, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { Brand, BrandUnderCaptions, ComingUp, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { SpeakerShots } from "./SpeakerShots";
 
 export type InterviewVideoProps = {
@@ -47,9 +47,20 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
       <Sequence name="Hook" from={part.teaserFrames} durationInFrames={125}>
         <Hook line1={part.hook[0]} line2={part.hook[1]} animated={part.motionGraphics} />
       </Sequence>
-      <Sequence name="Brand" from={part.teaserFrames + 125}>
-        <Brand label={multiPart ? `PART ${partIndex + 1}` : null} host={interview.host} />
-      </Sequence>
+      {part.episodeLabel ? (
+        <Sequence name="Episode" from={part.teaserFrames + 125}>
+          <EpisodePill label={part.episodeLabel} />
+        </Sequence>
+      ) : interview.brandPosition === "top" ? (
+        <Sequence name="Brand" from={part.teaserFrames + 125}>
+          <Brand label={multiPart ? `PART ${partIndex + 1}` : null} host={interview.host} />
+        </Sequence>
+      ) : null}
+      {interview.brandPosition === "under-captions" ? (
+        <Sequence name="Brand under captions" from={part.teaserFrames}>
+          <BrandUnderCaptions host={interview.host} />
+        </Sequence>
+      ) : null}
       <NameTags from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />
       <Captions words={part.words} quotes={part.quotes} />
       <Quotes quotes={part.quotes} />

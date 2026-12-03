@@ -307,3 +307,52 @@ export const Flash: React.FC = () => {
     />
   );
 };
+
+// Small MHRCONNECTS mark sitting under the captions (inside the safe zone).
+export const BrandUnderCaptions: React.FC<{ host: string }> = ({ host }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={safeBox(1340)}>
+      <Interactive.Div
+        name="Brand under captions"
+        style={{
+          fontFamily: bodyFont,
+          fontWeight: 900,
+          fontSize: 30,
+          letterSpacing: 6,
+          color: "white",
+          opacity: interpolate(frame, [0, 12], [0, 0.85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          textShadow: "0 2px 10px rgba(0,0,0,0.8)",
+        }}
+      >
+        {host}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+// Episode label pill at the top (where the brand pill normally sits).
+export const EpisodePill: React.FC<{ label: string }> = ({ label }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={safeBox(SAFE.top + 10)}>
+      <Interactive.Div
+        name="Episode"
+        style={{
+          padding: "10px 28px",
+          borderRadius: 999,
+          backgroundColor: COLORS.guest,
+          fontFamily: bodyFont,
+          fontWeight: 900,
+          fontSize: 40,
+          letterSpacing: 6,
+          color: "#111",
+          textTransform: "uppercase",
+          opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        {label}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};

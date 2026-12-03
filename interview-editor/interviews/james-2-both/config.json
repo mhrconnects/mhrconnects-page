@@ -13,12 +13,13 @@
   "parts": [
     {
       "name": "both",
-      "lines": "1-57",
+      "lines": "23-24, 1-14, 17, 19-31, 34-38, 40-57",
       "hook": [
         "Just lost his fight",
         "What he learned"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "coldOpen": true
     }
   ],
   "captionFixes": {
@@ -42,7 +43,32 @@
     "46": "Stop smoking weed, stop drinking.",
     "47": "Try to keep it as low as possible, really.",
     "49": "confidence and ability to just jump in the ring and be really",
-    "52": "I was prepared to win."
+    "52": "I was prepared to win.",
+    "23": "I was prepared, really, but I didn't stick to my game plan,"
   },
-  "hostLabel": "Speaker"
+  "hostLabel": "Speaker",
+  "quotes": {
+    "20": [
+      "Stick to the",
+      "game plan"
+    ],
+    "28": [
+      "Go for",
+      "the KO"
+    ],
+    "44": [
+      "One step",
+      "at a time"
+    ],
+    "55": [
+      "Keep my",
+      "head high"
+    ]
+  },
+  "stickers": {
+    "4": "Turned 20 yesterday",
+    "11": "First proper fight",
+    "17": "6 years MMA & Muay Thai",
+    "42": "Goal: Misfits"
+  }
 }

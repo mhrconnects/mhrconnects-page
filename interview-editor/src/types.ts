@@ -16,6 +16,8 @@ export type Sticker = { startMs: number; text: string };
 export type Part = {
   name: string | null;
   nameTagFrom: number | null;
+  // frames of cold-open teaser at the start (0 = none)
+  teaserFrames: number;
   totalFrames: number;
   hook: [string, string];
   motionGraphics: boolean;

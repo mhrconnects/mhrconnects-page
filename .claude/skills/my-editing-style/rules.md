@@ -26,3 +26,6 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Portrait (upright) footage: "both" = the full frame as filmed; "speaker" = zoom ~1.8x on whoever is
   talking, face 40% down the frame so it clears the hook and captions.
 - Descript labels the host "Speaker"; keep that as hostLabel and show MHRCONNECTS on screen.
+- If the host asks the same question twice (or the guest repeats the same answer), cut the repeat.
+- Open on the strongest line (cold open with "COMING UP"), not on the host's first question.
+- The user asked for graphics on the James Acheson video: quote slams, fact stickers, punch-in cuts.

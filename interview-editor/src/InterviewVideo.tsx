@@ -2,7 +2,7 @@ import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Quotes, Stickers } from "./MotionGraphics";
-import { Brand, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { Brand, ComingUp, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { SpeakerShots } from "./SpeakerShots";
 
 export type InterviewVideoProps = {
@@ -34,10 +34,20 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
             "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)",
         }}
       />
-      <Sequence name="Hook" durationInFrames={125}>
+      {part.teaserFrames ? (
+        <>
+          <Sequence name="Coming up" durationInFrames={part.teaserFrames}>
+            <ComingUp />
+          </Sequence>
+          <Sequence name="Flash" from={part.teaserFrames} durationInFrames={8}>
+            <Flash />
+          </Sequence>
+        </>
+      ) : null}
+      <Sequence name="Hook" from={part.teaserFrames} durationInFrames={125}>
         <Hook line1={part.hook[0]} line2={part.hook[1]} animated={part.motionGraphics} />
       </Sequence>
-      <Sequence name="Brand" from={125}>
+      <Sequence name="Brand" from={part.teaserFrames + 125}>
         <Brand label={multiPart ? `PART ${partIndex + 1}` : null} host={interview.host} />
       </Sequence>
       <NameTags from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />

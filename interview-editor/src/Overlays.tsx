@@ -262,3 +262,48 @@ export const SafeZoneGuide: React.FC = () => (
     />
   </AbsoluteFill>
 );
+
+// Cold open: "COMING UP" label over the teaser, then a white flash into the interview.
+export const ComingUp: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <AbsoluteFill style={safeBox(SAFE.top + 20)}>
+      <Interactive.Div
+        name="Coming up"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          padding: "14px 30px",
+          borderRadius: 999,
+          backgroundColor: "rgba(0,0,0,0.7)",
+          fontFamily: bodyFont,
+          fontWeight: 900,
+          fontSize: 44,
+          letterSpacing: 5,
+          color: "white",
+          opacity: interpolate(frame, [0, 6, durationInFrames - 6, durationInFrames], [0, 1, 1, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          }),
+        }}
+      >
+        <div style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: "#FF3B30", opacity: frame % 30 < 18 ? 1 : 0.3 }} />
+        COMING UP
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+export const Flash: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "white",
+        opacity: interpolate(frame, [0, 6], [0.85, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+      }}
+    />
+  );
+};

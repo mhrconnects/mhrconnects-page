@@ -158,7 +158,9 @@ const buildInterview = (slug) => {
     const words = [];
     const lineTimes = {};
     let outFrame = 0;
-    for (const ls of groups) {
+    // coldOpen: the first group of lines is a teaser played before the interview starts
+    let teaserFrames = 0;
+    for (const [gi, ls] of groups.entries()) {
       const gStart = Math.max(0, Math.round((ls[0].start - PRE) * FPS));
       const gEnd = Math.round((ls.at(-1).end + POST) * FPS);
       const shots = [];
@@ -207,6 +209,7 @@ const buildInterview = (slug) => {
         });
       }
       outFrame += gEnd - gStart;
+      if (gi === 0 && part.coldOpen) teaserFrames = outFrame;
     }
     for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].pageBreakAfter = true;
     const mg = !!part.motionGraphics;
@@ -221,9 +224,9 @@ const buildInterview = (slug) => {
           .map(([n, text]) => ({ startMs: lineTimes[n].startMs, text }))
       : [];
     // Name tag: when the guest first talks for 2s+ (works with one continuous shot too).
-    const firstGuestLine = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.endMs - t.startMs >= 2000);
+    const firstGuestLine = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.endMs - t.startMs >= 2000 && t.startMs >= (teaserFrames / FPS) * 1000);
     const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
-    return { name: part.name ?? null, nameTagFrom, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    return { name: part.name ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);

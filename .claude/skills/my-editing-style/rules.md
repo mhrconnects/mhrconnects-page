@@ -32,3 +32,5 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Episodes for TikTok/Instagram: split the full episode into two standalone ~60s videos (e.g. "the loss" / "the comeback"), each with its own cold open and hook; the full episode goes to YouTube. Topic clips only when asked.
 - Do not open a video on a drug/alcohol mention (reach risk); keep it in the middle instead.
 - Too many camera switches felt busy ("too much extra camera shots"). → Shot-by-shot edits use minShot 2.5s: short questions stay on the guest (captions still blue), Framing still follows each person per shot (locking one framing per person looked "off"; keep lockCrops off).
+- minShot 2.5s hid the host's questions entirely ("look at video 1"). → Use minShot 1.0s: show the host for every real question, keep only one-word interjections ("Yeah") on the guest.
+- Never end a video on the host's question with no answer; end on the guest's line.

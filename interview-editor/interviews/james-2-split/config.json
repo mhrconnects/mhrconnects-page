@@ -13,7 +13,7 @@
   "parts": [
     {
       "name": "half-1",
-      "lines": "23-24, 1-14, 19-31",
+      "lines": "23-24, 1-14, 19-30",
       "coldOpen": true,
       "hook": [
         "Just lost his fight",
@@ -24,7 +24,7 @@
     },
     {
       "name": "half-2",
-      "lines": "54-57, 34-57",
+      "lines": "54-57, 31, 34-57",
       "coldOpen": true,
       "hook": [
         "He lost his fight",
@@ -86,5 +86,5 @@
   },
   "brandPosition": "under-captions",
   "series": "Ringside Real Talk",
-  "minShot": 2.5
+  "minShot": 1.0
 }

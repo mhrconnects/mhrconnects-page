@@ -1,13 +1,13 @@
 # YouTube descriptions — Ringside Real Talk EP 1 & EP 2
 
-Replace `[link]` with the full video's link once it's up.
+Every description points to the full video on the channel.
 
 ## Day 1 — EP 1 Part 1
 ```
 He got bullied as a kid… until he walked into a boxing gym. "I came back and I was a different man." 🥊
 
 Part 2 is on my channel.
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #interview #shorts
@@ -20,7 +20,7 @@ I turned 18 the day I filmed this, so I asked a boxer for life advice. 🎂
 "We're all gonna be buried one day, aren't we? So what does it matter?"
 
 Part 1: [link]
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #lifeadvice #shorts
@@ -32,7 +32,7 @@ I turned 18 the day I filmed this, so I asked a boxer for life advice. 🎂
 
 "If you don't do anything, then just waste your life."
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #lifeadvice #shorts
@@ -44,7 +44,7 @@ He got bullied every day at school… then he found boxing. 🥊
 
 "Boxing changed my life."
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #motivation #shorts
@@ -56,7 +56,7 @@ Want to start boxing? His advice:
 
 "Day one is now. You might not be any good. It doesn't matter. Just turn up."
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #motivation #shorts
@@ -68,7 +68,7 @@ I asked a boxer if he ever wants to quit. "All the time." 😮‍💨
 
 Cutting weight, the training, the consistency… so why does he keep going?
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #mindset #shorts
@@ -80,7 +80,7 @@ Has he ever lost a fight? Yes. Here's what he does after every loss. 🥊
 
 "Every time we lose, we look at what we did wrong and how we could be better."
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #mindset #shorts
@@ -92,7 +92,7 @@ Where does he see himself in five years? 🏆
 
 "We're gonna be making big paychecks. We're gonna be a champion."
 
-Full episode: [link]
+Full video on the channel 🎥
 Ringside Real Talk: real people, real talk. 🎤
 
 #RingsideRealTalk #boxing #motivation #shorts

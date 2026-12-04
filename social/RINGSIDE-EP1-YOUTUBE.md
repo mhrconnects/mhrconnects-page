@@ -5,7 +5,16 @@
 - Add to the description, first line: `Ringside Real Talk EP 1 🥊 Real people, real talk.`
 - Make a playlist **"Ringside Real Talk"** and add this video (EP 2's full episode goes in it too).
 
-## 2. Shorts — one a day, in this order
+## 2. Part 1 and Part 2 as Shorts (first)
+| Day | File | Title |
+|---|---|---|
+| 1 | part1.mp4 (1:28) | `Bullied As A Kid, Now He Fights 🥊 \| Ringside Real Talk EP 1 Part 1` |
+| 2 | part2.mp4 (1:40) | `His Advice To Me On My 18th Birthday 🎂 \| Ringside Real Talk EP 1 Part 2` |
+
+Description: `Full episode: [link]` + `#RingsideRealTalk #boxing #shorts`; Part 2 also says
+`Part 1: [link]`.
+
+## 3. Then the 6 clips — one a day, in this order
 In every description, add the long video's link after "Full episode:".
 
 | Day | File | Title |

@@ -334,6 +334,9 @@ export const BrandUnderCaptions: React.FC<{ host: string }> = ({ host }) => {
 // Episode label pill at the top (where the brand pill normally sits).
 export const EpisodePill: React.FC<{ label: string }> = ({ label }) => {
   const frame = useCurrentFrame();
+  // Rough width: each character is ~0.62em plus letter spacing; keep the pill within ~800px.
+  const spacing = label.length > 26 ? 3 : 6;
+  const fontSize = Math.min(40, Math.floor((744 / label.length - spacing) / 0.62));
   return (
     <AbsoluteFill style={safeBox(SAFE.top + 10)}>
       <Interactive.Div
@@ -344,10 +347,11 @@ export const EpisodePill: React.FC<{ label: string }> = ({ label }) => {
           backgroundColor: COLORS.guest,
           fontFamily: bodyFont,
           fontWeight: 900,
-          fontSize: 40,
-          letterSpacing: 6,
+          fontSize,
+          letterSpacing: spacing,
           color: "#111",
           textTransform: "uppercase",
+          whiteSpace: "nowrap",
           opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >

@@ -1,5 +1,5 @@
 {
-  "title": "Boxer James \u2014 short clips",
+  "title": "Boxer James — short clips",
   "format": "clips",
   "raw": "IMG_2804.MOV",
   "host": "MHRCONNECTS",
@@ -16,7 +16,8 @@
         "Bullied every day",
         "then he found boxing"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "day-one",
@@ -25,7 +26,8 @@
         "Want to box?",
         "Day one is now"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "quit",
@@ -34,7 +36,8 @@
         "Ever want to quit?",
         "\"All the time\""
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "losses",
@@ -43,7 +46,8 @@
         "Has he ever lost?",
         "What he does next"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "champion",
@@ -52,7 +56,8 @@
         "Where will he be",
         "in 5 years?"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "18th-birthday",
@@ -61,7 +66,8 @@
         "I turned 18 today",
         "so I asked a boxer"
       ],
-      "motionGraphics": false
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     }
   ],
   "captionFixes": {
@@ -86,5 +92,40 @@
     "87": "you anything different.",
     "88": "Just go.",
     "101": "So what does it matter, you know?"
+  },
+  "brandPosition": "under-captions",
+  "minShot": 1.0,
+  "series": "Ringside Real Talk",
+  "quotes": {
+    "8": [
+      "Boxing changed",
+      "my life"
+    ],
+    "22": [
+      "The",
+      "pride"
+    ],
+    "31": [
+      "Day one",
+      "is now"
+    ],
+    "79": [
+      "Gonna be a",
+      "champion"
+    ],
+    "84": [
+      "Start",
+      "now"
+    ],
+    "100": [
+      "We're all gonna be",
+      "buried one day"
+    ]
+  },
+  "stickers": {
+    "45": "More wins than losses",
+    "67": "Age 30",
+    "76": "5-year goal: Zone",
+    "82": "18 today"
   }
 }

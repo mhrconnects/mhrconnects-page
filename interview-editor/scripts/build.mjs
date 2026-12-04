@@ -258,7 +258,7 @@ const buildInterview = (slug) => {
     // Name tag: when the guest first talks for 2s+ (works with one continuous shot too).
     const firstGuestLine = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.endMs - t.startMs >= 2000 && t.startMs >= (teaserFrames / FPS) * 1000);
     const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
-    return { name: part.name ?? null, episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    return { name: part.name ?? null, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);
@@ -270,7 +270,7 @@ const buildInterview = (slug) => {
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, layout, brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, layout, style: config.style === "native" ? "native" : "produced", brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

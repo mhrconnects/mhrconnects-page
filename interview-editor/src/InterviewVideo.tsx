@@ -3,6 +3,7 @@ import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Quotes, Stickers } from "./MotionGraphics";
 import { Brand, BrandUnderCaptions, ComingUp, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { NativeCaptions, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
 
 export type InterviewVideoProps = {
@@ -18,6 +19,22 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
   const isLast = partIndex === interview.parts.length - 1;
   const { fps, durationInFrames } = useVideoConfig();
 
+  if (interview.style === "native") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: "black" }}>
+        <SpeakerShots
+          clips={part.clips}
+          slug={slug}
+          srcWidth={interview.srcWidth}
+          srcHeight={interview.srcHeight}
+          layout={interview.layout}
+        />
+        {part.labels.length ? <TopLabels labels={part.labels} /> : null}
+        <NativeCaptions words={part.words} />
+        {showSafeZone ? <SafeZoneGuide /> : null}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <SpeakerShots

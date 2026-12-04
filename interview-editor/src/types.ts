@@ -15,6 +15,8 @@ export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: 
 export type Sticker = { startMs: number; text: string };
 export type Part = {
   name: string | null;
+  // small white labels at the top (native style), e.g. ["Part 2", "Ringside Real Talk"]
+  labels: string[];
   // e.g. "Episode 2": shown in the top pill after the hook
   episodeLabel: string | null;
   nameTagFrom: number | null;
@@ -32,6 +34,8 @@ export type Interview = {
   slug: string;
   // "speaker": crop follows whoever talks; "both": both people in frame, no quick cuts
   layout: "speaker" | "both";
+  // "produced": hooks, badges, graphics. "native": the user's own TikTok look (small captions, no graphics)
+  style: "produced" | "native";
   // "top": MHRCONNECTS pill at the top; "under-captions": small, under the captions
   brandPosition: "top" | "under-captions";
   // "parts": a numbered series (Part 1, Part 2…); "clips": standalone short clips

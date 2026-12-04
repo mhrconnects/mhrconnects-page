@@ -10,6 +10,13 @@ questions, filmed handheld in landscape with both people in frame. Every intervi
 with the `interview-editor/` Remotion project in this repo. Claude does the editing;
 **Descript is only used for the transcript.**
 
+## Who edits what (the user's decision, latest)
+
+- **Main videos: the user edits them himself.** Don't edit main videos unless he asks. His own
+  edits got 15K–155K on TikTok; Claude's edits (produced, raw, and raw + premium) didn't land.
+- **Claude helps with clips only:** cut the moments he names from his finished or raw videos,
+  open each on its strongest line, match his own caption style, and write captions and hashtags.
+
 ## Learning loop (do this every time)
 
 1. **Before editing, read `rules.md`** (next to this file) and apply every rule in it.

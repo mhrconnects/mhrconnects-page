@@ -14,6 +14,11 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
 
 - **Main videos: the user edits them himself.** Don't edit main videos unless he asks. His own
   edits got 15K–155K on TikTok; Claude's edits (produced, raw, and raw + premium) didn't land.
+- **YouTube is Claude's job.** The user edits TikTok/Instagram himself; Claude makes the YouTube
+  versions (long-form + Shorts) in the produced Ringside Real Talk style, which is doing well there.
+- **On-screen titles:** James 1 (EP 1) and James 2 (EP 2) keep "RINGSIDE REAL TALK · EP n". From the
+  3rd boxer onward, no on-screen titles by default, until the user decides based on how the
+  YouTube videos perform (if they keep doing well, carry on with EP numbers). Ask if unsure.
 - **Claude helps with clips only:** cut the moments he names from his finished or raw videos,
   open each on its strongest line, match his own caption style, and write captions and hashtags.
 

@@ -16,7 +16,8 @@
         "Bullied every day",
         "then he found boxing"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "day-one",
@@ -25,7 +26,8 @@
         "Want to box?",
         "Day one is now"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "quit",
@@ -34,7 +36,8 @@
         "Ever want to quit?",
         "\"All the time\""
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "losses",
@@ -43,7 +46,8 @@
         "Has he ever lost?",
         "What he does next"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "champion",
@@ -52,7 +56,8 @@
         "Where will he be",
         "in 5 years?"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     },
     {
       "name": "18th-birthday",
@@ -61,7 +66,8 @@
         "I turned 18 today",
         "so I asked a boxer"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1"
     }
   ],
   "captionFixes": {
@@ -89,6 +95,7 @@
   },
   "brandPosition": "under-captions",
   "minShot": 1.0,
+  "series": "Ringside Real Talk",
   "quotes": {
     "8": [
       "Boxing changed",

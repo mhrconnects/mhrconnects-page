@@ -15,7 +15,8 @@
         "Bullied as a kid.",
         "Now he fights."
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1 · Part 1"
     },
     {
       "lines": "100, 49-58, 62-88, 90-102",
@@ -24,7 +25,8 @@
         "His advice to me",
         "on my 18th birthday"
       ],
-      "motionGraphics": true
+      "motionGraphics": true,
+      "episodeLabel": "Ringside Real Talk · EP 1 · Part 2"
     }
   ],
   "captionFixes": {
@@ -83,5 +85,6 @@
     "82": "18 today"
   },
   "brandPosition": "under-captions",
-  "minShot": 1.0
+  "minShot": 1.0,
+  "series": "Ringside Real Talk"
 }

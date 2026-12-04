@@ -3,7 +3,7 @@ import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Quotes, Stickers } from "./MotionGraphics";
 import { Brand, BrandUnderCaptions, ComingUp, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
-import { NativeCaptions, TopLabels } from "./NativeStyle";
+import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
 
 export type InterviewVideoProps = {
@@ -22,15 +22,20 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
   if (interview.style === "native") {
     return (
       <AbsoluteFill style={{ backgroundColor: "black" }}>
-        <SpeakerShots
-          clips={part.clips}
-          slug={slug}
-          srcWidth={interview.srcWidth}
-          srcHeight={interview.srcHeight}
-          layout={interview.layout}
-        />
-        {part.labels.length ? <TopLabels labels={part.labels} /> : null}
-        <NativeCaptions words={part.words} />
+        <AbsoluteFill style={{ filter: interview.polish ? "contrast(1.08) saturate(1.15) brightness(1.03)" : undefined }}>
+          <SpeakerShots
+            clips={part.clips}
+            slug={slug}
+            srcWidth={interview.srcWidth}
+            srcHeight={interview.srcHeight}
+            layout={interview.layout}
+          />
+        </AbsoluteFill>
+        {interview.polish ? <PolishOverlay /> : null}
+        {part.labels.length ? (
+          interview.polish ? <PremiumTitle labels={part.labels} /> : <TopLabels labels={part.labels} />
+        ) : null}
+        <NativeCaptions words={part.words} polish={interview.polish} />
         {showSafeZone ? <SafeZoneGuide /> : null}
       </AbsoluteFill>
     );

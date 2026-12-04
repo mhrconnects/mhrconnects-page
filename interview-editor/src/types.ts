@@ -36,6 +36,8 @@ export type Interview = {
   layout: "speaker" | "both";
   // "produced": hooks, badges, graphics. "native": the user's own TikTok look (small captions, no graphics)
   style: "produced" | "native";
+  // premium finish for the raw style: colour grade, vignette, refined captions and title
+  polish: boolean;
   // "top": MHRCONNECTS pill at the top; "under-captions": small, under the captions
   brandPosition: "top" | "under-captions";
   // "parts": a numbered series (Part 1, Part 2…); "clips": standalone short clips

@@ -270,7 +270,7 @@ const buildInterview = (slug) => {
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, layout, style: config.style === "native" ? "native" : "produced", brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, layout, polish: !!config.polish, style: config.style === "native" ? "native" : "produced", brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

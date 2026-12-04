@@ -20,7 +20,8 @@
       ],
       "motionGraphics": false,
       "labels": [
-        "Ringside Real Talk · EP 2"
+        "Ringside Real Talk",
+        "EP 2"
       ]
     }
   ],
@@ -50,5 +51,6 @@
     "54": "Obviously I didn't win, and it happens."
   },
   "hostLabel": "Speaker",
-  "style": "native"
+  "style": "native",
+  "polish": true
 }

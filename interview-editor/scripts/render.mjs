@@ -25,6 +25,16 @@ config.parts.forEach((part, i) => {
     stdio: "inherit",
     cwd: root,
   });
+  // Premium audio for polished videos: cut room rumble, reduce hiss, even out levels, loud and clear.
+  if (config.polish) {
+    const tmp = out.replace(/\.mp4$/, ".raw-audio.mp4");
+    fs.renameSync(out, tmp);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", tmp, "-c:v", "copy", "-af",
+      "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ratio=3:attack=5:release=100,loudnorm=I=-14:TP=-1.5:LRA=11",
+      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], { stdio: "inherit" });
+    fs.rmSync(tmp);
+    console.log("  audio polished");
+  }
   // Keep files under ~95 MB so they can be shared from a phone (many apps cap at 100 MB).
   if (fs.statSync(out).size > 95 * 1024 * 1024) {
     const tmp = out.replace(/\.mp4$/, ".big.mp4");

@@ -1,6 +1,6 @@
 # YouTube Shorts — James 1 clips (Ringside Real Talk EP 1)
 
-Post one a day, in this order. Add each to the "Ringside Real Talk" playlist.
+Post one a day, in this order. Clips do NOT go in the playlist: the "Ringside Real Talk" playlist holds only the full videos (EP 1 long video, EP 2).
 
 ## 1. clip6-18th-birthday
 **Title:** `I Turned 18 & Asked A Boxer For Life Advice 🎂 | Ringside Real Talk EP 1`

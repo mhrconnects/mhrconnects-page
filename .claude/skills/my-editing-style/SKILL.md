@@ -42,8 +42,10 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
   Config: `"style": "native"`, `"layout": "both"`, `"maxGap": 999`, one line range.
 - Both people full body in one steady shot; no zooms or camera switching.
 - Small captions, 1–3 words, white with the spoken word in yellow, just below the middle.
-- One small white title label at the top, e.g. "Ringside Real Talk · EP 2". No hooks, cold opens,
-  stickers, quote slams or badges.
+- Premium finish (`"polish": true`), approved by the user: gentle colour grade + vignette, clean
+  captions with a soft shadow (no thick outline), title on a dark glass strip ("RINGSIDE REAL TALK •
+  EP 2", gold last word), polished audio at about -14 LUFS. No hooks, cold opens, stickers,
+  quote slams or badges.
 - The produced style (graphics, cuts, cold opens) is for **YouTube**, where it gets ~1k per Short.
   The user's raw street interviews with young people got 15K–155K on TikTok; produced edits ~500.
 

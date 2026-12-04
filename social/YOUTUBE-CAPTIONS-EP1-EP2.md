@@ -7,7 +7,7 @@ Post one a day, in this order. Add each to the "Ringside Real Talk" playlist.
 ```
 On my 18th birthday I asked a boxer for advice. His answer stuck with me. 🎂🥊
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #lifeadvice #shorts
 ```
@@ -17,7 +17,7 @@ Full video on the channel 🎥
 ```
 Bullied at school, then one day he walked into a boxing gym. "I came back a different man."
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #motivation #shorts
 ```
@@ -27,7 +27,7 @@ Full video on the channel 🎥
 ```
 "You might not be any good. It doesn't matter. Just turn up."
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #motivation #shorts
 ```
@@ -37,7 +37,7 @@ Full video on the channel 🎥
 ```
 "All the time." Cutting weight, the training, the consistency… so why does he keep going?
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #mindset #shorts
 ```
@@ -47,7 +47,7 @@ Full video on the channel 🎥
 ```
 "Every time we lose, we look at what we did wrong and how we could be better."
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #mindset #shorts
 ```
@@ -57,7 +57,7 @@ Full video on the channel 🎥
 ```
 "We're gonna be making big paychecks. We're gonna be a champion."
 
-Full video on the channel 🎥
+Full video in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #motivation #shorts
 ```
@@ -70,7 +70,7 @@ Full video on the channel 🎥
 ```
 James, 20, straight after his first proper boxing match: going for the KO, sticking to the game plan, and what he's changing to fight on Misfits one day.
 
-Episode 1 is on the channel 🎥
+All episodes in the Ringside Real Talk playlist 🎥
 
 #RingsideRealTalk #boxing #interview #shorts
 ```

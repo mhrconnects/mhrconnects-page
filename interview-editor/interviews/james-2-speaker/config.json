@@ -19,8 +19,7 @@
         "What he learned"
       ],
       "motionGraphics": true,
-      "coldOpen": true,
-      "episodeLabel": "Ringside Real Talk · EP 2"
+      "coldOpen": true
     }
   ],
   "captionFixes": {
@@ -73,5 +72,5 @@
     "42": "Goal: Misfits"
   },
   "brandPosition": "under-captions",
-  "series": "Ringside Real Talk"
+  "minShot": 1.0
 }

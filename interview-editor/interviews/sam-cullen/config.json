@@ -1,1 +1,63 @@
-{"raw":"sam-cullen.mp4","host":"MHRCONNECTS","hostLabel":"Speaker","guest":{"name":"Sam","role":"Boxer"},"guestSide":"left","layout":"speaker","parts":[]}
+{
+  "title": "Sam Cullen — YouTube",
+  "raw": "sam-cullen.mp4",
+  "host": "MHRCONNECTS",
+  "hostLabel": "Speaker",
+  "guest": {
+    "name": "Sam",
+    "role": "Boxer"
+  },
+  "guestSide": "left",
+  "layout": "speaker",
+  "maxGap": 3,
+  "minShot": 1.0,
+  "brandPosition": "under-captions",
+  "format": "parts",
+  "parts": [
+    {
+      "lines": "41-42, 1-8, 11-50",
+      "coldOpen": true,
+      "hook": [
+        "From street fights",
+        "to the ring"
+      ],
+      "motionGraphics": true
+    }
+  ],
+  "captionFixes": {
+    "1": "Who am I here with today? Sam Cullen.",
+    "2": "What made you get into boxing?",
+    "3": "I used to go out and drink a lot, smoke a lot of",
+    "5": "And one day I just thought, \"F*** it, mate.\"",
+    "6": "Always out fighting on the streets, so I thought, \"F*** it, I'll give it a go.\"",
+    "17": "Do you wanna give any advice to future boxers out there?",
+    "20": "Don't be f***ing smoking anything or drinking nothing.",
+    "21": "Just put your head down and try hard.",
+    "24": "Felt like quitting a few times.",
+    "25": "Training not going my way, and f***ing bad days and all that, but",
+    "40": "Is there any advice you'd give to your younger self?",
+    "44": "Boxing.",
+    "46": "Who knows?",
+    "48": "It could be on Misfits, who f***ing knows?"
+  },
+  "quotes": {
+    "18": [
+      "Keep",
+      "boxing"
+    ],
+    "30": [
+      "Chin down,",
+      "keep moving"
+    ],
+    "42": [
+      "Stop being",
+      "a bum"
+    ]
+  },
+  "stickers": {
+    "8": "2 years boxing",
+    "12": "Record: 1-1",
+    "35": "Age 20",
+    "48": "Goal: Misfits"
+  }
+}

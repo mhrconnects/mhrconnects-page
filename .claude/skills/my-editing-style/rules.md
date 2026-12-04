@@ -34,3 +34,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Too many camera switches felt busy ("too much extra camera shots"). → Shot-by-shot edits use minShot 2.5s: short questions stay on the guest (captions still blue), Framing still follows each person per shot (locking one framing per person looked "off"; keep lockCrops off).
 - minShot 2.5s hid the host's questions entirely ("look at video 1"). → Use minShot 1.0s: show the host for every real question, keep only one-word interjections ("Yeah") on the guest.
 - Never end a video on the host's question with no answer; end on the guest's line.
+- "Keep it raw, don't cut at the pauses, keep it real." → TikTok edits are one continuous take with captions and a title only.

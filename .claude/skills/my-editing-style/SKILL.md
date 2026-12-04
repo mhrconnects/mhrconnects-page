@@ -36,6 +36,17 @@ with the `interview-editor/` Remotion project in this repo. Claude does the edit
 - `yt-dlp` (pip) can download reference videos for style study, but only from hosts allowed in
   the cloud environment.
 
+## TikTok style: raw (the user's own look — what built the account)
+
+- **TikTok = raw.** One continuous take, no cuts at all: keep every pause, repeat and "um".
+  Config: `"style": "native"`, `"layout": "both"`, `"maxGap": 999`, one line range.
+- Both people full body in one steady shot; no zooms or camera switching.
+- Small captions, 1–3 words, white with the spoken word in yellow, just below the middle.
+- One small white title label at the top, e.g. "Ringside Real Talk · EP 2". No hooks, cold opens,
+  stickers, quote slams or badges.
+- The produced style (graphics, cuts, cold opens) is for **YouTube**, where it gets ~1k per Short.
+  The user's raw street interviews with young people got 15K–155K on TikTok; produced edits ~500.
+
 ## Series
 
 - **Ringside Real Talk**: the boxer interview series. On screen: "RINGSIDE REAL TALK · EP n" pill at

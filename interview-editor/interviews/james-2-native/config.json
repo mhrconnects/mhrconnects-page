@@ -8,12 +8,12 @@
   },
   "guestSide": "left",
   "layout": "both",
-  "maxGap": 3,
+  "maxGap": 999,
   "format": "parts",
   "parts": [
     {
       "name": "native",
-      "lines": "31, 34-57",
+      "lines": "31-60",
       "hook": [
         "",
         ""

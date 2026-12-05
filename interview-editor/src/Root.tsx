@@ -1,4 +1,5 @@
 import { Composition, Folder, Still } from "remotion";
+import { CarouselSlide, SLIDES } from "./Carousel";
 import { InterviewVideo } from "./InterviewVideo";
 import { INTERVIEWS } from "./interviews.generated";
 import { FULL_INTERVIEWS } from "./full.generated";
@@ -48,6 +49,9 @@ export const RemotionRoot: React.FC = () => {
           height={720}
           defaultProps={{ data: data as typeof data & { thumbnail: ThumbnailSpec } }}
         />
+      ))}
+      {SLIDES.map((_, i) => (
+        <Still key={i} id={`carousel-${i + 1}`} component={CarouselSlide} width={1080} height={1350} defaultProps={{ index: i }} />
       ))}
     </>
   );

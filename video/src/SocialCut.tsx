@@ -32,6 +32,8 @@ type Seg = {
   freeze?: number;
   hold?: number;
   big?: string;
+  title?: boolean;
+  teaser?: boolean;
 };
 
 const D = (SEGMENTS as unknown as Record<string, Seg[]>).D;
@@ -95,9 +97,10 @@ const Piece: React.FC<{ seg: Seg; index: number }> = ({ seg, index }) => {
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${scale})`, filter: "brightness(1.08) contrast(1.1) saturate(1.32)" }}>{media}</AbsoluteFill>
       {seg.hook ? <Hook len={dur} /> : null}
-      {index === 1 ? <Title len={dur} /> : null}
+      {seg.title ? <Title len={dur} /> : null}
       {seg.label ? <StepLabel text={seg.label} /> : null}
-      {seg.big ? <BigReveal /> : null}
+      {seg.big ? <BigReveal text={seg.big} /> : null}
+      {seg.teaser ? <Flash at="start" len={dur} dur={4} /> : null}
       {isFreeze ? <Flash at="start" len={dur} /> : null}
     </AbsoluteFill>
   );
@@ -108,9 +111,10 @@ const Hook: React.FC<{ len: number }> = ({ len }) => {
   const p = interpolate(frame, [0, 6], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.5)) });
   return (
     <>
-      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300 }}>
-        <div style={{ background: GOLD, padding: "6px 34px", transform: `scale(${p}) rotate(-2deg)` }}>
-          <div style={{ fontFamily: display, fontSize: 120, lineHeight: 1.15, color: INK }}>WATCH US BUILD THIS</div>
+      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 280 }}>
+        <div style={{ fontFamily: sans, fontWeight: 800, fontSize: 64, letterSpacing: 4, color: CREAM, textShadow: "0 4px 18px rgba(0,0,0,0.8)", marginBottom: 14, opacity: p }}>POV:</div>
+        <div style={{ background: GOLD, padding: "6px 34px", transform: `scale(${p}) rotate(-2deg)`, textAlign: "center" }}>
+          <div style={{ fontFamily: display, fontSize: 112, lineHeight: 1.1, color: INK }}>YOU ORDERED<br />THE ROYAL BAGEL</div>
         </div>
       </AbsoluteFill>
       <Flash at="end" len={len} dur={5} />
@@ -133,13 +137,13 @@ const Title: React.FC<{ len: number }> = ({ len }) => {
   );
 };
 
-const BigReveal: React.FC = () => {
+const BigReveal: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [3, 11], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 280 }}>
       <div style={{ background: GOLD, padding: "4px 30px", transform: `scale(${p}) rotate(-2deg)` }}>
-        <div style={{ fontFamily: display, fontSize: 130, lineHeight: 1.15, color: INK }}>THE ROYAL BAGEL</div>
+        <div style={{ fontFamily: display, fontSize: 130, lineHeight: 1.15, color: INK }}>{text}</div>
       </div>
     </AbsoluteFill>
   );

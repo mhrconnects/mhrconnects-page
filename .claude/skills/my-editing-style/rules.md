@@ -36,3 +36,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Never end a video on the host's question with no answer; end on the guest's line.
 - "Keep it raw, don't cut at the pauses, keep it real." → TikTok edits are one continuous take with captions and a title only.
 - After trying produced, raw, and raw + premium edits, the user decided: "not gonna use this for the main videos anymore, maybe the clipping". Main videos = his own edits; Claude does clips only, unless asked.
+- The user wants honest disagreement: give my real opinion first and stand by it with reasons; don't just follow a rule or agree to please, and don't flip when asked "what do you think".

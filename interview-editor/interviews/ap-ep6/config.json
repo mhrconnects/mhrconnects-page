@@ -1,0 +1,54 @@
+{
+ "title": "AP — before and after his last fight",
+ "keep": "1-61, 80-114, 116-117, 119-120, 122-126, 133-160, 162-176, 186-209, 236-250, 259-260",
+ "source": "ap-ep6",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "motto": "Real people, real talk",
+ "teaser": 124,
+ "hook": [
+  "He called it.",
+  "Round 2 stoppage"
+ ],
+ "chapters": {
+  "1": "Meet AP",
+  "7": "Why he started boxing",
+  "22": "Fight camp",
+  "32": "Starting boxing at 33",
+  "41": "Five years from now",
+  "80": "Fight-day prediction",
+  "85": "Fight nerves",
+  "95": "Scared of failing?",
+  "116": "After the fight",
+  "141": "What if he'd lost?",
+  "153": "Trash talk in the ring",
+  "173": "Retiring from boxing",
+  "190": "Message to the young lads",
+  "198": "Do interviews help?",
+  "236": "Comparing yourself to others"
+ },
+ "quotes": {
+  "82": [
+   "Outbox him,",
+   "outclass him"
+  ],
+  "113": [
+   "Treat them like",
+   "diamonds"
+  ]
+ },
+ "stickers": {
+  "34": "Started boxing at 33",
+  "124": "Round 2 stoppage"
+ },
+ "subscribeAt": [
+  90,
+  300
+ ],
+ "thumbnail": null,
+ "captionFixes": {}
+}

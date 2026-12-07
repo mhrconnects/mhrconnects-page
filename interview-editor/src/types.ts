@@ -17,6 +17,7 @@ export type Beat = {
   startMs: number;
   endMs: number;
   type: "card" | "counter" | "gauge" | "strike";
+  style?: "glass" | "pop";
   kicker?: string;
   text?: string;
   accent?: string;

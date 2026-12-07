@@ -1,0 +1,112 @@
+{
+ "title": "Teddy Brown \u2014 style test",
+ "raw": "teddy-brown.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "Speaker",
+ "guest": {
+  "name": "Teddy",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 3,
+ "minShot": 1.0,
+ "brandPosition": "under-captions",
+ "captionFixes": {},
+ "parts": [
+  {
+   "name": "glass",
+   "lines": "19-20, 14-21",
+   "coldOpen": true,
+   "hook": [
+    "Ever want",
+    "to quit?"
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 16,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Ever want to quit?",
+     "text": "Nah.",
+     "accent": "teal"
+    },
+    {
+     "line": 19,
+     "offsetMs": 1500,
+     "type": "strike",
+     "style": "glass",
+     "kicker": "Rather get punched",
+     "from": "In the ring",
+     "to": "In the gym",
+     "accent": "gold"
+    },
+    {
+     "line": 21,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Why?",
+     "text": "To break through.",
+     "accent": "white"
+    }
+   ]
+  },
+  {
+   "name": "explainer",
+   "lines": "19-20, 14-21",
+   "coldOpen": true,
+   "hook": [
+    "Ever want",
+    "to quit?"
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 16,
+     "type": "gauge",
+     "kicker": "Ever want to quit?",
+     "left": "QUIT",
+     "right": "KEEP GOING"
+    },
+    {
+     "line": 19,
+     "offsetMs": 1500,
+     "type": "card",
+     "kicker": "Rather get punched",
+     "text": "In the gym, not the ring",
+     "accent": "gold"
+    }
+   ]
+  },
+  {
+   "name": "pop",
+   "lines": "19-20, 14-21",
+   "coldOpen": true,
+   "hook": [
+    "Ever want",
+    "to quit?"
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 16,
+     "type": "card",
+     "style": "pop",
+     "kicker": "Ever want to quit?",
+     "text": "Nah.",
+     "accent": "teal"
+    },
+    {
+     "line": 19,
+     "offsetMs": 1500,
+     "type": "card",
+     "style": "pop",
+     "text": "Gym > Ring",
+     "accent": "gold"
+    }
+   ]
+  }
+ ]
+}

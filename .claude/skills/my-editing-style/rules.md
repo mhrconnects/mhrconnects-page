@@ -37,3 +37,5 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - "Keep it raw, don't cut at the pauses, keep it real." → TikTok edits are one continuous take with captions and a title only.
 - After trying produced, raw, and raw + premium edits, the user decided: "not gonna use this for the main videos anymore, maybe the clipping". Main videos = his own edits; Claude does clips only, unless asked.
 - The user wants honest disagreement: give my real opinion first and stand by it with reasons; don't just follow a rule or agree to please, and don't flip when asked "what do you think".
+
+- Graphics (beats): only where they add something (2–3 per clip max), not on every line. Never on a line the guest contradicts. Styles: explainer (dark full-screen), glass (frosted card on footage, chest area so the face stays clear), pop (marker-highlight words). Test: interviews/teddy-styles.

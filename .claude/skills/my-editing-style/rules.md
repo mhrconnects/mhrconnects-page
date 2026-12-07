@@ -39,3 +39,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - The user wants honest disagreement: give my real opinion first and stand by it with reasons; don't just follow a rule or agree to please, and don't flip when asked "what do you think".
 
 - Graphics (beats): only where they add something (2–3 per clip max), not on every line. Never on a line the guest contradicts. Styles: explainer (dark full-screen), glass (frosted card on footage, chest area so the face stays clear), pop (marker-highlight words). Test: interviews/teddy-styles.
+- Ringside Real Talk from EP 5 on: every episode = long 16:9 video (Videos tab) + Shorts clips. EP 2 and EP 3 went out as Shorts only, so the Videos tab skips from EP 1 to EP 4; that was accepted, not to be redone.

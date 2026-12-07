@@ -1,6 +1,6 @@
 {
  "title": "Teddy Brown \u2014 unbeaten boxer interview",
- "keep": "1-36",
+ "keep": "1-62",
  "source": "teddy-brown",
  "host": "MHRCONNECTS",
  "guest": {
@@ -15,27 +15,32 @@
  "chapters": {
   "1": "Why he started boxing",
   "8": "Growing up on the estate",
-  "14": "Ever want to quit?",
-  "22": "Unbeaten, and the pressure",
-  "30": "Reading his opponent",
-  "35": "Advice at 18"
+  "14": "A target on his back",
+  "19": "Ever want to quit?",
+  "27": "Unbeaten, and the pressure",
+  "35": "Fight number five",
+  "39": "Reading his opponent",
+  "43": "Why he likes the 1v1",
+  "55": "Advice and 5 years",
+  "59": "Advice at 18"
  },
  "quotes": {
-  "19": [
+  "24": [
    "Gym,",
    "not the ring"
   ],
-  "31": [
+  "39": [
    "Look him",
    "in his eyes"
   ]
  },
  "stickers": {
   "6": "First fight: May",
-  "23": "Record: 4-0"
+  "28": "Record: 4-0"
  },
  "subscribeAt": [
-  60
+  60,
+  150
  ],
  "thumbnail": {
   "frameSec": 72,

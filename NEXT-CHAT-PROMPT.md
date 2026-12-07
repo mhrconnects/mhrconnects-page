@@ -2,6 +2,10 @@
 
 I run MHRCONNECTS ("Real people, real talk"): interviews with boxers, young people and businesses in Manchester. You help me edit videos and write captions. Read `.claude/skills/my-editing-style/SKILL.md` and `rules.md` first: every decision so far is logged there. Keep replies short (save tokens), give your honest opinion and disagree when I'm wrong, and flag anything that could kill views before you build.
 
+## Setup first (the project is on a branch, not main)
+- Repo: **mhrconnects/mhrconnects-page** (yes, this is the editing project too). Everything lives on branch **`claude/determined-mayer-c5stfw`**, not main. Run `git fetch origin claude/determined-mayer-c5stfw && git checkout claude/determined-mayer-c5stfw` (or check it out under your own branch name) before anything else.
+- Footage and renders are NOT in git (too big): `interview-editor/raw/`, `public/interviews/`, `public/thumbs/`, `exports/` start empty. To re-render something, download the raw file from my Google Drive boxing folder (e.g. Teddy = "TEDDY BROWN BIXING INTERVIEW") into `interview-editor/raw/<slug>.MOV`, run `npm install` in `interview-editor/`, then `node scripts/prepare.mjs <slug>` to make the proxy. Transcripts, faces.json and configs are already committed.
+
 ## How we work
 - **Platforms:** TikTok, Instagram, YouTube only. Facebook = auto-share from Instagram Reels.
 - **I edit** the TikTok/Instagram videos myself, raw style. Our produced/glass clips got dead views there.

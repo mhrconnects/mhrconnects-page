@@ -1,0 +1,194 @@
+{
+  "title": "Teddy Brown — YouTube clips",
+  "raw": "teddy-brown.MOV",
+  "host": "MHRCONNECTS",
+  "hostLabel": "Speaker",
+  "guest": {
+    "name": "Teddy",
+    "role": "Boxer"
+  },
+  "guestSide": "right",
+  "layout": "speaker",
+  "format": "clips",
+  "maxGap": 3,
+  "minShot": 1.0,
+  "brandPosition": "under-captions",
+  "captionFixes": {},
+  "parts": [
+    {
+      "name": "never-quit",
+      "lines": "19-20, 14-21",
+      "coldOpen": true,
+      "hook": [
+        "Ever want",
+        "to quit?"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 16,
+          "type": "gauge",
+          "kicker": "Ever want to quit?",
+          "left": "QUIT",
+          "right": "KEEP GOING"
+        },
+        {
+          "line": 17,
+          "type": "card",
+          "kicker": "Honestly",
+          "text": "I like getting punched.",
+          "accent": "red"
+        },
+        {
+          "line": 19,
+          "type": "card",
+          "kicker": "Rather get punched",
+          "text": "In the gym, not the ring",
+          "accent": "gold"
+        },
+        {
+          "line": 21,
+          "type": "card",
+          "kicker": "It makes you",
+          "text": "Break through.",
+          "accent": "teal"
+        }
+      ]
+    },
+    {
+      "name": "unbeaten",
+      "lines": "22-29",
+      "hook": [
+        "Unbeaten.",
+        "4 fights, 4 wins"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 23,
+          "type": "counter",
+          "kicker": "His record",
+          "value": 4,
+          "label": "wins · 0 losses",
+          "accent": "gold"
+        },
+        {
+          "line": 28,
+          "type": "strike",
+          "kicker": "First fights",
+          "from": "Panicked",
+          "to": "Pick your shots",
+          "accent": "teal"
+        }
+      ]
+    },
+    {
+      "name": "why-boxing",
+      "lines": "1-7",
+      "hook": [
+        "Why he",
+        "started boxing"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 2,
+          "type": "card",
+          "kicker": "Always loved",
+          "text": "Combat sports",
+          "accent": "gold"
+        },
+        {
+          "line": 3,
+          "type": "card",
+          "kicker": "So he could",
+          "text": "Protect himself",
+          "accent": "red"
+        },
+        {
+          "line": 6,
+          "type": "card",
+          "kicker": "First gym: March",
+          "text": "First fight: May",
+          "accent": "teal"
+        }
+      ]
+    },
+    {
+      "name": "look-in-his-eyes",
+      "lines": "30-34",
+      "hook": [
+        "How he reads",
+        "his opponent"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 31,
+          "type": "card",
+          "kicker": "How he reads them",
+          "text": "Look him in the eyes.",
+          "accent": "gold"
+        },
+        {
+          "line": 34,
+          "type": "card",
+          "kicker": "In the ring",
+          "text": "You vs him.",
+          "accent": "teal"
+        }
+      ]
+    },
+    {
+      "name": "estate",
+      "lines": "8-13",
+      "hook": [
+        "Growing up",
+        "on the estate"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 10,
+          "type": "card",
+          "kicker": "Where he grew up",
+          "text": "The estate.",
+          "accent": "gold"
+        },
+        {
+          "line": 11,
+          "type": "card",
+          "kicker": "People talk, but",
+          "text": "They don't know me.",
+          "accent": "red"
+        }
+      ]
+    },
+    {
+      "name": "advice-at-18",
+      "lines": "35-36",
+      "hook": [
+        "I'm 18.",
+        "What's your advice?"
+      ],
+      "motionGraphics": false,
+      "beats": [
+        {
+          "line": 36,
+          "type": "card",
+          "kicker": "His advice",
+          "text": "Don't slack.",
+          "accent": "gold"
+        },
+        {
+          "line": 36,
+          "type": "card",
+          "offsetMs": 4500,
+          "kicker": "And",
+          "text": "Keep praying. Stay blessed.",
+          "accent": "teal"
+        }
+      ]
+    }
+  ]
+}

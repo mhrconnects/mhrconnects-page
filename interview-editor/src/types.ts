@@ -13,6 +13,21 @@ export type Clip = {
 export type Word = { text: string; startMs: number; endMs: number; timestampMs: number; confidence: null; speaker: Speaker; pageBreakAfter: boolean };
 export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: Speaker };
 export type Sticker = { startMs: number; text: string };
+export type Beat = {
+  startMs: number;
+  endMs: number;
+  type: "card" | "counter" | "gauge" | "strike";
+  kicker?: string;
+  text?: string;
+  accent?: string;
+  value?: number;
+  suffix?: string;
+  label?: string;
+  left?: string;
+  right?: string;
+  from?: string;
+  to?: string;
+};
 export type Part = {
   name: string | null;
   // small white labels at the top (native style), e.g. ["Part 2", "Ringside Real Talk"]
@@ -29,6 +44,7 @@ export type Part = {
   words: Word[];
   quotes: Quote[];
   stickers: Sticker[];
+  beats: Beat[];
 };
 export type Interview = {
   slug: string;

@@ -1,6 +1,7 @@
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
+import { Beats } from "./Beats";
 import { Quotes, Stickers } from "./MotionGraphics";
 import { Brand, BrandUnderCaptions, ComingUp, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
@@ -84,6 +85,7 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
         </Sequence>
       ) : null}
       <NameTags from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />
+      <Beats beats={part.beats} />
       <Captions words={part.words} quotes={part.quotes} />
       <Quotes quotes={part.quotes} />
       <Stickers stickers={part.stickers} />

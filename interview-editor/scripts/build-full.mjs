@@ -108,6 +108,31 @@ const build = (slug) => {
   console.log(`${slug}-youtube: ${Math.floor(total / FPS / 60)}:${String(Math.round((total / FPS) % 60)).padStart(2, "0")} (teaser ${(teaserFrames / FPS).toFixed(1)}s, ${chapters.length} chapters)`);
   // chapter times for the YouTube description
   console.log(chapters.map((ch) => `${Math.floor(ch.startMs / 60000)}:${String(Math.floor((ch.startMs / 1000) % 60)).padStart(2, "0")} ${ch.label}`).join("\n"));
+  // frame {w, right}: punch in to a 16:9 box w px wide that follows the guest's face, with its right
+  // edge `right` px past the face (leaves out someone on the guest's right). Splits segments where
+  // the camera moved, so each piece gets its own framing.
+  let framed = segments;
+  if (c.frame) {
+    const tr = JSON.parse(fs.readFileSync(path.join(root, "interviews", c.source, "track.json"), "utf8"));
+    const want = (sec) => {
+      const fx = tr.guest[Math.min(tr.guest.length - 1, Math.max(0, Math.round(sec / tr.step)))];
+      return Math.round(Math.min(1920 - c.frame.w, Math.max(0, fx + c.frame.right - c.frame.w)));
+    };
+    framed = [];
+    for (const sg of segments) {
+      let piece = { ...sg, durationInFrames: 0, frameX: want(sg.trimBefore / FPS) };
+      for (let k = 0; k < sg.durationInFrames; k += 15) {
+        const x = want((sg.trimBefore + k) / FPS);
+        if (Math.abs(x - piece.frameX) > 90 && k - (piece.trimBefore - sg.trimBefore) >= 60) {
+          piece.durationInFrames = k - (piece.trimBefore - sg.trimBefore);
+          framed.push(piece);
+          piece = { ...sg, from: sg.from + k, trimBefore: sg.trimBefore + k, durationInFrames: 0, frameX: x };
+        }
+      }
+      piece.durationInFrames = sg.from + sg.durationInFrames - piece.from;
+      framed.push(piece);
+    }
+  }
   return {
     slug,
     source: c.source,
@@ -120,12 +145,13 @@ const build = (slug) => {
     totalFrames: total,
     nameTagMs: guestLine ? lineAt[guestLine.idx].startMs : (firstGuest.from / FPS) * 1000,
     subscribeAt: (c.subscribeAt ?? []).map((s) => Math.round(s * FPS)),
-    segments,
+    segments: framed,
     words,
     chapters,
     quotes,
     stickers,
     thumbnail: c.thumbnail ?? null,
+    frame: c.frame ?? null,
   };
 };
 

@@ -31,11 +31,12 @@ export type FullInterview = {
   totalFrames: number;
   nameTagMs: number;
   subscribeAt: number[];
-  segments: { kind: "teaser" | "main"; from: number; durationInFrames: number; trimBefore: number }[];
+  segments: { kind: "teaser" | "main"; from: number; durationInFrames: number; trimBefore: number; frameX?: number }[];
   words: FullWord[];
   chapters: { startMs: number; label: string }[];
   quotes: { startMs: number; endMs: number; lines: string[]; speaker: Speaker }[];
   stickers: { startMs: number; text: string }[];
+  frame?: { y: number; w: number; right: number } | null;
   thumbnail: { frameSec: number; cropX: number; cropY: number; cropW: number; lines: [string, string] } | null;
 };
 
@@ -410,7 +411,7 @@ const EndCard: React.FC<{ data: FullInterview }> = ({ data }) => {
       {/* last frame of the interview, frozen and blurred */}
       <Freeze frame={0}>
         <AbsoluteFill style={{ filter: "blur(24px) brightness(0.35)", scale: 1.08 }}>
-          <Video src={src} trimBefore={last.trimBefore + last.durationInFrames - 1} muted style={{ width: 1920, height: 1080 }} />
+          <Video src={src} trimBefore={last.trimBefore + last.durationInFrames - 1} muted style={videoStyle(data.frame, last.frameX)} />
         </AbsoluteFill>
       </Freeze>
       {/* left half: message; right half left free for YouTube end-screen elements */}
@@ -448,6 +449,14 @@ const EndCard: React.FC<{ data: FullInterview }> = ({ data }) => {
   );
 };
 
+// frame: punch in on part of the shot (e.g. to leave someone out). Scales the 1920x1080 source so
+// the box {x, y, w} (16:9) fills the screen.
+const videoStyle = (f: { y: number; w: number } | null | undefined, x?: number): React.CSSProperties => {
+  if (!f || x == null) return { width: 1920, height: 1080 };
+  const s = 1920 / f.w;
+  return { width: 1920 * s, height: 1080 * s, marginLeft: -x * s, marginTop: -f.y * s, maxWidth: "none" };
+};
+
 // ---------- composition ----------
 
 export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) => {
@@ -460,7 +469,7 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {data.segments.map((s, i) => (
         <Sequence key={i} name={`${s.kind} ${i}`} from={s.from} durationInFrames={s.durationInFrames} premountFor={30}>
-          <Video src={src} trimBefore={s.trimBefore} style={{ width: 1920, height: 1080 }} />
+          <Video src={src} trimBefore={s.trimBefore} style={videoStyle(data.frame, s.frameX)} />
         </Sequence>
       ))}
       <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 100%)" }} />

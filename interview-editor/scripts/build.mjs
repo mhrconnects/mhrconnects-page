@@ -122,13 +122,18 @@ const buildInterview = (slug) => {
       return w.reduce((a, b) => a + b, 0) / w.length;
     });
   const track = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4) };
+  // saved so the long-form build can follow the guest too
+  fs.writeFileSync(path.join(dir, "track.json"), JSON.stringify({ step: faces.step, guest: track.guest.map(Math.round) }));
   // A host in profile faces the guest: shift slightly away from the guest to leave looking room.
   track.host = track.host.map((x, k) => x + (guestLeft ? 20 : -20));
   const clamp = (x) => Math.min(W - CROP_W / 2, Math.max(CROP_W / 2, x));
   const cropFor = (who, a, b) => {
     const ks = [];
     for (let t = a; t <= b + 1e-6; t += 0.5) ks.push(track[who][Math.min(N - 1, Math.round(t / faces.step))]);
-    return Math.round(clamp(median(ks))); // locked per shot: no panning
+    let x = clamp(median(ks));
+    // guestShift: move the guest crop sideways (px) to leave out someone sitting right next to them
+    if (who === "guest" && config.guestShift) x = clamp(x + config.guestShift);
+    return Math.round(x); // locked per shot: no panning
   };
   // Face height for zoomed shots: median face y near the shot, else over the whole video.
   const cropYFor = (who, a, b) => {
@@ -198,9 +203,9 @@ const buildInterview = (slug) => {
           durationInFrames: s.end - s.start,
           trimBefore: s.start,
           speaker: s.speaker,
-          cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(config.guestOnly ? "guest" : s.speaker, s.start / FPS, s.end / FPS),
+          cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
           zoom,
-          cropY: zoom > 1 ? cropYFor(config.guestOnly ? "guest" : s.speaker, s.start / FPS, s.end / FPS) : null,
+          cropY: zoom > 1 ? cropYFor(s.speaker, s.start / FPS, s.end / FPS) : null,
         });
       }
       const offsetMs = (outFrame - gStart) * (1000 / FPS);

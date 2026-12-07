@@ -1,9 +1,9 @@
 # Ringside Real Talk EP 4 — Teddy Brown
 
-Order: post the long video first, then one clip a day. Add the long video **and** all 5 clips to the
+Order: post the long video first, then one clip a day. Add the long video **and** all 6 clips to the
 "Ringside Real Talk" playlist, with the long video at the top.
 
-## Long video (YouTube, 2:29)
+## Long video (YouTube, 2:43)
 **Title:** `Unbeaten Boxer: 4 Fights, 4 Wins 🥊 | Ringside Real Talk EP 4`
 **Thumbnail:** thumbnail.jpg
 ```
@@ -15,6 +15,7 @@ Ringside Real Talk EP 4 🥊 Teddy, unbeaten, 4 fights and 4 wins, on fight nigh
 0:52 Ever want to quit?
 1:24 Unbeaten, and the pressure
 1:57 Reading his opponent
+2:21 Advice at 18
 
 Real people, real talk. 🎤
 
@@ -41,3 +42,4 @@ Full video in the Ringside Real Talk playlist 🎥
 | 3 | clip3-why-boxing | `Why He Started Boxing 🥊 \| Ringside Real Talk EP 4` | First gym in March. First fight in May. Here's why he started 👇 #RingsideRealTalk #boxing | Why he started boxing 🥊 #boxing |
 | 4 | clip4-look-in-his-eyes | `How An Unbeaten Boxer Reads His Opponent 👀 \| Ringside Real Talk EP 4` | "Look him in his eyes." How he reads an opponent 👇 #RingsideRealTalk #boxing | "Look him in his eyes." 👀🥊 #boxing |
 | 5 | clip5-estate | `Growing Up On The Estate 🏠 \| Ringside Real Talk EP 4` | "People can say what they want, they don't know me." Real talk 👇 #RingsideRealTalk #realtalk | Growing up on the estate. Real talk 🎤 #interview |
+| 6 | clip6-advice-at-18 | `I'm 18. What's Your Advice? 🎂 \| Ringside Real Talk EP 4` | I asked an unbeaten boxer for advice at 18: "Don't slack." 👇 #RingsideRealTalk #lifeadvice | "Don't slack. Keep praying. Stay blessed." 🙏 #lifeadvice |

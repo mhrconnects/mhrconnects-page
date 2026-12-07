@@ -145,7 +145,35 @@
      "accent": "red"
     }
    ]
+  },
+  {
+   "name": "advice-at-18",
+   "lines": "35-36",
+   "hook": [
+    "I'm 18.",
+    "What's your advice?"
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 36,
+     "type": "card",
+     "style": "glass",
+     "kicker": "His advice",
+     "text": "Don't slack.",
+     "accent": "gold"
+    },
+    {
+     "line": 36,
+     "offsetMs": 4500,
+     "type": "card",
+     "style": "glass",
+     "kicker": "And",
+     "text": "Keep praying. Stay blessed.",
+     "accent": "teal"
+    }
+   ]
   }
  ],
- "guestOnly": true
+ "guestShift": -110
 }

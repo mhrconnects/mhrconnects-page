@@ -3,19 +3,18 @@
 Order: post the long video first, then one clip a day. Add the long video **and** all 6 clips to the
 "Ringside Real Talk" playlist, with the long video at the top.
 
-## Long video (YouTube, 2:43)
+## Long video (YouTube, 2:38)
 **Title:** `Unbeaten Boxer: 4 Fights, 4 Wins 🥊 | Ringside Real Talk EP 4`
 **Thumbnail:** thumbnail.jpg
 ```
 Ringside Real Talk EP 4 🥊 Teddy, unbeaten, 4 fights and 4 wins, on fight night.
 
-0:00 Intro
-0:05 Why he started boxing
-0:32 Growing up on the estate
-0:52 Ever want to quit?
-1:24 Unbeaten, and the pressure
-1:57 Reading his opponent
-2:21 Advice at 18
+0:00 Why he started boxing
+0:26 Growing up on the estate
+0:46 Ever want to quit?
+1:18 Unbeaten, and the pressure
+1:52 Reading his opponent
+2:15 Advice at 18
 
 Real people, real talk. 🎤
 

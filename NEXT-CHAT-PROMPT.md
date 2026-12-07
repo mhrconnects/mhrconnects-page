@@ -9,7 +9,7 @@ I run MHRCONNECTS ("Real people, real talk"): interviews with boxers, young peop
 - **YouTube captions:** always give title + full description + hashtags together, ready to paste.
 - **TikTok/IG captions:** hook line, quote, question, 4–5 hashtags. Never write "YouTube" on TikTok; say "link in bio".
 - Never post the same video on two TikTok accounts (main / mhrdaily).
-- Files under 100 MB. No phone numbers or contact swaps.
+- Files: a send over 100 MB failed once, so we've compressed to under 100 MB. Test first (see below); if big files send fine, send full quality instead. No phone numbers or contact swaps.
 
 ## Series: Ringside Real Talk (boxers)
 - EP 1 James (long video), EP 2 James Acheson (Short), EP 3 Sam Cullen (Short), EP 4 Teddy Brown (long 4:08 + 6 Shorts).
@@ -23,6 +23,9 @@ I run MHRCONNECTS ("Real people, real talk"): interviews with boxers, young peop
 - Teddy clip 1 is up on TikTok and Instagram (glass version).
 - Still to check by ear: Teddy full video ~3:35 "Chilling in Dubai"; clip 1 ~0:16 "I want to be the best person in there".
 - I'm cutting raw TikTok clips of Teddy myself. Best moments (raw file times): 2:43–3:29 "on their ones they get splattered", 3:32–3:41 "don't be a sh*tbag and follow me", 3:41–3:47 "chilling in Dubai", 0:45–1:05 "target on my back", 0:27–0:46 estate.
+
+## First: test big file sending
+Render the Teddy full video at full quality (`npx remotion render teddy-brown-full-youtube exports/teddy-brown/teddy-full-hq.mp4 --codec=h264 --crf=18`, about 140 MB+) and send it to me. If it arrives, stop compressing from now on and save that as a rule. If it fails, keep compressing under 100 MB.
 
 ## Next job: EP 5
 I have a new interview, about 5 minutes, filmed 9:16. It's on my Google Drive (boxing folder; ask me which file — "T2THEB" and "Dani bobo" are there, not yet edited).

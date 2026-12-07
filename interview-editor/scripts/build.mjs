@@ -198,9 +198,9 @@ const buildInterview = (slug) => {
           durationInFrames: s.end - s.start,
           trimBefore: s.start,
           speaker: s.speaker,
-          cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
+          cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(config.guestOnly ? "guest" : s.speaker, s.start / FPS, s.end / FPS),
           zoom,
-          cropY: zoom > 1 ? cropYFor(s.speaker, s.start / FPS, s.end / FPS) : null,
+          cropY: zoom > 1 ? cropYFor(config.guestOnly ? "guest" : s.speaker, s.start / FPS, s.end / FPS) : null,
         });
       }
       const offsetMs = (outFrame - gStart) * (1000 / FPS);

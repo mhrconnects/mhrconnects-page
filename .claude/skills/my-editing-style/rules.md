@@ -42,3 +42,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Ringside Real Talk from EP 5 on: every episode = long 16:9 video (Videos tab) + Shorts clips. EP 2 and EP 3 went out as Shorts only, so the Videos tab skips from EP 1 to EP 4; that was accepted, not to be redone.
 - Playlist "Ringside Real Talk" = full episodes only, never clips (confirmed again for EP 4).
 - Platforms (from 7 Dec): focus on TikTok, Instagram, YouTube only. Captions for those three only. Facebook = auto-share from Instagram Reels. Snapchat, X, Threads, LinkedIn dropped for now.
+- YouTube captions: ALWAYS give title + full description + hashtags together for every video, ready to paste. Never one without the others.

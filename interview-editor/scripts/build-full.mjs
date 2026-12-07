@@ -34,12 +34,16 @@ const build = (slug) => {
     return { idx: i + 1, start: cap.startMs / 1000, end: cap.endMs / 1000, speaker, text: c.captionFixes?.[i + 1] ?? text };
   });
   const line = (n) => lines[n - 1];
+  // optional real per-word timings (words.json: { lineIdx: [[word, startSec, endSec], ...] })
+  const wf = path.join(dir, "words.json");
+  const wordTimes = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : null;
+  const maxGap = c.maxGap ?? MAX_GAP;
 
   // runs of kept lines (pauses up to MAX_GAP stay in)
   const runs = [];
   for (const n of parseLines(c.keep)) {
     const r = runs.at(-1);
-    if (r && r.at(-1).idx === n - 1 && line(n).start - r.at(-1).end <= MAX_GAP) r.push(line(n));
+    if (r && r.at(-1).idx === n - 1 && line(n).start - r.at(-1).end <= maxGap) r.push(line(n));
     else runs.push([line(n)]);
   }
 
@@ -57,9 +61,17 @@ const build = (slug) => {
       const ws = l.text.split(" ").filter(Boolean);
       const wts = ws.map((w) => w.length + 2);
       const tot = wts.reduce((a, b) => a + b, 0);
+      const real = wordTimes?.[l.idx];
       let t = l.start;
       ws.forEach((w, i) => {
-        const d = ((l.end - l.start) * wts[i]) / tot;
+        let d = ((l.end - l.start) * wts[i]) / tot;
+        if (real?.length) {
+          // map caption word i onto the spoken words it covers
+          const a = Math.floor((i * real.length) / ws.length);
+          const b = Math.max(a, Math.floor(((i + 1) * real.length) / ws.length) - 1);
+          t = real[a][1];
+          d = Math.max(0.08, (i === ws.length - 1 ? real.at(-1)[2] : real[Math.min(real.length - 1, b + 1)][1]) - t);
+        }
         words.push({
           text: " " + w,
           startMs: Math.round((t + shift) * 1000),

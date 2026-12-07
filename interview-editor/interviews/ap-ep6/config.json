@@ -1,6 +1,6 @@
 {
  "title": "AP — before and after his last fight",
- "keep": "1-61, 80-114, 116-117, 119-120, 122-126, 133-160, 162-176, 186-209, 236-260",
+ "keep": "1-61, 80-114, 116-209, 236-260",
  "source": "ap-ep6",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
@@ -62,6 +62,7 @@
    "side": "right"
   }
  },
+ "maxGap": 999,
  "stickerStyle": "glass",
  "hookPosition": "bottom",
  "quotePunchIn": true,

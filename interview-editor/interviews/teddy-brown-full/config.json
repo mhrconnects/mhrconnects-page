@@ -40,9 +40,9 @@
  ],
  "thumbnail": {
   "frameSec": 72,
-  "cropX": 780,
-  "cropY": 0,
-  "cropW": 960,
+  "cropX": 590,
+  "cropY": 160,
+  "cropW": 800,
   "lines": [
    "UNBEATEN",
    "4 FIGHTS, 4 WINS"

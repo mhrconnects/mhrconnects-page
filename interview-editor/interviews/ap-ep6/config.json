@@ -39,11 +39,48 @@
   "113": [
    "Treat them like",
    "diamonds"
+  ],
+  "245": [
+   "People don't like",
+   "seeing others succeed"
   ]
  },
  "stickers": {
-  "34": "Started boxing at 33",
-  "124": "Round 2 stoppage"
+  "34": {
+   "text": "Started boxing at 33",
+   "sub": "Overweight · bucket list",
+   "side": "left"
+  },
+  "50": {
+   "text": "16+ fights",
+   "sub": "Started at 33",
+   "side": "left"
+  },
+  "175": {
+   "text": "Retired",
+   "sub": "After 16 fights",
+   "side": "right"
+  }
+ },
+ "stickerStyle": "glass",
+ "hookPosition": "bottom",
+ "quotePunchIn": true,
+ "nameTagLine": 9,
+ "sections": {
+  "5": [
+   "Before the fight",
+   "Fight day · his last ever bout"
+  ],
+  "116": [
+   "After the fight",
+   "Straight after the final bell"
+  ]
+ },
+ "callback": {
+  "line": 124,
+  "said": "I'm going to outclass him",
+  "result": "Round 2 stoppage",
+  "side": "left"
  },
  "subscribeAt": [
   90,

@@ -35,7 +35,12 @@ export type FullInterview = {
   words: FullWord[];
   chapters: { startMs: number; label: string }[];
   quotes: { startMs: number; endMs: number; lines: string[]; speaker: Speaker }[];
-  stickers: { startMs: number; text: string }[];
+  stickers: { startMs: number; text: string; sub?: string; side?: "left" | "right" }[];
+  sections?: { startMs: number; title: string; sub?: string }[];
+  callback?: { startMs: number; said: string; result: string; side: "left" | "right" } | null;
+  stickerStyle?: "sticker" | "glass";
+  hookPosition?: "top" | "bottom";
+  quotePunchIn?: boolean;
   frame?: { y: number; w: number; right: number } | null;
   thumbnail: { frameSec: number; cropX: number; cropY: number; cropW: number; lines: [string, string] } | null;
 };
@@ -89,7 +94,7 @@ const Flash: React.FC = () => {
   return <AbsoluteFill style={{ backgroundColor: "white", opacity: interpolate(frame, [0, 6], [0.85, 0], clamp) }} />;
 };
 
-const Hook: React.FC<{ hook: [string, string] }> = ({ hook }) => {
+const Hook: React.FC<{ hook: [string, string]; bottom?: boolean }> = ({ hook, bottom }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const out = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], clamp);
@@ -100,7 +105,7 @@ const Hook: React.FC<{ hook: [string, string] }> = ({ hook }) => {
     scale: interpolate(frame, [s, s + 6], [1.8, 1], { ...clamp, easing: ease, output: "perceptual-scale" as const }),
   });
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 110 }}>
+    <AbsoluteFill style={bottom ? { alignItems: "center", justifyContent: "flex-end", paddingBottom: 230 } : { alignItems: "center", top: 110 }}>
       <Interactive.Div
         name="Hook"
         style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, opacity: out, rotate: "-2deg", fontFamily: headlineFont, textTransform: "uppercase", lineHeight: 1, whiteSpace: "nowrap" }}
@@ -340,6 +345,109 @@ const Quote: React.FC<{ lines: string[]; speaker: Speaker }> = ({ lines, speaker
   );
 };
 
+const glassCard: React.CSSProperties = {
+  background: "linear-gradient(135deg, rgba(25,25,25,0.62), rgba(25,25,25,0.38))",
+  backdropFilter: "blur(26px) saturate(1.5)",
+  border: "2px solid rgba(255,255,255,0.45)",
+  boxShadow: "0 30px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6)",
+  borderRadius: 36,
+};
+
+// Frosted card at chest height, on one side of the frame (keeps faces clear).
+const GlassSticker: React.FC<{ text: string; sub?: string; side?: "left" | "right" }> = ({ text, sub, side = "right" }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const dir = side === "right" ? 1 : -1;
+  return (
+    <AbsoluteFill style={{ top: 620, alignItems: side === "right" ? "flex-end" : "flex-start", paddingLeft: 90, paddingRight: 90 }}>
+      <Interactive.Div
+        name={`Glass ${text}`}
+        style={{
+          ...glassCard,
+          padding: "26px 40px",
+          opacity: inOut(frame, durationInFrames, 8),
+          translate: interpolate(frame, [0, 0.45 * fps], [`${dir * 60}px 0px`, "0px 0px"], { ...clamp, easing: ease }),
+        }}
+      >
+        <div style={{ fontFamily: headlineFont, fontSize: 64, lineHeight: 1, color: "white", textTransform: "uppercase", textShadow: "0 4px 18px rgba(0,0,0,0.45)" }}>{text}</div>
+        {sub ? <div style={{ marginTop: 10, fontFamily: bodyFont, fontWeight: 700, fontSize: 32, color: COLORS.guest, letterSpacing: 2, textTransform: "uppercase" }}>{sub}</div> : null}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+// Big cinematic section card: thin gold rules, title, small subtitle.
+const Section: React.FC<{ title: string; sub?: string }> = ({ title, sub }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const o = inOut(frame, durationInFrames, 10);
+  const line = interpolate(frame, [0, 0.6 * fps], [0, 1], { ...clamp, easing: ease });
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", backgroundColor: `rgba(0,0,0,${0.35 * o})` }}>
+      <Interactive.Div name={`Section ${title}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, opacity: o }}>
+        <div style={{ width: 520 * line, height: 4, backgroundColor: COLORS.guest }} />
+        <div
+          style={{
+            fontFamily: headlineFont,
+            fontSize: 150,
+            lineHeight: 1,
+            color: "white",
+            textTransform: "uppercase",
+            letterSpacing: interpolate(frame, [0, durationInFrames], [10, 18]),
+            textShadow: "0 12px 50px rgba(0,0,0,0.7)",
+          }}
+        >
+          {title}
+        </div>
+        {sub ? <div style={{ fontFamily: bodyFont, fontWeight: 700, fontSize: 40, color: COLORS.guest, letterSpacing: 6, textTransform: "uppercase" }}>{sub}</div> : null}
+        <div style={{ width: 520 * line, height: 4, backgroundColor: COLORS.guest }} />
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+// Callback: what he said before the fight, then the result with a tick.
+const Callback: React.FC<{ said: string; result: string; side: "left" | "right" }> = ({ said, result, side }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const r = Math.round(1.1 * fps);
+  return (
+    <AbsoluteFill style={{ top: 540, alignItems: side === "right" ? "flex-end" : "flex-start", paddingLeft: 90, paddingRight: 90 }}>
+      <Interactive.Div
+        name="Callback"
+        style={{
+          ...glassCard,
+          width: 640,
+          padding: "30px 40px",
+          opacity: inOut(frame, durationInFrames, 8),
+          translate: interpolate(frame, [0, 0.45 * fps], [`${side === "right" ? 60 : -60}px 0px`, "0px 0px"], { ...clamp, easing: ease }),
+        }}
+      >
+        <div style={{ fontFamily: bodyFont, fontWeight: 800, fontSize: 28, letterSpacing: 4, color: "rgba(255,255,255,0.75)" }}>BEFORE THE FIGHT HE SAID</div>
+        <div style={{ marginTop: 10, fontFamily: headlineFont, fontSize: 58, lineHeight: 1.05, color: "white", textTransform: "uppercase" }}>“{said}”</div>
+        <div
+          style={{
+            marginTop: 22,
+            display: "flex",
+            alignItems: "center",
+            gap: 18,
+            opacity: interpolate(frame, [r, r + 6], [0, 1], clamp),
+            scale: interpolate(frame, [r, r + 8], [0.7, 1], { ...clamp, easing: overshoot }),
+            transformOrigin: "0% 50%",
+          }}
+        >
+          <div style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: COLORS.guest, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          </div>
+          <div style={{ fontFamily: headlineFont, fontSize: 54, color: COLORS.guest, textTransform: "uppercase" }}>{result}</div>
+        </div>
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
 const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, speaker }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -359,15 +467,18 @@ const CaptionPage: React.FC<{ page: TikTokPage; speaker: Speaker }> = ({ page, s
           WebkitTextStroke: "12px black",
           paintOrder: "stroke fill",
           textShadow: "0 8px 24px rgba(0,0,0,0.6)",
-          whiteSpace: "pre-wrap",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          columnGap: "0.42em",
           scale: interpolate(frame, [0, 5], [0.9, 1], { ...clamp, easing: ease }),
         }}
       >
         {page.tokens.map((t, i) => {
           const on = t.fromMs <= now && t.toMs > now;
           return (
-            <span key={i} style={{ display: "inline-block", color: on ? COLORS[speaker] : "white", scale: on ? 1.06 : 1 }}>
-              {t.text}
+            <span key={i} style={{ display: "inline-block", color: on ? COLORS[speaker] : "white", scale: on ? 1.04 : 1 }}>
+              {t.text.trim()}
             </span>
           );
         })}
@@ -465,13 +576,19 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
   const src = staticFile(`interviews/${data.source}.mp4`);
   const hookFrom = data.teaserFrames;
   const hookLen = Math.round(4.5 * fps);
+  const frame = useCurrentFrame();
+  const nowMs = (frame / fps) * 1000;
+  const punched = data.quotePunchIn && data.quotes.some((q) => nowMs >= q.startMs - 50 && nowMs < q.endMs + QUOTE_HOLD_MS);
+  const sectionAt = new Set((data.sections ?? []).map((s) => s.startMs));
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      {data.segments.map((s, i) => (
-        <Sequence key={i} name={`${s.kind} ${i}`} from={s.from} durationInFrames={s.durationInFrames} premountFor={30}>
-          <Video src={src} trimBefore={s.trimBefore} style={videoStyle(data.frame, s.frameX)} />
-        </Sequence>
-      ))}
+      <AbsoluteFill style={{ scale: punched ? 1.12 : 1 }}>
+        {data.segments.map((s, i) => (
+          <Sequence key={i} name={`${s.kind} ${i}`} from={s.from} durationInFrames={s.durationInFrames} premountFor={30}>
+            <Video src={src} trimBefore={s.trimBefore} style={videoStyle(data.frame, s.frameX)} />
+          </Sequence>
+        ))}
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 100%)" }} />
 
       {data.teaserFrames ? (
@@ -485,13 +602,13 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
         </>
       ) : null}
       <Sequence name="Hook" from={hookFrom} durationInFrames={hookLen}>
-        <Hook hook={data.hook} />
+        <Hook hook={data.hook} bottom={data.hookPosition === "bottom"} />
       </Sequence>
       <Sequence name="Badge" from={hookFrom + hookLen} durationInFrames={data.mainEnd - hookFrom - hookLen}>
         <Badge host={data.host} motto={data.motto} />
       </Sequence>
       {data.chapters
-        .filter((c) => ms(c.startMs) >= hookFrom + hookLen)
+        .filter((c) => ms(c.startMs) >= hookFrom + hookLen && !sectionAt.has(c.startMs))
         .map((c, i) => (
           <Sequence key={i} name={`Chapter: ${c.label}`} from={ms(c.startMs)} durationInFrames={Math.round(3.5 * fps)}>
             <Chapter label={c.label} />
@@ -501,10 +618,20 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
         <NameTag name={data.guest.name} role={data.guest.role} />
       </Sequence>
       {data.stickers.map((s, i) => (
-        <Sequence key={i} name={`Sticker: ${s.text}`} from={ms(s.startMs)} durationInFrames={Math.round(2.8 * fps)}>
-          <Sticker text={s.text} />
+        <Sequence key={i} name={`Sticker: ${s.text}`} from={ms(s.startMs)} durationInFrames={Math.round((data.stickerStyle === "glass" ? 3.6 : 2.8) * fps)}>
+          {data.stickerStyle === "glass" ? <GlassSticker text={s.text} sub={s.sub} side={s.side} /> : <Sticker text={s.text} />}
         </Sequence>
       ))}
+      {(data.sections ?? []).map((s, i) => (
+        <Sequence key={i} name={`Section: ${s.title}`} from={ms(s.startMs)} durationInFrames={Math.round(2.6 * fps)}>
+          <Section title={s.title} sub={s.sub} />
+        </Sequence>
+      ))}
+      {data.callback ? (
+        <Sequence name="Callback" from={ms(data.callback.startMs)} durationInFrames={Math.round(5 * fps)}>
+          <Callback said={data.callback.said} result={data.callback.result} side={data.callback.side} />
+        </Sequence>
+      ) : null}
       {data.subscribeAt
         .filter((f) => f < data.mainEnd - 5 * fps)
         .map((f, i) => (

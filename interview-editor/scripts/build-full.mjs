@@ -100,7 +100,12 @@ const build = (slug) => {
     .map(([n, l]) => ({ ...at(n), lines: l, speaker: line(Number(n)).speaker }));
   const stickers = Object.entries(c.stickers ?? {})
     .filter(([n]) => at(n))
-    .map(([n, text]) => ({ startMs: at(n).startMs, text }));
+    .map(([n, v]) => (typeof v === "string" ? { startMs: at(n).startMs, text: v } : { startMs: at(n).startMs, ...v }));
+  // optional premium graphics: section title cards, a prediction->result callback card
+  const sections = Object.entries(c.sections ?? {})
+    .filter(([n]) => at(n))
+    .map(([n, [title, sub]]) => ({ startMs: at(n).startMs, title, sub }));
+  const callback = c.callback && at(c.callback.line) ? { startMs: at(c.callback.line).startMs, said: c.callback.said, result: c.callback.result, side: c.callback.side ?? "right" } : null;
   const firstGuest = segments.find((s) => s.kind === "main");
   const guestLine = lines.find((l) => l.speaker === "guest" && lineAt[l.idx] && l.end - l.start > 2);
 
@@ -143,7 +148,7 @@ const build = (slug) => {
     teaserFrames,
     mainEnd,
     totalFrames: total,
-    nameTagMs: guestLine ? lineAt[guestLine.idx].startMs : (firstGuest.from / FPS) * 1000,
+    nameTagMs: c.nameTagLine && at(c.nameTagLine) ? at(c.nameTagLine).startMs : guestLine ? lineAt[guestLine.idx].startMs : (firstGuest.from / FPS) * 1000,
     subscribeAt: (c.subscribeAt ?? []).map((s) => Math.round(s * FPS)),
     segments: framed,
     words,
@@ -152,6 +157,11 @@ const build = (slug) => {
     stickers,
     thumbnail: c.thumbnail ?? null,
     frame: c.frame ?? null,
+    sections,
+    callback,
+    stickerStyle: c.stickerStyle ?? "sticker",
+    hookPosition: c.hookPosition ?? "top",
+    quotePunchIn: c.quotePunchIn ?? false,
   };
 };
 

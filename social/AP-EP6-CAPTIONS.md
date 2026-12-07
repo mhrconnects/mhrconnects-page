@@ -4,7 +4,7 @@ Guest name/spelling still to confirm ("AP" for now). Swears bleeped on YouTube.
 
 ---
 
-## YouTube: full episode (16:9, ~9:31)
+## YouTube: full episode (16:9, ~10:12)
 **File:** `interview-editor/exports/ap-ep6/ap-ep6-youtube.mp4`
 Add to playlist "Ringside Real Talk".
 
@@ -23,12 +23,12 @@ He started boxing at 33, overweight, with it on his bucket list. Here's what he'
 3:15 Fight nerves
 3:42 Scared of failing?
 4:50 After the fight
-5:32 What if he'd lost?
-5:56 Trash talk in the ring
-6:45 Retiring from boxing
-7:06 Message to the young lads
-7:38 Do interviews help?
-8:07 Comparing yourself to others
+5:47 What if he'd lost?
+6:12 Trash talk in the ring
+7:02 Retiring from boxing
+7:48 Message to the young lads
+8:20 Do interviews help?
+8:49 Comparing yourself to others
 
 Real people, real talk. 🎤
 

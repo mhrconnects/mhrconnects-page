@@ -1,7 +1,7 @@
 # Ringside Real Talk EP 4 — Teddy Brown
 
-Order: post the long video first, then one clip a day. Add the long video **and** all 6 clips to the
-"Ringside Real Talk" playlist, with the long video at the top.
+Order: post the long video first, then one clip a day. Add only the long video to the
+"Ringside Real Talk" playlist (clips stay out).
 
 ## Long video (YouTube, 4:08)
 **Title:** `Unbeaten Boxer: 4 Fights, 4 Wins 🥊 | Ringside Real Talk EP 4`

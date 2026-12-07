@@ -1,7 +1,7 @@
 # Ringside Real Talk: YouTube upload order
 
-The playlist "Ringside Real Talk" holds every video in this order:
-EP 1 James → EP 2 James A → EP 3 Sam → EP 4 Teddy (long) → Teddy clips 1–6.
+The playlist "Ringside Real Talk" holds only the full episodes, in order:
+EP 1 James → EP 2 James A → EP 3 Sam → EP 4 Teddy (long). Clips stay out of the playlist.
 (EP 1 is already up.)
 
 ---
@@ -61,7 +61,7 @@ Real people, real talk. 🎤
 
 ---
 
-## 4. EP 4 — Teddy clips (one a day, in this order)
+## 4. EP 4 — Teddy clips (two a day, 1pm and 7pm, Thu 10 – Sat 12 Dec; NOT in the playlist)
 YouTube description for every clip:
 ```
 [Main caption below]

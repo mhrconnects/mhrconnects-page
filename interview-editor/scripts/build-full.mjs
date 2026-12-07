@@ -28,7 +28,7 @@ const build = (slug) => {
     let text = cap.text.replace(/\s+/g, " ").trim();
     const m = text.match(/^([^:]{1,40}):\s*/);
     if (m) {
-      speaker = m[1].trim().toLowerCase() === c.host.toLowerCase() ? "host" : "guest";
+      speaker = m[1].trim().toLowerCase() === (c.hostLabel ?? c.host).toLowerCase() ? "host" : "guest";
       text = text.slice(m[0].length);
     }
     return { idx: i + 1, start: cap.startMs / 1000, end: cap.endMs / 1000, speaker, text: c.captionFixes?.[i + 1] ?? text };

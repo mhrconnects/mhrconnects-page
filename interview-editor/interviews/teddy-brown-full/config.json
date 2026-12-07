@@ -1,0 +1,54 @@
+{
+ "title": "Teddy Brown \u2014 unbeaten boxer interview",
+ "keep": "1-36",
+ "source": "teddy-brown",
+ "host": "MHRCONNECTS",
+ "guest": {
+  "name": "Teddy",
+  "role": "Boxer"
+ },
+ "motto": "Real people, real talk",
+ "teaser": 19,
+ "hook": [
+  "Unbeaten.",
+  "4 fights, 4 wins"
+ ],
+ "chapters": {
+  "1": "Why he started boxing",
+  "8": "Growing up on the estate",
+  "14": "Ever want to quit?",
+  "22": "Unbeaten",
+  "24": "Pressure in the ring",
+  "30": "Reading his opponent",
+  "35": "Advice at 18"
+ },
+ "quotes": {
+  "19": [
+   "Gym,",
+   "not the ring"
+  ],
+  "31": [
+   "Look him",
+   "in his eyes"
+  ]
+ },
+ "stickers": {
+  "6": "First fight: May",
+  "23": "Record: 4-0"
+ },
+ "subscribeAt": [
+  60
+ ],
+ "thumbnail": {
+  "frameSec": 72,
+  "cropX": 780,
+  "cropY": 0,
+  "cropW": 960,
+  "lines": [
+   "UNBEATEN",
+   "4 FIGHTS, 4 WINS"
+  ]
+ },
+ "captionFixes": {},
+ "hostLabel": "Speaker"
+}

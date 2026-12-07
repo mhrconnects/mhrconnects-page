@@ -43,3 +43,5 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - Playlist "Ringside Real Talk" = full episodes only, never clips (confirmed again for EP 4).
 - Platforms (from 7 Dec): focus on TikTok, Instagram, YouTube only. Captions for those three only. Facebook = auto-share from Instagram Reels. Snapchat, X, Threads, LinkedIn dropped for now.
 - YouTube captions: ALWAYS give title + full description + hashtags together for every video, ready to paste. Never one without the others.
+- File sends from the cloud session (7 Dec): a 635 MB and a 425 MB file were refused (limit 400–500 MB); a 338 MB file went through. → Send long videos as a copy under ~380 MB (about 4.7 Mbps at 1080p for 9–10 min), keep the full-quality master for YouTube. Phone sharing over 100 MB is a separate question, not settled yet.
+- Long-form premium look (EP 6, user approved "look 2"): match the two shoots first, then one shared warm-cinematic grade; glass fact cards at chest height, section title cards between shoots, a prediction→result callback card, punch-in on quote slams, hook placed at chest height so it never covers a face.

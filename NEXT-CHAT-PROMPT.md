@@ -16,7 +16,7 @@ I run MHRCONNECTS ("Real people, real talk"): interviews with boxers, young peop
 - Files: a send over 100 MB failed once, so we've compressed to under 100 MB. Test first (see below); if big files send fine, send full quality instead. No phone numbers or contact swaps.
 
 ## Series: Ringside Real Talk (boxers)
-- EP 1 James (long video), EP 2 James Acheson (Short), EP 3 Sam Cullen (Short), EP 4 Teddy Brown (long 4:08 + 6 Shorts).
+- EP 1 James (long video), EP 2 James Acheson (Short), EP 3 Sam Cullen (Short), EP 4 Teddy Brown (long 4:08 + 6 Shorts), EP 5 AP before + after his last fight (long 10:32; files use the slug `ap-ep6`).
 - Playlist "Ringside Real Talk" = **full episodes only**, never clips.
 - From EP 5 on: every episode = long 16:9 video (Videos tab) + Shorts clips. No on-screen episode titles.
 - Clip descriptions say "Full video in the Ringside Real Talk playlist 🎥". Set YouTube "Related video" on each Short to the full episode.

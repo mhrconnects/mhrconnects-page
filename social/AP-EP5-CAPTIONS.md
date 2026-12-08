@@ -1,4 +1,4 @@
-# Ringside Real Talk EP 6: AP (before + after his last fight)
+# Ringside Real Talk EP 5: AP (before + after his last fight)
 
 Guest name/spelling still to confirm ("AP" for now). Swears bleeped on YouTube.
 
@@ -8,9 +8,9 @@ Guest name/spelling still to confirm ("AP" for now). Swears bleeped on YouTube.
 **File:** `interview-editor/exports/ap-ep6/ap-ep6-youtube.mp4`
 Add to playlist "Ringside Real Talk".
 
-**Title:** `He Said He'd Outclass Him… Then Did It 🥊 | Ringside Real Talk EP 6`
+**Title:** `He Said He'd Outclass Him… Then Did It 🥊 | Ringside Real Talk EP 5`
 ```
-Ringside Real Talk EP 6 🥊 We caught AP before his last ever fight, and again straight after. Before: "I'm going to outbox him, outclass him." After: a second-round stoppage, 16 fights, and retirement.
+Ringside Real Talk EP 5 🥊 We caught AP before his last ever fight, and again straight after. Before: "I'm going to outbox him, outclass him." After: a second-round stoppage, 16 fights, and retirement.
 
 He started boxing at 33, overweight, with it on his bucket list. Here's what he'd tell anyone scared to start, scared of failing, or comparing themselves to other people.
 

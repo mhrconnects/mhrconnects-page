@@ -391,3 +391,35 @@ export const EndCard: React.FC<{ line1: string; line2: string }> = ({ line1, lin
     </AbsoluteFill>
   );
 };
+
+// Question-style opener: the host's question as a frosted card at the top, held until the guest answers.
+export const QuestionCard: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const o = interpolate(frame, [0, 6, durationInFrames - 8, durationInFrames], [0, 1, 1, 0], c);
+  return (
+    <AbsoluteFill style={{ top: SAFE.top + 30, left: SAFE.left, width: SAFE_WIDTH, alignItems: "center" }}>
+      <Interactive.Div
+        name="Question card"
+        style={{
+          background: "linear-gradient(135deg, rgba(20,20,20,0.74), rgba(20,20,20,0.5))",
+          backdropFilter: "blur(26px) saturate(1.5)",
+          border: "2px solid rgba(255,255,255,0.45)",
+          boxShadow: "0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6)",
+          borderRadius: 34,
+          padding: "26px 38px 30px",
+          maxWidth: SAFE_WIDTH,
+          opacity: o,
+          translate: interpolate(frame, [0, 0.45 * fps], ["0px -40px", "0px 0px"], { ...c, easing: ease }),
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
+          <div style={{ fontFamily: bodyFont, fontWeight: 900, fontSize: 26, letterSpacing: 4, color: "#111", background: COLORS.host, borderRadius: 999, padding: "6px 18px" }}>QUESTION</div>
+          {sub ? <div style={{ fontFamily: bodyFont, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: "rgba(255,255,255,0.7)", textTransform: "uppercase" }}>{sub}</div> : null}
+        </div>
+        <div style={{ fontFamily: headlineFont, fontSize: 70, lineHeight: 1.02, color: "white", textTransform: "uppercase" }}>{text}</div>
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};

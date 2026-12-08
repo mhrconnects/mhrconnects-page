@@ -53,8 +53,383 @@
      "accent": "teal",
      "durMs": 2400
     }
-   ]
+   ],
+   "hookStyle": "text"
+  },
+  {
+   "name": "trash-talk",
+   "lines": "170-172, 165-172",
+   "coldOpen": true,
+   "hookStyle": "none",
+   "beats": [
+    {
+     "line": 172,
+     "type": "card",
+     "style": "glass",
+     "kicker": "His verdict",
+     "text": "No heart.",
+     "accent": "teal",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "scared-of-failing",
+   "lines": "105-115",
+   "hookStyle": "question",
+   "hook": [
+    "Scared of failing?",
+    ""
+   ],
+   "trim": {
+    "115": [
+     null,
+     295.36
+    ]
+   },
+   "beats": [
+    {
+     "line": 112,
+     "type": "card",
+     "style": "glass",
+     "kicker": "The advice",
+     "text": "Leave your comfort zone.",
+     "accent": "gold",
+     "durMs": 2400,
+     "offsetMs": 1800
+    },
+    {
+     "line": 114,
+     "type": "card",
+     "style": "glass",
+     "kicker": "The critics?",
+     "text": "Ignore them.",
+     "accent": "teal",
+     "durMs": 2400,
+     "offsetMs": 1500
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "diamonds",
+   "lines": "116-121",
+   "hookStyle": "text",
+   "hook": [
+    "One rule for",
+    "young people"
+   ],
+   "trim": {
+    "116": [
+     297.2,
+     null
+    ]
+   },
+   "beats": [
+    {
+     "line": 120,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Without your mother's duas",
+     "text": "You get nowhere.",
+     "accent": "gold",
+     "durMs": 2400,
+     "offsetMs": 1200
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "haters",
+   "lines": "264-265, 261-267, 275-278",
+   "coldOpen": true,
+   "hookStyle": "none",
+   "trim": {
+    "264": [
+     675.6,
+     null
+    ],
+    "265": [
+     null,
+     685.45
+    ],
+    "266": [
+     686.6,
+     null
+    ],
+    "267": [
+     null,
+     692.5
+    ]
+   },
+   "beats": [
+    {
+     "line": 266,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Haters?",
+     "text": "Don't watch the noise.",
+     "accent": "teal",
+     "durMs": 2400,
+     "offsetMs": 1000
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "useless",
+   "lines": "220-236",
+   "hookStyle": "question",
+   "hook": [
+    "Is what I do useless?",
+    "Honest answer"
+   ],
+   "trim": {
+    "236": [
+     null,
+     580.42
+    ]
+   },
+   "beats": [
+    {
+     "line": 229,
+     "type": "card",
+     "style": "glass",
+     "kicker": "100 people watch",
+     "text": "2 benefit = a win.",
+     "accent": "teal",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "started-at-33",
+   "lines": "9-14, 34-43",
+   "hookStyle": "text",
+   "hook": [
+    "He started at 33…",
+    "and regrets one thing"
+   ],
+   "beats": [
+    {
+     "line": 11,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Why boxing?",
+     "text": "I was overweight.",
+     "accent": "gold",
+     "durMs": 2400
+    },
+    {
+     "line": 36,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Started boxing at",
+     "text": "33 years old.",
+     "accent": "teal",
+     "durMs": 2400,
+     "offsetMs": 800
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "allah",
+   "lines": "267-274",
+   "hookStyle": "none",
+   "trim": {
+    "267": [
+     692.5,
+     null
+    ]
+   },
+   "beats": [
+    {
+     "line": 267,
+     "type": "card",
+     "style": "glass",
+     "kicker": "All success",
+     "text": "Comes from Allah.",
+     "accent": "gold",
+     "durMs": 2400,
+     "offsetMs": 1400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "young-and-hungry",
+   "lines": "214-217, 209-218",
+   "coldOpen": true,
+   "hookStyle": "none",
+   "beats": [
+    {
+     "line": 212,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Started at 33",
+     "text": "16 fights.",
+     "accent": "gold",
+     "durMs": 2400,
+     "offsetMs": 1500
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "better-than-me",
+   "lines": "244-254",
+   "hookStyle": "question",
+   "hook": [
+    "Is he better than me?",
+    "Another interviewer"
+   ],
+   "trim": {
+    "254": [
+     null,
+     648.8
+    ]
+   },
+   "beats": [
+    {
+     "line": 254,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Best interviewer?",
+     "text": "My guy.",
+     "accent": "teal",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "younger-self",
+   "lines": "53-63",
+   "hookStyle": "question",
+   "hook": [
+    "Would your younger self be proud?",
+    ""
+   ],
+   "beats": [
+    {
+     "line": 58,
+     "type": "card",
+     "style": "glass",
+     "kicker": "16+ fights",
+     "text": "Proud.",
+     "accent": "gold",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "nervous",
+   "lines": "94-102",
+   "hookStyle": "text",
+   "hook": [
+    "Every fighter says",
+    "they're not nervous"
+   ],
+   "beats": [
+    {
+     "line": 98,
+     "type": "card",
+     "style": "glass",
+     "kicker": "When the bell rings",
+     "text": "Nerves gone.",
+     "accent": "teal",
+     "durMs": 2400,
+     "offsetMs": 600
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "day-job",
+   "lines": "186-207",
+   "hookStyle": "text",
+   "hook": [
+    "16 fights.",
+    "And a corporate job."
+   ],
+   "trim": {
+    "207": [
+     null,
+     499.95
+    ]
+   },
+   "beats": [
+    {
+     "line": 201,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Day job",
+     "text": "Corporate.",
+     "accent": "gold",
+     "durMs": 2400
+    },
+    {
+     "line": 206,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Boxing",
+     "text": "Bucket list. Done.",
+     "accent": "teal",
+     "durMs": 2400,
+     "offsetMs": 600
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "prepare",
+   "lines": "27-33",
+   "hookStyle": "none",
+   "trim": {
+    "33": [
+     null,
+     72.2
+    ]
+   },
+   "beats": [
+    {
+     "line": 29,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Fight camp",
+     "text": "8 weeks.",
+     "accent": "gold",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "aint-a-joke",
+   "lines": "7-8, 5-8, 15-25",
+   "coldOpen": true,
+   "hookStyle": "none",
+   "beats": [
+    {
+     "line": 18,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Game plan?",
+     "text": "Go to war.",
+     "accent": "teal",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
   }
  ],
- "pairGap": 0.5
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ }
 }

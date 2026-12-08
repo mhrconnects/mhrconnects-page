@@ -53,6 +53,7 @@ const buildInterview = (slug) => {
   });
   const wf = path.join(dir, "words.json");
   const wordTimes = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : null;
+  for (const [n, who] of Object.entries(config.speakers ?? {})) if (lines[n - 1]) lines[n - 1].speaker = who;
   const line = (n) => {
     if (!lines[n - 1]) throw new Error(`${slug}: transcript has no line ${n}`);
     return lines[n - 1];
@@ -163,12 +164,18 @@ const buildInterview = (slug) => {
 
   // --- parts --------------------------------------------------------------------------------
   const buildPart = (part) => {
+    // trim: { line: [fromSec|null, toSec|null] } cuts a line to part of it (exact word times)
+    const tl = (n) => {
+      const l = line(n);
+      const tr = part.trim?.[n];
+      return tr ? { ...l, oStart: l.start, oEnd: l.end, start: tr[0] ?? l.start, end: tr[1] ?? l.end } : l;
+    };
     const groups = [];
     for (const n of parseLines(part.lines)) {
       const g = groups.at(-1);
       const prev = g?.at(-1);
-      if (prev && prev.idx === n - 1 && line(n).start - prev.end <= MAX_GAP) g.push(line(n));
-      else groups.push([line(n)]);
+      if (prev && prev.idx === n - 1 && tl(n).start - prev.end <= MAX_GAP) g.push(tl(n));
+      else groups.push([tl(n)]);
     }
     const clips = [];
     const words = [];
@@ -225,8 +232,9 @@ const buildInterview = (slug) => {
         const ws = l.text.split(" ").filter(Boolean);
         const weights = ws.map((w) => w.length + 2);
         const total = weights.reduce((x, y) => x + y, 0);
-        let t = l.start * 1000;
-        const dur = (l.end - l.start) * 1000;
+        const ls0 = l.oStart ?? l.start;
+        let t = ls0 * 1000;
+        const dur = ((l.oEnd ?? l.end) - ls0) * 1000;
         ws.forEach((w, i) => {
           let d = (weights[i] / total) * dur;
           const real = wordTimes?.[l.idx];
@@ -236,6 +244,7 @@ const buildInterview = (slug) => {
             t = real[a][1] * 1000;
             d = Math.max(80, ((i === ws.length - 1 ? real.at(-1)[2] : real[Math.min(real.length - 1, b + 1)][1]) * 1000) - t);
           }
+          if (t < l.start * 1000 - 60 || t >= l.end * 1000 - 30) { t += d; return; }
           words.push({
             text: " " + w,
             startMs: Math.round(t + offsetMs),
@@ -283,7 +292,10 @@ const buildInterview = (slug) => {
     const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
     // Explainer graphics: each beat is tied to a transcript line (shown from its start, max 2.6s)
     const beats = (part.beats ?? []).filter((b) => lineTimes[b.line]).map(({ line: n, offsetMs, durMs, ...b }) => ({ ...b, startMs: lineTimes[n].startMs + (offsetMs ?? 0), endMs: durMs ? lineTimes[n].startMs + (offsetMs ?? 0) + durMs : Math.min(lineTimes[n].endMs, lineTimes[n].startMs + (offsetMs ?? 0) + 2600) }));
-    return { name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    // question style: card stays up until the guest starts answering (max 6s)
+    const qEnd = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.startMs >= (teaserFrames / FPS) * 1000);
+    const questionFrames = qEnd ? Math.min(Math.round(6 * FPS), Math.max(Math.round(2 * FPS), Math.round((qEnd.startMs / 1000) * FPS) - teaserFrames + 10)) : 125;
+    return { hookStyle: part.hookStyle ?? (part.hook?.length ? "text" : "none"), questionFrames, name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);

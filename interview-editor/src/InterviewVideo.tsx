@@ -3,7 +3,7 @@ import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Beats } from "./Beats";
 import { Quotes, Stickers } from "./MotionGraphics";
-import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, QuestionCard, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
 
@@ -69,9 +69,15 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
           </Sequence>
         </>
       ) : null}
-      <Sequence name="Hook" from={part.teaserFrames} durationInFrames={125}>
-        <Hook line1={part.hook[0]} line2={part.hook[1]} animated={part.motionGraphics} />
-      </Sequence>
+      {part.hookStyle === "question" ? (
+        <Sequence name="Question" from={part.teaserFrames} durationInFrames={part.questionFrames ?? 125}>
+          <QuestionCard text={part.hook[0]} sub={part.hook[1]} />
+        </Sequence>
+      ) : part.hookStyle === "text" && part.hook?.length ? (
+        <Sequence name="Hook" from={part.teaserFrames} durationInFrames={125}>
+          <Hook line1={part.hook[0]} line2={part.hook[1]} animated={part.motionGraphics} />
+        </Sequence>
+      ) : null}
       {part.episodeLabel ? (
         <Sequence name="Episode" from={part.teaserFrames + 125}>
           <EpisodePill label={part.episodeLabel} />

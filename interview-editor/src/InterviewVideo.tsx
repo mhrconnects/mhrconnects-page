@@ -82,7 +82,7 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
         </Sequence>
       ) : null}
       {interview.brandPosition === "under-captions" ? (
-        <Sequence name="Brand under captions" from={part.teaserFrames}>
+        <Sequence name="Brand under captions" from={part.teaserFrames} durationInFrames={durationInFrames - part.teaserFrames - (endCard && part.endCard ? Math.round(1.8 * fps) : 0)}>
           <BrandUnderCaptions host={interview.host} />
         </Sequence>
       ) : null}

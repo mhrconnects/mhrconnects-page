@@ -74,10 +74,27 @@ export const Captions: React.FC<{ words: Word[]; quotes: Quote[] }> = ({ words: 
     [allWords, quotes],
   );
   const { fps } = useVideoConfig();
-  const { pages } = useMemo(
-    () => createTikTokStyleCaptions({ captions: words, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }),
-    [words],
-  );
+  const { pages } = useMemo(() => {
+    const raw = createTikTokStyleCaptions({ captions: words, combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS }).pages;
+    // Max 2 lines: split any page with too many letters (fast talkers) into smaller pages.
+    const MAX_CHARS = 26;
+    const out: TikTokPage[] = [];
+    for (const pg of raw) {
+      let cur: TikTokPage["tokens"] = [];
+      const flush = () => {
+        if (!cur.length) return;
+        out.push({ ...pg, text: cur.map((t) => t.text).join(""), startMs: cur[0].fromMs, tokens: cur, durationMs: cur.at(-1)!.toMs - cur[0].fromMs });
+        cur = [];
+      };
+      for (const t of pg.tokens) {
+        const len = cur.map((x) => x.text).join("").trim().length;
+        if (cur.length && len + t.text.length > MAX_CHARS) flush();
+        cur.push(t);
+      }
+      flush();
+    }
+    return { pages: out };
+  }, [words]);
 
   return (
     <AbsoluteFill>

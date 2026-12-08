@@ -48,3 +48,6 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - EP 6 v1 had "so much random cutting". → Long-form: keep every pause (`"maxGap": 999`) and keep banter; cut only whole sections that must go (2–4 cuts per episode), never small trims inside a conversation.
 - Captions were out of sync with the audio. → Time captions from real per-word timestamps (`interviews/<slug>/words.json` from faster-whisper word_timestamps), never spread evenly across a line.
 - The before-fight shoot was "still too bright" after grading. → In bright/white rooms grade darker: match the brighter shoot down to the darker one. User picked: exposure -0.4 (like the iPhone slider) plus highlights pulled down so faces lose the shine (EP 6 "C").
+- Captions on EP 6 were "missing bare words": faster-whisper small.en drops words and whole phrases. → Transcribe with faster-whisper **large-v3** (word_timestamps, a disfluent initial_prompt) and show the words as spoken; don't tidy captions by hand except bleeped swears.
+- EP 6 cut AP off at the very end ("didn't even let him finish"). → Always end on the guest's last finished thought, even if it runs past the planned ending.
+- Two shoots in one video: the host's face looked "two different colours". → Match skin tone between shoots (measure face colour), not just overall brightness.

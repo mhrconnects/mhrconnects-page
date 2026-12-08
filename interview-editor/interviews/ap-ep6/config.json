@@ -1,6 +1,6 @@
 {
  "title": "AP — before and after his last fight",
- "keep": "1-61, 80-114, 116-209, 236-260",
+ "keep": "1-69, 88-121, 124-229, 255-287",
  "source": "ap-ep6",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
@@ -9,54 +9,54 @@
   "role": "Boxer"
  },
  "motto": "Real people, real talk",
- "teaser": 124,
+ "teaser": 138,
  "hook": [
   "He called it.",
   "Round 2 stoppage"
  ],
  "chapters": {
   "1": "Meet AP",
-  "7": "Why he started boxing",
-  "22": "Fight camp",
-  "32": "Starting boxing at 33",
-  "41": "Five years from now",
-  "80": "Fight-day prediction",
-  "85": "Fight nerves",
-  "95": "Scared of failing?",
-  "116": "After the fight",
-  "141": "What if he'd lost?",
-  "153": "Trash talk in the ring",
-  "173": "Retiring from boxing",
-  "190": "Message to the young lads",
-  "198": "Do interviews help?",
-  "236": "Comparing yourself to others"
+  "9": "Why he started boxing",
+  "26": "Fight camp",
+  "33": "Starting boxing at 33",
+  "44": "Five years from now",
+  "88": "Fight-day prediction",
+  "94": "Fight nerves",
+  "105": "Scared of failing?",
+  "124": "After the fight",
+  "155": "What if he'd lost?",
+  "165": "Trash talk in the ring",
+  "186": "Retiring from boxing",
+  "208": "Message to the young lads",
+  "219": "Do interviews help?",
+  "255": "Comparing yourself to others"
  },
  "quotes": {
-  "82": [
+  "90": [
    "Outbox him,",
    "outclass him"
   ],
-  "113": [
+  "121": [
    "Treat them like",
    "diamonds"
   ],
-  "245": [
+  "264": [
    "People don't like",
    "seeing others succeed"
   ]
  },
  "stickers": {
-  "34": {
+  "36": {
    "text": "Started boxing at 33",
    "sub": "Overweight · bucket list",
    "side": "left"
   },
-  "50": {
+  "55": {
    "text": "16+ fights",
    "sub": "Started at 33",
    "side": "left"
   },
-  "175": {
+  "188": {
    "text": "Retired",
    "sub": "After 16 fights",
    "side": "right"
@@ -66,19 +66,19 @@
  "stickerStyle": "glass",
  "hookPosition": "bottom",
  "quotePunchIn": true,
- "nameTagLine": 9,
+ "nameTagLine": 11,
  "sections": {
   "5": [
    "Before the fight",
    "Fight day · his last ever bout"
   ],
-  "116": [
+  "124": [
    "After the fight",
    "Straight after the final bell"
   ]
  },
  "callback": {
-  "line": 124,
+  "line": 138,
   "said": "I'm going to outclass him",
   "result": "Round 2 stoppage",
   "side": "left"

@@ -360,3 +360,34 @@ export const EpisodePill: React.FC<{ label: string }> = ({ label }) => {
     </AbsoluteFill>
   );
 };
+
+// YouTube Shorts end card: points down at the "Related video" link that YouTube shows above the title.
+export const EndCard: React.FC<{ line1: string; line2: string }> = ({ line1, line2 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const o = interpolate(frame, [0, 0.25 * fps], [0, 1], c);
+  const bob = Math.sin((frame / fps) * Math.PI * 3) * 10;
+  return (
+    <AbsoluteFill style={{ top: 1180, left: SAFE.left, width: SAFE_WIDTH, alignItems: "flex-start" }}>
+      <Interactive.Div
+        name="End card"
+        style={{
+          background: "linear-gradient(135deg, rgba(25,25,25,0.72), rgba(25,25,25,0.48))",
+          backdropFilter: "blur(26px) saturate(1.5)",
+          border: "2px solid rgba(255,255,255,0.45)",
+          boxShadow: "0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6)",
+          borderRadius: 32,
+          padding: "22px 34px",
+          opacity: o,
+          translate: interpolate(frame, [0, 0.4 * fps], ["0px 40px", "0px 0px"], { ...c, easing: ease }),
+        }}
+      >
+        <div style={{ fontFamily: headlineFont, fontSize: 60, lineHeight: 1, color: "white", textTransform: "uppercase" }}>
+          {line1} <span style={{ display: "inline-block", color: COLORS.guest, translate: `0px ${bob}px` }}>↓</span>
+        </div>
+        <div style={{ marginTop: 10, fontFamily: bodyFont, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: COLORS.guest, textTransform: "uppercase" }}>{line2}</div>
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};

@@ -51,6 +51,8 @@ const buildInterview = (slug) => {
     const n = i + 1;
     return { idx: n, start: c.startMs / 1000, end: c.endMs / 1000, speaker, text: config.captionFixes?.[n] ?? text };
   });
+  const wf = path.join(dir, "words.json");
+  const wordTimes = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : null;
   const line = (n) => {
     if (!lines[n - 1]) throw new Error(`${slug}: transcript has no line ${n}`);
     return lines[n - 1];
@@ -60,8 +62,14 @@ const buildInterview = (slug) => {
   const N = faces.samples.length;
   const minSize = W * 0.07;
   const maxGap = W * (vertical ? 0.7 : 0.34); // how far apart the two people can stand
-  const guestLeft = (config.guestSide ?? "left") === "left";
-  const big = faces.samples.map(({ faces: fs_ }) => fs_.filter((f) => f[2] >= minSize && f[1] < H * 0.65));
+  // guestSwitch: { t, side } — the guest changes side at time t (two shoots joined together).
+  const side0 = (config.guestSide ?? "left") === "left";
+  const sw = config.guestSwitch;
+  const gY = [];
+  const hY = [];
+  const sideAt = (t) => (sw && t >= sw.t ? sw.side === "left" : side0);
+  const trackFor = (guestLeft, inRange) => {
+  const big = faces.samples.map(({ t, faces: fs_ }) => (inRange(t) ? fs_.filter((f) => f[2] >= minSize && f[1] < H * 0.65) : []));
   // Pass 1: where does the guest usually stand? Use frames with two people side by side.
   const pairGuestX = [];
   for (const fs_ of big) {
@@ -75,8 +83,6 @@ const buildInterview = (slug) => {
   // sensible distance (anything further away is someone in the background).
   const gRaw = new Array(N).fill(null);
   const hRaw = new Array(N).fill(null);
-  const gY = [];
-  const hY = [];
   big.forEach((fs_, k) => {
     const g = fs_.filter((f) => Math.abs(f[0] - guestHome) < W * 0.17).sort((p, q) => q[2] - p[2])[0];
     if (g) { gRaw[k] = g[0]; gY.push({ t: faces.samples[k].t, y: g[1] }); }
@@ -121,11 +127,16 @@ const buildInterview = (slug) => {
       const w = arr.slice(Math.max(0, i - r), i + r + 1);
       return w.reduce((a, b) => a + b, 0) / w.length;
     });
-  const track = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4) };
+    const t = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4) };
+    t.host = t.host.map((x) => x + (guestLeft ? 20 : -20));
+    return t;
+  };
+  const tA = trackFor(side0, (t) => !sw || t < sw.t);
+  const tB = sw ? trackFor(sw.side === "left", (t) => t >= sw.t) : tA;
+  const track = { guest: tA.guest.map((x, k) => (sw && faces.samples[k].t >= sw.t ? tB.guest[k] : x)), host: tA.host.map((x, k) => (sw && faces.samples[k].t >= sw.t ? tB.host[k] : x)) };
+
   // saved so the long-form build can follow the guest too
   fs.writeFileSync(path.join(dir, "track.json"), JSON.stringify({ step: faces.step, guest: track.guest.map(Math.round) }));
-  // A host in profile faces the guest: shift slightly away from the guest to leave looking room.
-  track.host = track.host.map((x, k) => x + (guestLeft ? 20 : -20));
   const clamp = (x) => Math.min(W - CROP_W / 2, Math.max(CROP_W / 2, x));
   const cropFor = (who, a, b) => {
     const ks = [];
@@ -217,7 +228,14 @@ const buildInterview = (slug) => {
         let t = l.start * 1000;
         const dur = (l.end - l.start) * 1000;
         ws.forEach((w, i) => {
-          const d = (weights[i] / total) * dur;
+          let d = (weights[i] / total) * dur;
+          const real = wordTimes?.[l.idx];
+          if (real?.length) {
+            const a = Math.floor((i * real.length) / ws.length);
+            const b = Math.max(a, Math.floor(((i + 1) * real.length) / ws.length) - 1);
+            t = real[a][1] * 1000;
+            d = Math.max(80, ((i === ws.length - 1 ? real.at(-1)[2] : real[Math.min(real.length - 1, b + 1)][1]) * 1000) - t);
+          }
           words.push({
             text: " " + w,
             startMs: Math.round(t + offsetMs),
@@ -265,7 +283,7 @@ const buildInterview = (slug) => {
     const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
     // Explainer graphics: each beat is tied to a transcript line (shown from its start, max 2.6s)
     const beats = (part.beats ?? []).filter((b) => lineTimes[b.line]).map(({ line: n, offsetMs, ...b }) => ({ ...b, startMs: lineTimes[n].startMs + (offsetMs ?? 0), endMs: Math.min(lineTimes[n].endMs, lineTimes[n].startMs + (offsetMs ?? 0) + 2600) }));
-    return { name: part.name ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    return { name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);

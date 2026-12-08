@@ -3,7 +3,7 @@ import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Beats } from "./Beats";
 import { Quotes, Stickers } from "./MotionGraphics";
-import { Brand, BrandUnderCaptions, ComingUp, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
 
@@ -11,9 +11,11 @@ export type InterviewVideoProps = {
   slug: string;
   partIndex: number;
   showSafeZone?: boolean;
+  // false = Instagram version (no YouTube end card)
+  endCard?: boolean;
 };
 
-export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex, showSafeZone = false }) => {
+export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex, showSafeZone = false, endCard = true }) => {
   const interview = INTERVIEWS.find((i) => i.slug === slug)!;
   const part = interview.parts[partIndex];
   const multiPart = interview.format === "parts" && interview.parts.length > 1;
@@ -92,6 +94,11 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
       {multiPart && !isLast ? (
         <Sequence name="Next part" from={durationInFrames - Math.round(2.5 * fps)}>
           <NextPart text={`Watch part ${partIndex + 2}`} />
+        </Sequence>
+      ) : null}
+      {endCard && part.endCard ? (
+        <Sequence name="End card" from={durationInFrames - Math.round(1.8 * fps)}>
+          <EndCard line1={part.endCard[0]} line2={part.endCard[1]} />
         </Sequence>
       ) : null}
       {showSafeZone ? <SafeZoneGuide /> : null}

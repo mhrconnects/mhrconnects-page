@@ -25,6 +25,21 @@ export const RemotionRoot: React.FC = () => {
               defaultProps={{ slug: interview.slug, partIndex: i }}
             />
           ))}
+          {/* Instagram versions of clips with a YouTube end card: <id>-ig */}
+          {interview.parts.map((part, i) =>
+            part.endCard ? (
+              <Composition
+                key={`ig${i}`}
+                id={`${compositionId(interview, i)}-ig`}
+                component={InterviewVideo}
+                durationInFrames={part.totalFrames}
+                fps={FPS}
+                width={1080}
+                height={1920}
+                defaultProps={{ slug: interview.slug, partIndex: i, endCard: false }}
+              />
+            ) : null,
+          )}
         </Folder>
       ))}
       {/* Long-form 16:9 versions for YouTube: <slug>-youtube */}

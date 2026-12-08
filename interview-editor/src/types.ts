@@ -46,6 +46,7 @@ export type Part = {
   quotes: Quote[];
   stickers: Sticker[];
   beats: Beat[];
+  endCard?: [string, string] | null;
 };
 export type Interview = {
   slug: string;

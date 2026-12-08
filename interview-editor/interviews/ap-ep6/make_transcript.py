@@ -49,6 +49,8 @@ for i,l in enumerate(lines,1):
             t=t.replace(core,core[0]+'*'*(len(core)-1))
         ws.append([t,w[1],w[2]])
     txt=' '.join(w[0] for w in ws).replace(' -','-').replace('out -','out-')
+    for a,b in (('a prepared kebab in Naan','a koobideh kebab and naan'),('Fans you had','Fantz, you had'),('You know, fans, he','You know, Fantz, he'),('a one-trick track suit','a Montirex tracksuit')):
+        txt=txt.replace(a,b)
     txt=txt[0].upper()+txt[1:]
     out.append(f"{i}\n{fmt(l[0][1])} --> {fmt(l[-1][2])}\n{spk}: {txt}\n")
     words[str(i)]=ws

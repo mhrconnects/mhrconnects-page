@@ -1,6 +1,6 @@
 # Ringside Real Talk EP 5: AP (before + after his last fight)
 
-Guest name/spelling still to confirm ("AP" for now). Swears bleeped on YouTube.
+On-screen name: "AP · Boxer". Swears bleeped on YouTube.
 
 ---
 

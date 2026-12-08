@@ -3,26 +3,58 @@
  "raw": "ap-before.MOV",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
- "guest": { "name": "AP", "role": "Boxer" },
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
  "guestSide": "right",
- "guestSwitch": { "t": 323.74, "side": "left" },
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
  "layout": "speaker",
  "format": "clips",
  "maxGap": 3,
  "minShot": 1.0,
  "brandPosition": "under-captions",
- "endCard": ["Full episode", "Ringside Real Talk EP 5"],
- "captionFixes": { "88": "So what do you think is going to happen in the" },
+ "endCard": [
+  "Full episode",
+  "Ringside Real Talk EP 5"
+ ],
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
  "parts": [
   {
    "name": "he-called-it",
    "lines": "88-93, 124-130, 136-139",
-   "hook": ["He called it", "before the fight"],
+   "hook": [
+    "He called it",
+    "before the fight"
+   ],
    "motionGraphics": false,
    "beats": [
-    { "line": 90, "offsetMs": 600, "type": "card", "style": "glass", "kicker": "Before the fight", "text": "Outclass him.", "accent": "gold" },
-    { "line": 129, "type": "card", "style": "glass", "kicker": "After the fight", "text": "Round 2 stoppage.", "accent": "teal" }
+    {
+     "line": 90,
+     "offsetMs": 600,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Before the fight",
+     "text": "Outclass him.",
+     "accent": "gold",
+     "durMs": 2400
+    },
+    {
+     "line": 129,
+     "type": "card",
+     "style": "glass",
+     "kicker": "After the fight",
+     "text": "Round 2 stoppage.",
+     "accent": "teal",
+     "durMs": 2400
+    }
    ]
   }
- ]
+ ],
+ "pairGap": 0.5
 }

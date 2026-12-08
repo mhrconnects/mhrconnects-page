@@ -61,7 +61,7 @@ const buildInterview = (slug) => {
   // --- face tracks for host and guest -----------------------------------------------------
   const N = faces.samples.length;
   const minSize = W * 0.07;
-  const maxGap = W * (vertical ? 0.7 : 0.34); // how far apart the two people can stand
+  const maxGap = W * (config.pairGap ?? (vertical ? 0.7 : 0.34)); // how far apart the two people can stand
   // guestSwitch: { t, side } — the guest changes side at time t (two shoots joined together).
   const side0 = (config.guestSide ?? "left") === "left";
   const sw = config.guestSwitch;
@@ -282,7 +282,7 @@ const buildInterview = (slug) => {
     const firstGuestLine = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.endMs - t.startMs >= 2000 && t.startMs >= (teaserFrames / FPS) * 1000);
     const nameTagFrom = firstGuestLine ? Math.round((firstGuestLine.startMs / 1000) * FPS) : null;
     // Explainer graphics: each beat is tied to a transcript line (shown from its start, max 2.6s)
-    const beats = (part.beats ?? []).filter((b) => lineTimes[b.line]).map(({ line: n, offsetMs, ...b }) => ({ ...b, startMs: lineTimes[n].startMs + (offsetMs ?? 0), endMs: Math.min(lineTimes[n].endMs, lineTimes[n].startMs + (offsetMs ?? 0) + 2600) }));
+    const beats = (part.beats ?? []).filter((b) => lineTimes[b.line]).map(({ line: n, offsetMs, durMs, ...b }) => ({ ...b, startMs: lineTimes[n].startMs + (offsetMs ?? 0), endMs: durMs ? lineTimes[n].startMs + (offsetMs ?? 0) + durMs : Math.min(lineTimes[n].endMs, lineTimes[n].startMs + (offsetMs ?? 0) + 2600) }));
     return { name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 

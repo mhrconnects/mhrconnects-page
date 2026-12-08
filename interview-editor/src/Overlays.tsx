@@ -369,7 +369,7 @@ export const EndCard: React.FC<{ line1: string; line2: string }> = ({ line1, lin
   const o = interpolate(frame, [0, 0.25 * fps], [0, 1], c);
   const bob = Math.sin((frame / fps) * Math.PI * 3) * 10;
   return (
-    <AbsoluteFill style={{ top: 1180, left: SAFE.left, width: SAFE_WIDTH, alignItems: "flex-start" }}>
+    <AbsoluteFill style={{ top: 1450, left: SAFE.left, width: SAFE_WIDTH, alignItems: "flex-start" }}>
       <Interactive.Div
         name="End card"
         style={{

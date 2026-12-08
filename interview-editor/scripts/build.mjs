@@ -128,12 +128,14 @@ const buildInterview = (slug) => {
       const w = arr.slice(Math.max(0, i - r), i + r + 1);
       return w.reduce((a, b) => a + b, 0) / w.length;
     });
-    const t = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4) };
+    const t = { guest: avg(smooth(gFilled, 4), 4), host: avg(smooth(hFilled, 4), 4), fg: smooth(gFilled, 2), fh: smooth(hFilled, 2) };
     t.host = t.host.map((x) => x + (guestLeft ? 20 : -20));
     return t;
   };
   const tA = trackFor(side0, (t) => !sw || t < sw.t);
   const tB = sw ? trackFor(sw.side === "left", (t) => t >= sw.t) : tA;
+  const pick = (k) => tA[k].map((x, i) => (sw && faces.samples[i].t >= sw.t ? tB[k][i] : x));
+  const fastTrack = { guest: pick("fg"), host: pick("fh").map((x) => x + (side0 ? 20 : -20)) };
   const track = { guest: tA.guest.map((x, k) => (sw && faces.samples[k].t >= sw.t ? tB.guest[k] : x)), host: tA.host.map((x, k) => (sw && faces.samples[k].t >= sw.t ? tB.host[k] : x)) };
 
   // saved so the long-form build can follow the guest too
@@ -144,7 +146,8 @@ const buildInterview = (slug) => {
     for (let t = a; t <= b + 1e-6; t += 0.5) ks.push(track[who][Math.min(N - 1, Math.round(t / faces.step))]);
     let x = clamp(median(ks));
     // guestShift: move the guest crop sideways (px) to leave out someone sitting right next to them
-    if (who === "guest" && config.guestShift) x = clamp(x + config.guestShift);
+    const gs = curPart?.guestShift ?? config.guestShift;
+    if (who === "guest" && gs) x = clamp(x + gs);
     return Math.round(x); // locked per shot: no panning
   };
   // Face height for zoomed shots: median face y near the shot, else over the whole video.
@@ -163,7 +166,27 @@ const buildInterview = (slug) => {
   };
 
   // --- parts --------------------------------------------------------------------------------
+  // follow: a slow virtual camera that only moves when the speaker leaves a dead zone.
+  // Returns cropX keyframes every 0.5s (null if the camera barely moves).
+  const panFor = (who, a, b) => {
+    const DZ = config.follow.deadZone ?? 110;
+    const xs = [];
+    for (let f = a; f <= b; f += FPS / 2) xs.push(fastTrack[who][Math.min(N - 1, Math.round(f / FPS / faces.step))]);
+    let cam = cropFor(who, a / FPS, Math.min(b, a + 2 * FPS) / FPS);
+    const cams = xs.map((x) => {
+      if (x - cam > DZ) cam = x - DZ;
+      else if (cam - x > DZ) cam = x + DZ;
+      return cam;
+    });
+    const sm = cams.map((_, i) => {
+      const w = cams.slice(Math.max(0, i - 1), i + 2);
+      return Math.round(clamp(w.reduce((p, q) => p + q, 0) / w.length));
+    });
+    return Math.max(...sm) - Math.min(...sm) > 20 ? sm : null;
+  };
+  let curPart = null;
   const buildPart = (part) => {
+    curPart = part;
     // trim: { line: [fromSec|null, toSec|null] } cuts a line to part of it (exact word times)
     const tl = (n) => {
       const l = line(n);
@@ -213,7 +236,24 @@ const buildInterview = (slug) => {
           }
         }
       }
+      // reframe: when the speaker drifts too far from the locked crop, cut to a new framing
+      const DRIFT = config.reframeDrift ?? 0;
+      const split = [];
       for (const s of shots) {
+        if (!DRIFT || layout !== "speaker") { split.push(s); continue; }
+        let a = s.start;
+        let center = cropFor(s.speaker, a / FPS, Math.min(s.end, a + 2 * FPS) / FPS);
+        for (let f = a + FPS; f < s.end - 0.8 * FPS; f += FPS / 2) {
+          const x = track[s.speaker][Math.min(N - 1, Math.round(f / FPS / faces.step))];
+          if (Math.abs(x - center) > DRIFT && f - a >= 1.5 * FPS) {
+            split.push({ ...s, start: a, end: f });
+            a = f;
+            center = cropFor(s.speaker, a / FPS, Math.min(s.end, a + 2 * FPS) / FPS);
+          }
+        }
+        split.push({ ...s, start: a });
+      }
+      for (const s of split) {
         if (s.end <= s.start) continue;
         clips.push({
           punch: !!part.motionGraphics,
@@ -222,6 +262,7 @@ const buildInterview = (slug) => {
           trimBefore: s.start,
           speaker: s.speaker,
           cropX: layout === "both" ? (vertical ? Math.round(W / 2) : pairCenter(s.start / FPS, s.end / FPS)) : cropFor(s.speaker, s.start / FPS, s.end / FPS),
+          pan: layout === "speaker" && config.follow ? panFor(s.speaker, s.start, s.end) : null,
           zoom,
           cropY: zoom > 1 ? cropYFor(s.speaker, s.start / FPS, s.end / FPS) : null,
         });

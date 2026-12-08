@@ -431,5 +431,9 @@
  "speakers": {
   "244": "host",
   "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
  }
 }

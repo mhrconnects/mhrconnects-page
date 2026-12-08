@@ -18,6 +18,9 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
   const top =
     zoom > 1 && clip.cropY != null ? Math.min(0, Math.max(1920 - srcHeight * scale, 1920 * 0.4 - clip.cropY * scale)) : 0;
   const frame = useCurrentFrame();
+  const cropX = clip.pan?.length
+    ? interpolate(frame, clip.pan.map((_, i) => i * 15), clip.pan, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) })
+    : clip.cropX;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "black" }}>
       <AbsoluteFill
@@ -46,7 +49,7 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
             position: "absolute",
             width: srcWidth * scale,
             height: srcHeight * scale,
-            left: Math.min(0, Math.max(1080 - srcWidth * scale, 540 - clip.cropX * scale)),
+            left: Math.min(0, Math.max(1080 - srcWidth * scale, 540 - cropX * scale)),
             top,
             maxWidth: "none",
           }}

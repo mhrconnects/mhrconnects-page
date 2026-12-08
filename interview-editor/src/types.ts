@@ -6,6 +6,8 @@ export type Clip = {
   trimBefore: number;
   speaker: Speaker;
   cropX: number;
+  // optional slow pan: cropX keyframes every 15 frames
+  pan?: number[] | null;
   // zoom > 1: punch in on the speaker (portrait footage); cropY = their face height in the source
   zoom?: number;
   cropY?: number | null;

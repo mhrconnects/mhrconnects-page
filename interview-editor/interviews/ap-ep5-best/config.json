@@ -1,0 +1,240 @@
+{
+ "title": "AP EP 5 — best advice clip (started at 33), 4 edits",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 3,
+ "minShot": 1.0,
+ "brandPosition": "under-captions",
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "v1-hook",
+   "lines": "11, 12, 14, 211-213, 36-39",
+   "trim": {
+    "11": [
+     16.2,
+     null
+    ],
+    "12": [
+     18.9,
+     null
+    ],
+    "211": [
+     516.15,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "39": [
+     null,
+     92.45
+    ]
+   },
+   "hookStyle": "text",
+   "hook": [
+    "Started boxing at 33…",
+    "his one regret"
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 213,
+     "type": "card",
+     "style": "glass",
+     "kicker": "16 fights later",
+     "text": "No regrets… except one.",
+     "accent": "teal",
+     "durMs": 2200
+    }
+   ]
+  },
+  {
+   "name": "v2-no-hook",
+   "lines": "11, 12, 14, 211-213, 36-39",
+   "trim": {
+    "11": [
+     16.2,
+     null
+    ],
+    "12": [
+     18.9,
+     null
+    ],
+    "211": [
+     516.15,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "39": [
+     null,
+     92.45
+    ]
+   },
+   "hookStyle": "none",
+   "hook": [],
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "v3-question",
+   "lines": "9, 11, 12, 14, 211-213, 36-39",
+   "trim": {
+    "11": [
+     16.2,
+     null
+    ],
+    "12": [
+     18.9,
+     null
+    ],
+    "211": [
+     516.15,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "39": [
+     null,
+     92.45
+    ]
+   },
+   "hookStyle": "question",
+   "hook": [
+    "What made you get into boxing?",
+    ""
+   ],
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 213,
+     "type": "card",
+     "style": "glass",
+     "kicker": "16 fights later",
+     "text": "No regrets… except one.",
+     "accent": "teal",
+     "durMs": 2200
+    }
+   ]
+  },
+  {
+   "name": "v4-every-3s",
+   "lines": "11, 12, 14, 211-213, 36-39",
+   "trim": {
+    "11": [
+     16.2,
+     null
+    ],
+    "12": [
+     18.9,
+     null
+    ],
+    "211": [
+     516.15,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "39": [
+     null,
+     92.45
+    ]
+   },
+   "hookStyle": "none",
+   "hook": [],
+   "patternEvery": 3,
+   "motionGraphics": false,
+   "beats": [
+    {
+     "line": 11,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Before",
+     "text": "Overweight.",
+     "accent": "gold",
+     "durMs": 1800,
+     "offsetMs": 300
+    },
+    {
+     "line": 12,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Bucket list",
+     "text": "Boxing.",
+     "accent": "gold",
+     "durMs": 1800,
+     "offsetMs": 800
+    },
+    {
+     "line": 211,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Started at",
+     "text": "33 years old.",
+     "accent": "teal",
+     "durMs": 2000,
+     "offsetMs": 900
+    },
+    {
+     "line": 213,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Fights",
+     "text": "16.",
+     "accent": "teal",
+     "durMs": 1600
+    },
+    {
+     "line": 37,
+     "type": "card",
+     "style": "glass",
+     "kicker": "His one regret",
+     "text": "Not starting sooner.",
+     "accent": "gold",
+     "durMs": 2200,
+     "offsetMs": 600
+    },
+    {
+     "line": 39,
+     "type": "card",
+     "style": "glass",
+     "kicker": "His advice",
+     "text": "Don't be hesitant.",
+     "accent": "teal",
+     "durMs": 2000
+    }
+   ]
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ }
+}

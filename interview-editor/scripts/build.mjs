@@ -257,8 +257,25 @@ const buildInterview = (slug) => {
         }
         split.push({ ...s, start: a });
       }
+      // patternEvery: cut each shot into ~N-second chunks that alternate wide / punched-in framing,
+      // so something on screen changes every few seconds.
+      const every = (part.patternEvery ?? 0) * FPS;
+      const chunks = [];
       for (const s of split) {
+        if (!every || layout !== "speaker") { chunks.push(s); continue; }
+        for (let a = s.start; a < s.end; a += every) {
+          const b = s.end - (a + every) < every * 0.5 ? s.end : Math.min(s.end, a + every);
+          chunks.push({ ...s, start: a, end: b, pz: (chunks.length % 2) === 1 });
+          if (b === s.end) break;
+        }
+      }
+      for (const s of chunks) {
         if (s.end <= s.start) continue;
+        if (s.pz !== undefined) {
+          const zz = s.pz ? 1.3 : 1;
+          clips.push({ punch: true, from: outFrame + (s.start - gStart), durationInFrames: s.end - s.start, trimBefore: s.start, speaker: s.speaker, cropX: cropFor(s.speaker, s.start / FPS, s.end / FPS), zoom: zz, cropY: zz > 1 ? cropYFor(s.speaker, s.start / FPS, s.end / FPS) : null, pan: null });
+          continue;
+        }
         clips.push({
           punch: !!part.motionGraphics,
           from: outFrame + (s.start - gStart),

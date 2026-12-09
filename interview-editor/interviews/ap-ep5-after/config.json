@@ -1,0 +1,181 @@
+{
+ "title": "AP EP 5 — after-fight clips",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "brandPosition": "under-captions",
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "last-dance",
+   "lines": "129-130, 124-128, 131-139",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "the-feast",
+   "lines": "142-153",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "if-you-lost",
+   "lines": "155-164",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "trash-talk",
+   "lines": "167-172",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "fake-beef",
+   "lines": "174-184",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "retired-from-work",
+   "lines": "186-198",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "corporate-job",
+   "lines": "199-207",
+   "trim": {
+    "207": [
+     null,
+     499.95
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "young-lads",
+   "lines": "211-218",
+   "trim": {
+    "211": [
+     516.15,
+     null
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "is-it-useless",
+   "lines": "220-229",
+   "trim": {
+    "229": [
+     null,
+     561.75
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "better-than-me",
+   "lines": "244-254",
+   "trim": {
+    "254": [
+     null,
+     648.8
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "others-succeed",
+   "lines": "261-267",
+   "trim": {
+    "267": [
+     null,
+     692.5
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "all-from-allah",
+   "lines": "267-274",
+   "trim": {
+    "267": [
+     692.5,
+     null
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "forget-the-haters",
+   "lines": "275-288",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ }
+}

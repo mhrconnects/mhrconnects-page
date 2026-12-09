@@ -1,0 +1,226 @@
+{
+ "title": "AP EP 5 — MHR Daily clips",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "brandPosition": "under-captions",
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "started-at-33",
+   "lines": "9-14, 36-43",
+   "trim": {
+    "36": [
+     78.1,
+     null
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "go-to-war",
+   "lines": "5-8, 15-25",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "how-he-prepares",
+   "lines": "27-33",
+   "trim": {
+    "33": [
+     null,
+     72.2
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "five-years",
+   "lines": "44-52",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "younger-self",
+   "lines": "53-63",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "forgot-the-question",
+   "lines": "70-85",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "prediction",
+   "lines": "88-93",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "nervous",
+   "lines": "94-102",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "scared-of-failing",
+   "lines": "105-115",
+   "trim": {
+    "115": [
+     null,
+     295.36
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "diamonds",
+   "lines": "116-121",
+   "trim": {
+    "116": [
+     297.2,
+     null
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "last-dance",
+   "lines": "129-130, 124-128, 131-139",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "the-feast",
+   "lines": "142-153",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "if-you-lost",
+   "lines": "155-164",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "trash-talk",
+   "lines": "167-172",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "fake-beef",
+   "lines": "174-184",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "retired-from-work",
+   "lines": "186-198",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "corporate-job",
+   "lines": "199-207",
+   "trim": {
+    "207": [
+     null,
+     499.95
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "better-than-me",
+   "lines": "244-254",
+   "trim": {
+    "254": [
+     null,
+     648.8
+    ]
+   },
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ }
+}

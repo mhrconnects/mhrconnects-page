@@ -1,0 +1,41 @@
+{
+ "title": "AP EP 5 — natural cut",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "both",
+ "format": "clips",
+ "maxGap": 3,
+ "minShot": 1.0,
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "started-at-33-natural",
+   "lines": "9-14, 34-43",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "style": "native",
+ "polish": true
+}

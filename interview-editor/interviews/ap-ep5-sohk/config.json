@@ -1,0 +1,120 @@
+{
+ "title": "AP EP 5 — story-format experiment (B versions)",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 0.5,
+ "minShot": 1.0,
+ "brandPosition": "under-captions",
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "started-at-33",
+   "lines": "211-213, 9, 11, 12, 14, 36-39",
+   "trim": {
+    "11": [
+     16.2,
+     null
+    ],
+    "12": [
+     18.9,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "39": [
+     null,
+     92.45
+    ],
+    "211": [
+     516.15,
+     null
+    ]
+   },
+   "pinTitle": [
+    "Started boxing at 33",
+    "16 fights later"
+   ],
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "criticism",
+   "lines": "114-115, 107-109, 110-113",
+   "trim": {
+    "114": [
+     289.0,
+     null
+    ],
+    "115": [
+     null,
+     295.36
+    ]
+   },
+   "pinTitle": [
+    "Scared of failing?",
+    "A boxer's honest advice"
+   ],
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "diamonds",
+   "lines": "120, 116-121",
+   "trim": {
+    "120#1": [
+     313.55,
+     316.0
+    ],
+    "116": [
+     297.2,
+     null
+    ],
+    "117": [
+     null,
+     303.0
+    ],
+    "118": [
+     307.1,
+     null
+    ]
+   },
+   "pinTitle": [
+    "Last fight day",
+    "His #1 life advice"
+   ],
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ }
+}

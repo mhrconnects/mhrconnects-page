@@ -5,12 +5,13 @@ import type { Clip } from "./types";
 
 // Scale the source so its height fills the 1920px-tall frame, then slide it
 // horizontally so the active speaker sits in the middle of the 1080px window.
-const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: number; still?: boolean }> = ({
+const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: number; still?: boolean; offsetY?: number }> = ({
   clip,
   src,
   srcWidth,
   srcHeight,
   still = false,
+  offsetY = 0,
 }) => {
   const zoom = clip.zoom ?? 1;
   const scale = Math.max(1920 / srcHeight, 1080 / srcWidth) * zoom;
@@ -50,11 +51,12 @@ const Shot: React.FC<{ clip: Clip; src: string; srcWidth: number; srcHeight: num
             width: srcWidth * scale,
             height: srcHeight * scale,
             left: Math.min(0, Math.max(1080 - srcWidth * scale, 540 - cropX * scale)),
-            top,
+            top: top + offsetY,
             maxWidth: "none",
           }}
         />
       </AbsoluteFill>
+      {offsetY ? <AbsoluteFill style={{ height: offsetY + 120, background: "linear-gradient(to bottom, #000 0%, #000 70%, rgba(0,0,0,0) 100%)" }} /> : null}
     </AbsoluteFill>
   );
 };
@@ -109,7 +111,8 @@ export const SpeakerShots: React.FC<{
   srcWidth: number;
   srcHeight: number;
   layout: "speaker" | "both";
-}> = ({ clips, slug, srcWidth, srcHeight, layout }) => {
+  offsetY?: number;
+}> = ({ clips, slug, srcWidth, srcHeight, layout, offsetY = 0 }) => {
   const src = staticFile(`interviews/${slug}.mp4`);
   return (
     <AbsoluteFill>
@@ -126,7 +129,7 @@ export const SpeakerShots: React.FC<{
           ) : layout === "both" ? (
             <BothShot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
           ) : (
-            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
+            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} offsetY={offsetY} />
           )}
         </Sequence>
       ))}

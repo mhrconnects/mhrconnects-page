@@ -3,7 +3,7 @@ import { Captions } from "./Captions";
 import { INTERVIEWS } from "./interviews.generated";
 import { Beats } from "./Beats";
 import { Quotes, Stickers } from "./MotionGraphics";
-import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, QuestionCard, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
+import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, PinnedTitle, QuestionCard, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
 
@@ -51,6 +51,7 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
         srcWidth={interview.srcWidth}
         srcHeight={interview.srcHeight}
         layout={interview.layout}
+        offsetY={part.pinTitle ? 250 : 0}
       />
       {/* Soft gradients so text stays readable over a bright background */}
       <AbsoluteFill
@@ -92,6 +93,7 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
           <BrandUnderCaptions host={interview.host} />
         </Sequence>
       ) : null}
+      {part.pinTitle ? <PinnedTitle line1={part.pinTitle[0]} line2={part.pinTitle[1]} /> : null}
       <NameTags from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />
       <Beats beats={part.beats} />
       <Captions words={part.words} quotes={part.quotes} />

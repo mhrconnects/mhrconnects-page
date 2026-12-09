@@ -49,6 +49,7 @@ export type Part = {
   stickers: Sticker[];
   beats: Beat[];
   endCard?: [string, string] | null;
+  pinTitle?: [string, string?] | null;
   hookStyle?: "text" | "question" | "none";
   questionFrames?: number;
 };

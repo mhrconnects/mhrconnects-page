@@ -340,7 +340,7 @@ const buildInterview = (slug) => {
     // question style: card stays up until the guest starts answering (max 6s)
     const qEnd = Object.entries(lineTimes).map(([n, t]) => ({ n: Number(n), ...t })).sort((a, b) => a.startMs - b.startMs).find((t) => line(t.n).speaker === "guest" && t.startMs >= (teaserFrames / FPS) * 1000);
     const questionFrames = qEnd ? Math.min(Math.round(6 * FPS), Math.max(Math.round(2 * FPS), Math.round((qEnd.startMs / 1000) * FPS) - teaserFrames + 10)) : 125;
-    return { hookStyle: part.hookStyle ?? (part.hook?.length ? "text" : "none"), questionFrames, name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
+    return { pinTitle: part.pinTitle ?? null, hookStyle: part.hookStyle ?? (part.hook?.length ? "text" : "none"), questionFrames, name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
   const parts = config.parts.map(buildPart);

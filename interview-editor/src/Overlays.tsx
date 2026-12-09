@@ -423,3 +423,31 @@ export const QuestionCard: React.FC<{ text: string; sub?: string }> = ({ text, s
     </AbsoluteFill>
   );
 };
+
+// Story title pinned at the top for the whole clip, so a muted scroller gets the story at a glance.
+export const PinnedTitle: React.FC<{ line1: string; line2?: string }> = ({ line1, line2 }) => {
+  const frame = useCurrentFrame();
+  const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  return (
+    <AbsoluteFill style={{ top: SAFE.top + 10, left: SAFE.left, width: SAFE_WIDTH, alignItems: "center" }}>
+      <Interactive.Div
+        name="Pinned title"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 8,
+          padding: "18px 30px 20px",
+          borderRadius: 26,
+          background: "rgba(10,10,10,0.62)",
+          backdropFilter: "blur(18px)",
+          opacity: interpolate(frame, [0, 5], [0, 1], c),
+          scale: interpolate(frame, [0, 8], [1.08, 1], { ...c, easing: ease }),
+        }}
+      >
+        <div style={{ fontFamily: headlineFont, fontSize: 66, lineHeight: 1, color: "white", textTransform: "uppercase", textAlign: "center" }}>{line1}</div>
+        {line2 ? <div style={{ fontFamily: bodyFont, fontWeight: 900, fontSize: 34, letterSpacing: 3, color: COLORS.guest, textTransform: "uppercase", textAlign: "center" }}>{line2}</div> : null}
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};

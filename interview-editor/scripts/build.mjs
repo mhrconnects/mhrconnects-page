@@ -188,17 +188,21 @@ const buildInterview = (slug) => {
   const buildPart = (part) => {
     curPart = part;
     // trim: { line: [fromSec|null, toSec|null] } cuts a line to part of it (exact word times)
+    const seen = {};
     const tl = (n) => {
       const l = line(n);
-      const tr = part.trim?.[n];
+      seen[n] = (seen[n] ?? 0) + 1;
+      // "120#1" = only the first time line 120 is used (e.g. a different cut for the cold open)
+      const tr = part.trim?.[`${n}#${seen[n]}`] ?? part.trim?.[n];
       return tr ? { ...l, oStart: l.start, oEnd: l.end, start: tr[0] ?? l.start, end: tr[1] ?? l.end } : l;
     };
     const groups = [];
     for (const n of parseLines(part.lines)) {
       const g = groups.at(-1);
       const prev = g?.at(-1);
-      if (prev && prev.idx === n - 1 && tl(n).start - prev.end <= MAX_GAP) g.push(tl(n));
-      else groups.push([tl(n)]);
+      const cur = tl(n);
+      if (prev && prev.idx === n - 1 && cur.start - prev.end <= MAX_GAP) g.push(cur);
+      else groups.push([cur]);
     }
     const clips = [];
     const words = [];

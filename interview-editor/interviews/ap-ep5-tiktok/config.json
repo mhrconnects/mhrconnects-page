@@ -1,0 +1,202 @@
+{
+ "title": "AP EP 5 — TikTok story-first cuts",
+ "raw": "ap-before.MOV",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "AP",
+  "role": "Boxer"
+ },
+ "guestSide": "right",
+ "guestSwitch": {
+  "t": 323.74,
+  "side": "left"
+ },
+ "layout": "speaker",
+ "format": "clips",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "captionFixes": {
+  "88": "So what do you think is going to happen in the"
+ },
+ "parts": [
+  {
+   "name": "started-at-33",
+   "lines": "11, 12, 36-40",
+   "trim": {
+    "12": [
+     18.9,
+     null
+    ],
+    "36": [
+     78.1,
+     null
+    ],
+    "40": [
+     null,
+     94.6
+    ],
+    "11": [
+     16.2,
+     null
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "diamonds",
+   "lines": "120, 118-121",
+   "trim": {
+    "120#1": [
+     313.55,
+     316.0
+    ],
+    "118": [
+     306.4,
+     null
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "haters",
+   "lines": "264-267, 275-278",
+   "trim": {
+    "264": [
+     675.6,
+     null
+    ],
+    "265": [
+     null,
+     685.45
+    ],
+    "266": [
+     686.6,
+     null
+    ],
+    "267": [
+     null,
+     692.5
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "criticism",
+   "lines": "114-115, 110-113",
+   "trim": {
+    "115": [
+     null,
+     295.36
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "old-man-at-33",
+   "lines": "211-216",
+   "trim": {
+    "211": [
+     516.15,
+     null
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "allah",
+   "lines": "267-274",
+   "trim": {
+    "267": [
+     693.85,
+     null
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "two-people",
+   "lines": "226-229",
+   "trim": {
+    "226": [
+     551.8,
+     null
+    ],
+    "229": [
+     null,
+     561.75
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "nervous",
+   "lines": "95-102",
+   "trim": {
+    "95": [
+     228.0,
+     null
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "day-job",
+   "lines": "201-207",
+   "trim": {
+    "207": [
+     null,
+     499.95
+    ]
+   },
+   "coldOpen": false,
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ],
+ "pairGap": 0.5,
+ "speakers": {
+  "244": "host",
+  "245": "host"
+ },
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ },
+ "style": "native",
+ "polish": true
+}

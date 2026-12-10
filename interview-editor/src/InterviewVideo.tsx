@@ -6,6 +6,7 @@ import { Quotes, Stickers } from "./MotionGraphics";
 import { Brand, BrandUnderCaptions, ComingUp, EndCard, EpisodePill, PinnedTitle, QuestionCard, Flash, Hook, NameTags, NextPart, SafeZoneGuide } from "./Overlays";
 import { NativeCaptions, PolishOverlay, PremiumTitle, TopLabels } from "./NativeStyle";
 import { SpeakerShots } from "./SpeakerShots";
+import { RawCaptions, RawNameTag } from "./RawStyle";
 
 export type InterviewVideoProps = {
   slug: string;
@@ -22,6 +23,16 @@ export const InterviewVideo: React.FC<InterviewVideoProps> = ({ slug, partIndex,
   const isLast = partIndex === interview.parts.length - 1;
   const { fps, durationInFrames } = useVideoConfig();
 
+  if (part.raw) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: "black" }}>
+        <SpeakerShots clips={part.clips} slug={slug} srcWidth={interview.srcWidth} srcHeight={interview.srcHeight} layout={interview.layout} />
+        <RawNameTag from={part.nameTagFrom} name={interview.guest.name} role={interview.guest.role} />
+        <RawCaptions words={part.words} />
+        {showSafeZone ? <SafeZoneGuide /> : null}
+      </AbsoluteFill>
+    );
+  }
   if (interview.style === "native") {
     return (
       <AbsoluteFill style={{ backgroundColor: "black" }}>

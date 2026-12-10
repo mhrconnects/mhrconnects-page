@@ -30,7 +30,7 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 ## CLIP 1 · He Called It (~23s) · Hook 9/10
 
 **Keep (in this order):**
-1. HOOK — 5:31.60–5:33.05
+1. HOOK — 5:32.06–5:33.32
    AP: "He quit, man, in the second round."
 2. CORE — 3:29.42–3:42.95
    YOU: "So what do you think is going to happen in the boxing match today?"
@@ -106,7 +106,7 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 ## CLIP 5 · Mother's Duas (~19s — under 20s, see note) · Hook 8/10
 
 **Keep:**
-1. HOOK — 5:13.60–5:15.85
+1. HOOK — 5:13.60–5:16.12
    AP: "Without your mother's duas, you don't get nowhere in life."
 2. CORE — 4:58.18–5:12.96
    YOU: "If you were only able to give one advice to the younger generation, what would it be?"

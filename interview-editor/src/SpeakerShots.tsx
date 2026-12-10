@@ -129,7 +129,7 @@ export const SpeakerShots: React.FC<{
           ) : layout === "both" ? (
             <BothShot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} />
           ) : (
-            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} offsetY={offsetY} />
+            <Shot clip={clip} src={src} srcWidth={srcWidth} srcHeight={srcHeight} offsetY={offsetY} still={clip.still} />
           )}
         </Sequence>
       ))}

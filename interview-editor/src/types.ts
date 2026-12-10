@@ -11,8 +11,10 @@ export type Clip = {
   // zoom > 1: punch in on the speaker (portrait footage); cropY = their face height in the source
   zoom?: number;
   cropY?: number | null;
+  // raw style: no push-in, no punch
+  still?: boolean;
 };
-export type Word = { text: string; startMs: number; endMs: number; timestampMs: number; confidence: null; speaker: Speaker; pageBreakAfter: boolean };
+export type Word = { text: string; startMs: number; endMs: number; timestampMs: number; confidence: null; speaker: Speaker; pageBreakAfter: boolean; color?: "green" | "red"; hardBreak?: boolean };
 export type Quote = { startMs: number; endMs: number; lines: string[]; speaker: Speaker };
 export type Sticker = { startMs: number; text: string };
 export type Beat = {
@@ -52,13 +54,17 @@ export type Part = {
   pinTitle?: [string, string?] | null;
   hookStyle?: "text" | "question" | "none";
   questionFrames?: number;
+  // raw (School of Hard Knocks) cut: hard cuts, plain captions
+  raw?: boolean;
+  // output seconds to bleep (applied to the audio after rendering)
+  bleeps?: [number, number][];
 };
 export type Interview = {
   slug: string;
   // "speaker": crop follows whoever talks; "both": both people in frame, no quick cuts
   layout: "speaker" | "both";
   // "produced": hooks, badges, graphics. "native": the user's own TikTok look (small captions, no graphics)
-  style: "produced" | "native";
+  style: "produced" | "native" | "raw";
   // premium finish for the raw style: colour grade, vignette, refined captions and title
   polish: boolean;
   // "top": MHRCONNECTS pill at the top; "under-captions": small, under the captions

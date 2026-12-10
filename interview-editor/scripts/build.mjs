@@ -148,6 +148,7 @@ const buildInterview = (slug) => {
     // guestShift: move the guest crop sideways (px) to leave out someone sitting right next to them
     const gs = curPart?.guestShift ?? config.guestShift;
     if (who === "guest" && gs) x = clamp(x + gs);
+    if (who === "host" && config.hostShift && (!sw || b < sw.t)) x = clamp(x + config.hostShift);
     return Math.round(x); // locked per shot: no panning
   };
   // Face height for zoomed shots: median face y near the shot, else over the whole video.
@@ -183,6 +184,100 @@ const buildInterview = (slug) => {
       return Math.round(clamp(w.reduce((p, q) => p + q, 0) / w.length));
     });
     return Math.max(...sm) - Math.min(...sm) > 20 ? sm : null;
+  };
+  // --- raw cuts (School of Hard Knocks style) -----------------------------------------------
+  // part.segs: [[fromSec, toSec], ...] in source seconds, played in that order with hard cuts.
+  // Inside each segment, gaps between words over 0.20s are cut down to 0.08s, filler words and
+  // part.drop ranges are removed, swears in config.bleepWords are bleeped (audio + captions).
+  const FILLER = /^(uh|um|erm|uhm)$/i;
+  const allWords = Object.entries(wordTimes ?? {}).flatMap(([n, ws]) => ws.map(([t, a, b]) => ({ t, a, b, n: Number(n) })));
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9']/g, "");
+  const buildRawPart = (part) => {
+    curPart = part;
+    const PAD = 0.04; // half of the 0.08s gap left after shortening
+    const EDGE_PRE = 0.06;
+    const EDGE_POST = 0.12;
+    const inDrop = (w) => (part.drop ?? []).some(([a, b]) => (w.a + w.b) / 2 >= a && (w.a + w.b) / 2 < b);
+    const bleepRe = new RegExp(`^(${(config.bleepWords ?? []).join("|") || "$^"})$`, "i");
+    const clips = [];
+    const words = [];
+    const bleeps = [];
+    let outFrame = 0;
+    for (const seg of part.segs) {
+      const [sa, sb, segCrop] = seg; // optional 3rd value: fixed cropX for this segment
+      const segWords = allWords.filter((w) => (w.a + w.b) / 2 >= sa && (w.a + w.b) / 2 < sb).sort((x, y) => x.a - y.a);
+      // runs of kept words with no cut between them
+      const runs = [];
+      let cur = null;
+      for (const w of segWords) {
+        const skip = FILLER.test(norm(w.t)) || inDrop(w);
+        if (skip) { cur = null; continue; }
+        const who = line(w.n).speaker;
+        if (cur && w.a - cur.words.at(-1).b <= 0.2 && cur.speaker === who) cur.words.push(w);
+        else { cur = { speaker: who, words: [w] }; runs.push(cur); }
+      }
+      runs.forEach((r, i) => {
+        const first = i === 0;
+        const last = i === runs.length - 1;
+        r.a = Math.max(sa - 0.02, r.words[0].a - (first ? EDGE_PRE : PAD));
+        r.b = Math.min(sb + 0.02, r.words.at(-1).b + (last ? EDGE_POST : PAD));
+        if (!first) r.a = Math.max(r.a, runs[i - 1].b);
+      });
+      // one locked crop per speaker stretch inside a segment (jump cuts keep the same framing)
+      let k = 0;
+      while (k < runs.length) {
+        let j = k;
+        while (j + 1 < runs.length && runs[j + 1].speaker === runs[k].speaker) j++;
+        const who = runs[k].speaker;
+        const cropXGroup = cropFor(who, runs[k].a, runs[j].b);
+        for (let i = k; i <= j; i++) {
+          const r = runs[i];
+          // each jump cut re-frames on the speaker (people drift; no panning in the raw look)
+          const cropX = segCrop ?? (r.b - r.a >= 0.5 ? cropFor(who, r.a, r.b) : cropXGroup);
+          const f0 = Math.round(r.a * FPS);
+          const f1 = Math.max(f0 + 1, Math.round(r.b * FPS));
+          const offsetMs = (outFrame - f0) * (1000 / FPS);
+          clips.push({ punch: false, still: true, from: outFrame, durationInFrames: f1 - f0, trimBefore: f0, speaker: who, cropX, pan: null, zoom, cropY: zoom > 1 ? cropYFor(who, r.a, r.b) : null });
+          r.words.forEach((w, wi) => {
+            const core = w.t.replace(/[^A-Za-z]/g, "");
+            const swear = bleepRe.test(core);
+            if (swear) bleeps.push([Math.max(0, w.a * 1000 + offsetMs - 30) / 1000, (w.b * 1000 + offsetMs + 30) / 1000]);
+            const text = swear ? w.t.replace(core, core[0] + "*".repeat(core.length - 2) + core.at(-1)) : w.t;
+            const nextW = r.words[wi + 1];
+            words.push({
+              text: (w.t.startsWith("-") ? "" : " ") + text,
+              startMs: Math.round(w.a * 1000 + offsetMs),
+              endMs: Math.round(w.b * 1000 + offsetMs),
+              timestampMs: Math.round(((w.a + w.b) / 2) * 1000 + offsetMs),
+              confidence: null,
+              speaker: who,
+              pageBreakAfter: /[.?!,]$/.test(w.t) || !nextW,
+              hardBreak: !nextW,
+            });
+          });
+          outFrame += f1 - f0;
+        }
+        k = j + 1;
+      }
+    }
+    // green / red highlights: phrases matched against the spoken words
+    for (const [color, phrases] of Object.entries(part.highlights ?? {})) {
+      for (const ph of phrases) {
+        const toks = ph.split(/\s+/).map(norm);
+        for (let i = 0; i + toks.length <= words.length; i++) {
+          if (toks.every((t, j) => norm(words[i + j].text) === t)) for (let j = 0; j < toks.length; j++) words[i + j].color = color;
+        }
+      }
+    }
+    for (let i = 0; i < words.length - 1; i++) if (words[i].speaker !== words[i + 1].speaker) words[i].hardBreak = true;
+    // name tag at ~0:03, but only while the guest is on screen
+    let nameTagFrom = null;
+    if (part.nameTagAt != null) {
+      const at = Math.round(part.nameTagAt * FPS);
+      const c = clips.find((c) => c.speaker === "guest" && c.from + c.durationInFrames > at + 30);
+      if (c) nameTagFrom = Math.max(at, c.from);
+    }
+    return { raw: true, bleeps, pinTitle: null, hookStyle: "none", questionFrames: 0, name: part.name ?? null, endCard: null, beats: [], labels: [], episodeLabel: null, nameTagFrom, teaserFrames: 0, totalFrames: outFrame, hook: [], motionGraphics: false, clips, words, quotes: [], stickers: [] };
   };
   let curPart = null;
   const buildPart = (part) => {
@@ -360,7 +455,7 @@ const buildInterview = (slug) => {
     return { pinTitle: part.pinTitle ?? null, hookStyle: part.hookStyle ?? (part.hook?.length ? "text" : "none"), questionFrames, name: part.name ?? null, endCard: part.endCard ?? config.endCard ?? null, beats, labels: part.labels ?? [], episodeLabel: part.episodeLabel ?? null, nameTagFrom, teaserFrames, totalFrames: outFrame, hook: part.hook, motionGraphics: mg, clips, words, quotes, stickers };
   };
 
-  const parts = config.parts.map(buildPart);
+  const parts = config.parts.map((p) => (p.segs ? buildRawPart(p) : buildPart(p)));
   const part_name = (p) => (p.name ? ` (${p.name})` : "");
   parts.forEach((p, i) => {
     const sec = p.totalFrames / FPS;
@@ -369,7 +464,7 @@ const buildInterview = (slug) => {
         (p.motionGraphics ? `, ${p.quotes.length} quotes, ${p.stickers.length} stickers` : ""),
     );
   });
-  return { slug, layout, polish: !!config.polish, style: config.style === "native" ? "native" : "produced", brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
+  return { slug, layout, polish: !!config.polish, style: ["native", "raw"].includes(config.style) ? config.style : "produced", brandPosition: config.brandPosition === "under-captions" ? "under-captions" : "top", host: config.host, format: config.format === "clips" ? "clips" : "parts", title: config.title, guest: config.guest, srcWidth: W, srcHeight: H, parts };
 };
 
 const slugs = fs.readdirSync(path.join(root, "interviews")).filter((d) => fs.existsSync(path.join(root, "interviews", d, "faces.json")));

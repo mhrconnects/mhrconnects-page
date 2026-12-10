@@ -15,6 +15,12 @@ When the user drops in a transcript (Descript export, .srt, .txt, words.json, or
 project), produce **Descript cut sheets** in this exact format. Reference example:
 `social/AP-EP5-DESCRIPT-CUTSHEETS.md`.
 
+### Who does what (decided after EP 5)
+- **Short-form (TikTok / Reels / Shorts): the user cuts them by hand** in Descript/CapCut.
+  Claude gives the cut sheets only. Don't auto-render shorts unless asked: the word-level
+  auto-cuts came out choppy.
+- **Long-form YouTube: Claude can render it** (little cutting, so it holds up).
+
 ### Workflow
 1. **Pitch first, then wait.** List the long-form cold open + 5 short-form clips (hook score,
    hook line, source timestamps, runtime). Ask which to build. Exception: if the user says

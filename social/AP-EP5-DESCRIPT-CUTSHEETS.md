@@ -48,7 +48,7 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 
 ---
 
-## CLIP 2 · "Fat B*****d" (~21s) · Hook 9/10
+## CLIP 2 · "Fat B*****d" (~17s — under 20s, see note) · Hook 9/10
 
 **Keep:**
 1. HOOK — 7:03.02–7:05.00
@@ -56,10 +56,12 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 2. CORE — 6:45.66–6:59.05
    YOU: "So in the ring it looked like you were having a go at your opponent?"
    AP: "Yeah, he was talking to me, he was calling me a fat [bleep], fat [bleep]. He was doing all this, so I was having a conversation back with him — but I answered back with my hands, man. Put it on him, and then he ended up quitting."
-3. PUNCHLINE — 6:59.68–7:05.00
-   AP: "Says 'oh my face, my face'… he's just a quitter. He had no heart, man."
+3. PUNCHLINE — 6:59.68–7:01.62
+   AP: "Says 'oh my face, my face'…"
+   (Hard cut right after the second "face". Do NOT run on into "but that was uh, he's just a quitter" — that's the hook line, already used at 0:00.)
 
-**Delete:** "you get what I mean" at the end (7:05.16 →).
+**Delete:** 7:01.66 onwards ("but that was uh… he had no heart, man, you get what I mean").
+**Runtime note:** with the repeat gone this is ~17s raw (~15s after Shorten Word Gaps) — under the 20s floor. Fine as a loop clip; if you want it over 20s, don't shorten the gaps around "fat… fat" (that pause is part of the story).
 **Highlights:** green **ANSWERED BACK WITH MY HANDS** · red **QUITTER**, **NO HEART**
 **B-roll:** none.
 **Beat fades in:** 0:02.
@@ -101,7 +103,7 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 
 ---
 
-## CLIP 5 · Mother's Duas (~23s) · Hook 8/10
+## CLIP 5 · Mother's Duas (~19s — under 20s, see note) · Hook 8/10
 
 **Keep:**
 1. HOOK — 5:13.60–5:15.85
@@ -109,10 +111,13 @@ Captions highlight: **green** SECOND ROUND · **red** QUITTING.
 2. CORE — 4:58.18–5:12.96
    YOU: "If you were only able to give one advice to the younger generation, what would it be?"
    AP: "Stay in school — I'm only joking. Listen: treat your parents with all the respect that they do deserve. Without your parents…"
-3. PUNCHLINE — 5:13.60–5:18.60
-   AP: "Without your mother's duas, you don't get nowhere in life. So treat them like the diamonds that they are."
+3. PUNCHLINE — 5:16.10–5:18.60
+   AP: "So treat them like the diamonds that they— yeah."
+   (Hard cut from "Without your parents…" (5:12.96) straight to "So treat them…". The duas line is NOT repeated — it's the hook.)
 
-**Delete:** "Apologize for swearing, last question", "yeah", "uh".
+**Delete:** "Apologize for swearing, last question", 5:13.60–5:16.10 in the body (hook line), "uh".
+**Runtime note:** ~19s raw (~17s after Shorten Word Gaps) — just under the 20s floor. Short and loopable; keep the "Stay in school… I'm only joking" beat at natural pace to stay near 20s.
+**Caption note:** he doesn't actually say "are" — he trails off into "that they, yeah". Caption it as spoken: "LIKE THE DIAMONDS / THAT THEY…" (or end the caption on DIAMONDS).
 **Highlights:** green **PARENTS**, **DIAMONDS** · red **NOWHERE**
 **B-roll:** none.
 **Beat fades in:** 0:02.5.

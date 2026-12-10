@@ -1,0 +1,88 @@
+# MHRCONNECTS — standing instructions
+
+MHRCONNECTS films raw street / ringside interviews in Manchester ("Real people, real talk").
+Channel purpose: general advice. Platforms: YouTube (long-form + Shorts), TikTok, Instagram Reels
+(Facebook auto-shares from Instagram). Second TikTok account: MHR Daily (clips only).
+
+Talk to the user in short, plain replies. Give honest opinions, disagree when something will
+hurt views, and flag problems before building.
+
+---
+
+## DEFAULT OUTPUT FOR EVERY NEW TRANSCRIPT — School of Hard Knocks raw style
+
+When the user drops in a transcript (Descript export, .srt, .txt, words.json, or a Descript
+project), produce **Descript cut sheets** in this exact format. Reference example:
+`social/AP-EP5-DESCRIPT-CUTSHEETS.md`.
+
+### Workflow
+1. **Pitch first, then wait.** List the long-form cold open + 5 short-form clips (hook score,
+   hook line, source timestamps, runtime). Ask which to build. Exception: if the user says
+   "just do it" / "follow the prompts", go straight to the cut sheets for all of them.
+2. **Cut sheets** — save to `social/<GUEST>-EP<N>-DESCRIPT-CUTSHEETS.md`, send the file, commit.
+3. Use word-level timestamps (words.json / Descript) for every cut, never guesses.
+
+### Style rules (non-negotiable)
+- **100% raw.** Hard cuts only. NO graphics, NO animations, NO transitions, NO effects.
+- **Never repeat the 0:00 hook line verbatim later in the clip.** If the hook is lifted from the
+  body, cut it out of the body (hard-cut around it). Check every clip for this before saving.
+- **Short-form never starts with "Who am I here with today?"** (or any greeting/intro).
+- **Short-form runtime 20–45s** (up to 90s only for a high-stakes story). If removing a repeat
+  drops a clip under 20s, say so in a runtime note and suggest how to stay near 20s.
+- **End right on the punchline or lesson.** No wind-down, no "you get what I mean".
+- **Captions must match the audio exactly.** Don't write words the guest didn't say.
+
+### Short-form cut sheet (TikTok / Reels) — per clip
+```
+## CLIP N · <Title> (~XXs) · Hook X/10
+
+**Keep (in this order):**
+1. HOOK — <start>–<end>
+   GUEST: "<exact words>"
+2. CORE — <start>–<end>
+   YOU: "<question>"
+   GUEST: "<exact words, filler removed>"
+3. PUNCHLINE — <start>–<end>
+   GUEST: "<exact words>"
+
+**Delete:** <what to cut — small talk, filler, the repeated hook line>
+**Highlights:** green <WORDS/NUMBERS> · red <WORDS/NUMBERS>
+**B-roll:** none, unless they name a specific car, watch, business or location (max 1–2, with timestamp).
+**Beat fades in:** <edit time, right after the hook>
+```
+- **Hook (0:00–0:03):** the guest's biggest number, boldest flex, sharpest question, or hardest lesson.
+- **Order:** Hook → Core story → Punchline. Cut ~70% of small talk/tangents/filler.
+
+### Long-form (YouTube) cut sheet
+- **0:00–0:15 cold open:** 3 raw ~4s soundbites from later in the interview (table: line + source timestamps).
+- Then hard cut to **"Who am I here with today?"** — give the exact source timestamp.
+- Let the conversation flow. Only cut dead air (>1.5s), camera/mic adjustments, repetitive rambling.
+- Mark a **scene break** at every location/guest switch (and between before/after shoots).
+- Chapters every 30–60s.
+
+### Descript checklist (top of every cut sheet)
+- Select all → **Shorten Word Gaps**: anything > 0.20s → 0.08s. (Undo on any pause the guest uses for effect.)
+- Remove filler ("uh", "you know") and the interviewer's "yeah"s. Keep laughs.
+- Captions: clean **white bold, 2–4 words, centred just below the chin**.
+- **Green / red highlights** on numbers, money and the key words (green = win/positive, red = loss/negative).
+- **Name tag at 0:03:** plain white text "<Name> · <Title>", no box, no animation.
+- Music: low, moody beat added **in-app** on TikTok/IG (licensed library), fading in right after the hook. Never bake music into the file.
+- **Bleep every swear** (captions too: f***, b*****d).
+- Safe zone: keep the bottom 25% and right 15% clear of captions/text.
+
+---
+
+## Captions (post text)
+- **YouTube:** title + full description + hashtags. Long-form title ends with " | Ringside Real Talk EP <N>".
+- **TikTok / Instagram:** hook line, quote, question, 4–5 hashtags (always #mhrconnects). No "link in bio".
+  **Never write "YouTube" on TikTok or Instagram.**
+
+## Hard rules
+- **No phone numbers or contact swaps** in anything posted.
+- **Never post the same footage on two TikTok accounts** (main vs MHR Daily). Flag any clash.
+- Thumbnails: use real stills from the footage. Don't let AI retouch faces or swap backgrounds.
+
+## Project layout
+- `interview-editor/` — Remotion project (renders, configs in `interviews/<slug>/config.json`).
+- `social/` — captions, schedules, cut sheets, `EDITING-RULES.md`.
+- Commit and push changes to the working branch when done.

@@ -220,17 +220,13 @@
     },
     {
       "name": "respect-parents",
-      "lines": "120, 116-121",
-      "coldOpen": true,
+      "lines": "116-121",
+      "coldOpen": false,
       "hook": [],
       "hookStyle": "none",
       "motionGraphics": false,
       "beats": [],
       "trim": {
-        "120#1": [
-          313.6,
-          316.15
-        ],
         "116": [
           297.28,
           null

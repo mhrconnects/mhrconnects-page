@@ -8,7 +8,7 @@ On-screen name: "AP · Boxer". Swears bleeped on YouTube.
 **File:** `interview-editor/exports/ap-ep6/ap-ep6-youtube.mp4`
 Add to playlist "Ringside Real Talk".
 
-**Title:** `He Said He'd Outclass Him… Then Did It 🥊 | Ringside Real Talk EP 5`
+**Title:** `Started Boxing at 33 and Overweight. His Advice Hits Different`
 ```
 Ringside Real Talk EP 5 🥊 We caught AP before his last ever fight, and again straight after. Before: "I'm going to outbox him, outclass him." After: a second-round stoppage, 16 fights, and retirement.
 

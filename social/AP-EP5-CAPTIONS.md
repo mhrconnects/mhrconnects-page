@@ -8,7 +8,7 @@ On-screen name: "AP · Boxer". Swears bleeped on YouTube.
 **File:** `interview-editor/exports/ap-ep6/ap-ep6-youtube.mp4`
 Add to playlist "Ringside Real Talk".
 
-**Title:** `Started Boxing at 33 and Overweight… His Advice Hits Different 🥊`
+**Title:** `Started Boxing at 33 and Overweight… His Advice Hits Different 🥊 | Ringside Real Talk EP 5`
 Thumbnail: "STARTED AT 33"
 ```
 AP started boxing at 33, overweight, with it on his bucket list. 16 fights later, we caught him before his last ever fight, and again straight after. 🥊

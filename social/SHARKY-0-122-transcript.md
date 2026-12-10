@@ -1,8 +1,8 @@
 # Sharky interview — transcript 0:00–1:22
 
-Check before posting: "Big Sharkz" (name, spelling?), "my minerals and a dream" (audio is unclear — maybe "my mind and a dream"?).
+Check before posting: "Big Sharks" (name, spelling?), "my minerals and a dream" (audio is unclear — maybe "my mind and a dream"?).
 
-Who am I here with today? Big Sharkz, man. The face that runs the place. CEO of Big Hit Promotions.
+Who am I here with today? Big Sharks, man. The face that runs the place. CEO of Big Hitters Promotions.
 
 So, tell us how you started this business. I started this with nothing but my minerals and a dream. That's how I started it. And how do you manage, like, the fights and stuff? Do you know what it is? Alhamdulillah, behind the scenes, I've got a very good team. You know, we work tirelessly. As soon as I'm on my phone, 18 hours a day, that's what my screen time is. Trying to put on the best fight, trying to put on the best match-ups, trying to give the paying customer value for money. And Alhamdulillah, the reason why we have repeat customers, and we sell out every show, we have to order in extra tables and chairs for this venue that no other show does is because we work so hard in putting on the most electrifying nights of boxing.
 

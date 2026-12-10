@@ -1,0 +1,9 @@
+# Sharky interview — transcript 0:00–1:22
+
+Check before posting: "Big Sharkz" (name, spelling?), "my minerals and a dream" (audio is unclear — maybe "my mind and a dream"?).
+
+Who am I here with today? Big Sharkz, man. The face that runs the place. CEO of Big Hit Promotions.
+
+So, tell us how you started this business. I started this with nothing but my minerals and a dream. That's how I started it. And how do you manage, like, the fights and stuff? Do you know what it is? Alhamdulillah, behind the scenes, I've got a very good team. You know, we work tirelessly. As soon as I'm on my phone, 18 hours a day, that's what my screen time is. Trying to put on the best fight, trying to put on the best match-ups, trying to give the paying customer value for money. And Alhamdulillah, the reason why we have repeat customers, and we sell out every show, we have to order in extra tables and chairs for this venue that no other show does is because we work so hard in putting on the most electrifying nights of boxing.
+
+And how do you use social media to help and promote the place? So basically, you have to get with the times, and social media is a great tool now to promote your business. So we put a lot of money into marketing, a lot of money into maximizing the fighters', you know, potential revenue through sponsorships by giving them a platform and, you know, blasting them on that platform, you know, to get millions and millions and millions of views every fight show. So can you tell us like, the behind the scenes of the business, what we don't see? I've got, I've got a group chat: biggest board members, biggest investors, biggest matchmakers. You know, there's so much that goes on behind the team behind the scenes, and I've got a very strong team behind the scenes and I'm, I'm the face that runs the place. You see my face but honestly, without the guys behind the scenes I won't be able to do what I do

@@ -29,3 +29,9 @@ His advice on haters 😂
 "Keep hating, they're still watching."
 What would you say to your haters? 👇
 #haters #advice #motivation #boxing #mhrconnects
+
+## 6. Respect your parents (pre-fight)
+His one piece of advice to the younger generation 🤲
+"Without your mother's duas, you don't get nowhere in life."
+Who are you making proud? 👇
+#parents #respect #advice #muslim #mhrconnects

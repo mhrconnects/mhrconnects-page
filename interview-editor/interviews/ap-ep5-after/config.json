@@ -217,6 +217,29 @@
           692.6
         ]
       }
+    },
+    {
+      "name": "respect-parents",
+      "lines": "120, 116-121",
+      "coldOpen": true,
+      "hook": [],
+      "hookStyle": "none",
+      "motionGraphics": false,
+      "beats": [],
+      "trim": {
+        "120#1": [
+          313.6,
+          316.15
+        ],
+        "116": [
+          297.28,
+          null
+        ],
+        "121": [
+          null,
+          318.6
+        ]
+      }
     }
   ],
   "pairGap": 0.5,

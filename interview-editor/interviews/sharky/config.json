@@ -1,0 +1,18 @@
+{
+ "title": "Big Sharks — CEO of Big Hitters Promotions",
+ "source": "sharky",
+ "guest": {"name": "Big Sharks", "role": "CEO, Big Hitters Promotions"},
+ "coldOpen": [[84.45, 87.55], [180.1, 181.45], [229.85, 233.9]],
+ "main": [[0.0, 284.7]],
+ "cut": [[273.3, 278.3]],
+ "deadAir": 1.5,
+ "nameTagAt": 1.3,
+ "wordFixes": {"1.32": "Sharks,", "3.6": "Hitters", "88.96": "Hitters", "270.74": "Big Hitters"},
+ "replace": [["Head", "Hitters"], ["Ears", "Hitters"], ["Hit", "Hitters"], ["shot", "chat"], ["Sharkz,", "Sharks,"]],
+ "chapters": [
+  [0.0, "Meet Big Sharks"], [4.92, "Starting with nothing"], [11.24, "Running fight nights"], [35.7, "Using social media"],
+  [61.0, "Behind the scenes"], [81.0, "64 businesses, 60 failed"], [101.68, "Starting your own promotion"],
+  [121.0, "Five years from now"], [135.32, "Advice to the younger generation"], [152.56, "How old is he?"],
+  [164.0, "Message to his younger self"], [183.06, "How to network"], [218.46, "Scared of failing?"], [258.52, "Final words"]
+ ]
+}

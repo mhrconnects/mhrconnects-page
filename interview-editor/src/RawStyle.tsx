@@ -23,7 +23,10 @@ const textStyle: React.CSSProperties = {
 
 type Page = { words: Word[]; startMs: number; endMs: number };
 
-export const RawCaptions: React.FC<{ words: Word[] }> = ({ words }) => {
+type Box = { top: number; left: number; width: number; fontSize: number };
+const VERTICAL: Box = { top: 1000, left: SAFE.left, width: SAFE_WIDTH, fontSize: 64 };
+
+export const RawCaptions: React.FC<{ words: Word[]; box?: Box }> = ({ words, box = VERTICAL }) => {
   const { fps } = useVideoConfig();
   const pages = useMemo(() => {
     const out: Page[] = [];
@@ -59,8 +62,8 @@ export const RawCaptions: React.FC<{ words: Word[] }> = ({ words }) => {
         if (end <= from) return null;
         return (
           <Sequence key={i} name={`Caption ${i}`} from={from} durationInFrames={end - from}>
-            <AbsoluteFill style={{ top: 1000, left: SAFE.left, width: SAFE_WIDTH, alignItems: "center" }}>
-              <div style={{ ...textStyle, fontSize: 64, lineHeight: 1.12, whiteSpace: "pre-wrap" }}>
+            <AbsoluteFill style={{ top: box.top, left: box.left, width: box.width, alignItems: "center" }}>
+              <div style={{ ...textStyle, fontSize: box.fontSize, lineHeight: 1.12, whiteSpace: "pre-wrap" }}>
                 {p.words.map((w, k) => (
                   <span key={k} style={{ color: w.color ? HL[w.color] : "white" }}>
                     {k === 0 ? w.text.trimStart() : w.text}
@@ -74,6 +77,8 @@ export const RawCaptions: React.FC<{ words: Word[] }> = ({ words }) => {
     </>
   );
 };
+
+export const rawTextStyle = textStyle;
 
 export const RawNameTag: React.FC<{ from: number | null; name: string; role: string }> = ({ from, name, role }) => {
   const { fps } = useVideoConfig();

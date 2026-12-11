@@ -3,6 +3,8 @@ import { CarouselSlide, SLIDES } from "./Carousel";
 import { InterviewVideo } from "./InterviewVideo";
 import { INTERVIEWS } from "./interviews.generated";
 import { FULL_INTERVIEWS } from "./full.generated";
+import { RAW_LONG } from "./rawlong.generated";
+import { RawLongVideo } from "./RawLong";
 import { FullInterviewVideo } from "./FullInterview";
 import { Thumbnail, type ThumbnailSpec } from "./Thumbnail";
 import { compositionId, FPS } from "./types";
@@ -41,6 +43,10 @@ export const RemotionRoot: React.FC = () => {
             ) : null,
           )}
         </Folder>
+      ))}
+      {/* Raw long-form 16:9 for YouTube: <slug>-long */}
+      {RAW_LONG.map((data) => (
+        <Composition key={`${data.slug}-long`} id={`${data.slug}-long`} component={RawLongVideo} durationInFrames={data.totalFrames} fps={FPS} width={1920} height={1080} defaultProps={{ data }} />
       ))}
       {/* Long-form 16:9 versions for YouTube: <slug>-youtube */}
       {FULL_INTERVIEWS.map((data) => (

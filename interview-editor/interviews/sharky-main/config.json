@@ -100,7 +100,8 @@
    ],
    "hookStyle": "text",
    "motionGraphics": false,
-   "beats": []
+   "beats": [],
+   "maxGap": 999
   }
  ]
 }

@@ -296,7 +296,7 @@ const buildInterview = (slug) => {
       const g = groups.at(-1);
       const prev = g?.at(-1);
       const cur = tl(n);
-      if (prev && prev.idx === n - 1 && cur.start - prev.end <= MAX_GAP) g.push(cur);
+      if (prev && prev.idx === n - 1 && cur.start - prev.end <= (part.maxGap ?? MAX_GAP)) g.push(cur);
       else groups.push([cur]);
     }
     const clips = [];

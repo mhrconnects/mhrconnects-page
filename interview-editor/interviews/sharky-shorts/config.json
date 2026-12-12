@@ -1,5 +1,5 @@
 {
- "title": "Big Sharks \u2014 YouTube Shorts",
+ "title": "Big Sharks \u2014 YouTube Shorts (same as main series + Full episode banner)",
  "raw": "sharky.mov",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
@@ -20,32 +20,48 @@
   "37": "I've got a group chat, biggest board members, biggest",
   "38": "investors, biggest matchmakers, you know there's so much"
  },
- "format": "clips",
- "brandPosition": "under-captions",
+ "format": "parts",
+ "brandPosition": "top",
  "endCard": [
   "Full episode",
   "Ringside Real Talk EP 6"
  ],
  "parts": [
   {
-   "name": "64-businesses",
-   "lines": "44-53",
-   "trim": {
-    "50": [
-     95.72,
-     null
-    ]
-   },
+   "name": "part1",
+   "lines": "1-43",
+   "trim": {},
    "hook": [
-    "Opened 64 businesses",
-    "60 failed"
+    "The face that",
+    "runs the place"
    ],
    "hookStyle": "text",
    "motionGraphics": false,
    "beats": []
   },
   {
-   "name": "f-the-world",
+   "name": "part2",
+   "lines": "45-70",
+   "trim": {
+    "50": [
+     95.72,
+     null
+    ],
+    "63": [
+     121.58,
+     null
+    ]
+   },
+   "hook": [
+    "He failed at",
+    "60 businesses"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "part3",
    "lines": "113-114, 116-128",
    "trim": {
     "113": [
@@ -58,15 +74,15 @@
     ]
    },
    "hook": [
-    "Middle finger",
-    "to everyone"
+    "\u201cF the world\u201d",
+    "mentality"
    ],
    "hookStyle": "text",
    "motionGraphics": false,
    "beats": []
   },
   {
-   "name": "networking",
+   "name": "part4",
    "lines": "97, 100, 101, 101, 102-111",
    "trim": {
     "97": [
@@ -83,36 +99,13 @@
     ]
    },
    "hook": [
-    "18 and want",
-    "to make it?"
+    "18 and want to",
+    "make it? Do this."
    ],
    "hookStyle": "text",
    "motionGraphics": false,
-   "beats": []
-  },
-  {
-   "name": "younger-self",
-   "lines": "87-96",
-   "trim": {},
-   "hook": [
-    "Advice to his",
-    "younger self"
-   ],
-   "hookStyle": "text",
-   "motionGraphics": false,
-   "beats": []
-  },
-  {
-   "name": "young-lads",
-   "lines": "71-76",
-   "trim": {},
-   "hook": [
-    "His rules for",
-    "young lads"
-   ],
-   "hookStyle": "text",
-   "motionGraphics": false,
-   "beats": []
+   "beats": [],
+   "maxGap": 999
   }
  ]
 }

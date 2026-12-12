@@ -524,5 +524,209 @@
     1.1
    ]
   }
+ ],
+ "E": [
+  {
+   "from": 105.5,
+   "to": 107.5,
+   "rate": 0.7,
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "cap": "WHAT'S INSIDE THE *ROYAL* *BAGEL?*",
+   "hook": true
+  },
+  {
+   "from": 0,
+   "to": 3.5,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cap": "MADE *FRESH,* RIGHT HERE",
+   "title": true
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "rate": 1,
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "cap": "FIRST, WE *SLICE* IT"
+  },
+  {
+   "from": 17,
+   "to": 21,
+   "rate": 1,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "THEN IT GETS *TOASTED*"
+  },
+  {
+   "from": 28,
+   "to": 32,
+   "rate": 1.5,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "SPREAD IT *EDGE* TO *EDGE*"
+  },
+  {
+   "from": 36,
+   "to": 40,
+   "rate": 1,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "NOW THE *CHICKEN*"
+  },
+  {
+   "from": 40,
+   "to": 42.5,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cap": "DON'T HOLD *BACK*"
+  },
+  {
+   "from": 44,
+   "to": 49,
+   "rate": 1.5,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "FRESH *LETTUCE*"
+  },
+  {
+   "from": 50,
+   "to": 53,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cap": "SWEET *CORN*"
+  },
+  {
+   "from": 55,
+   "to": 56.5,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "cap": "CARROTS"
+  },
+  {
+   "from": 57,
+   "to": 63,
+   "rate": 2,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "*JALAPE\u00d1OS* FOR THE KICK"
+  },
+  {
+   "from": 64.3,
+   "to": 66.3,
+   "rate": 0.6,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "cap": "AND THE *DRIZZLE*"
+  },
+  {
+   "from": 72,
+   "to": 74,
+   "rate": 1,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "MORE *SAUCE*"
+  },
+  {
+   "from": 79.5,
+   "to": 83.5,
+   "rate": 2,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "LID *ON*"
+  },
+  {
+   "from": 84,
+   "to": 85.5,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "cap": "LOOK AT THAT *STACK*"
+  },
+  {
+   "from": 87,
+   "to": 104,
+   "rate": 6,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "cap": "WRAP IT *TIGHT*"
+  },
+  {
+   "from": 104.5,
+   "to": 105.5,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "cap": "NOW THE *CUT...*"
+  },
+  {
+   "from": 105.5,
+   "to": 107.5,
+   "rate": 0.5,
+   "zoom": [
+    1.05,
+    1.2
+   ]
+  },
+  {
+   "from": 107.5,
+   "to": 107.5,
+   "rate": 1,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "cap": "THAT'S *WHAT'S* *INSIDE*",
+   "freeze": 107.5,
+   "hold": 1.8
+  },
+  {
+   "from": 116,
+   "to": 119.3,
+   "rate": 1,
+   "zoom": [
+    1.0,
+    1.1
+   ]
+  }
  ]
 }

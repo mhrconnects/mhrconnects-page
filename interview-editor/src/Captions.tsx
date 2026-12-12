@@ -102,7 +102,9 @@ export const Captions: React.FC<{ words: Word[]; quotes: Quote[] }> = ({ words: 
         const next = pages[index + 1] ?? null;
         const startFrame = Math.round((page.startMs / 1000) * fps);
         const endFrame = Math.round(
-          Math.min(next ? (next.startMs / 1000) * fps : Infinity, startFrame + (SWITCH_CAPTIONS_EVERY_MS / 1000) * fps + 12),
+          Math.min(next ? (next.startMs / 1000) * fps : Infinity, startFrame + (SWITCH_CAPTIONS_EVERY_MS / 1000) * fps + 12,
+            // don't let a line hang on screen after the person stops talking
+            ((page.startMs + page.durationMs + 350) / 1000) * fps),
         );
         const durationInFrames = endFrame - startFrame;
         if (durationInFrames <= 0) return null;

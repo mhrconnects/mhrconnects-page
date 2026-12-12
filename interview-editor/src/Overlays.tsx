@@ -153,7 +153,7 @@ const NameTag: React.FC<{ name: string; role: string; speaker: Speaker }> = ({ n
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ top: 930, left: SAFE.left }}>
+    <AbsoluteFill style={{ top: 870, left: SAFE.left }}>
       <Interactive.Div
         name={`Name tag ${name}`}
         style={{

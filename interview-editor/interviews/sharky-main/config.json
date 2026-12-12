@@ -1,5 +1,5 @@
 {
- "title": "Big Sharks \u2014 main TikTok/Reels series (Part 1-4)",
+ "title": "Big Sharks — main TikTok/Reels series (Part 1-4)",
  "raw": "sharky.mov",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
@@ -73,7 +73,7 @@
     ]
    },
    "hook": [
-    "\u201cF the world\u201d",
+    "“F the world”",
     "mentality"
    ],
    "hookStyle": "text",
@@ -86,14 +86,14 @@
    "trim": {
     "97": [
      null,
-     184.32
+     184.48
     ],
     "101#1": [
      null,
-     191.22
+     190.95
     ],
     "101#2": [
-     192.5,
+     192.85,
      null
     ]
    },

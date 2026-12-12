@@ -83,6 +83,16 @@ project), produce **Descript cut sheets** in this exact format. Reference exampl
 - **TikTok / Instagram:** hook line, quote, question, 4–5 hashtags (always #mhrconnects). No "link in bio".
   **Never write "YouTube" on TikTok or Instagram.**
 
+## What the clips are for (confirmed by Hafizur)
+MHRCONNECTS = an 18-year-old interviewing people who've done something, for networking and to pass real advice to his generation, not for entertainment. Every clip must:
+1. Reach: a hook in the first second, and hold to the end.
+2. Show credibility early: who the guest is and why to listen (name tag, "who am I here with", their numbers).
+3. Give one usable piece of advice per clip.
+4. Push people to the YouTube full episode (Part series, "Full episode" banner, Related video).
+5. Make the guest look good so they share it (tag them). Each guest helps book the next.
+Main TikTok = Part series. MHR Daily = separate one-off moments. YouTube = long-form, plus Shorts pointing to it.
+Cuts must sound like a real conversation: never cut mid-word (check the audio at every cut), and don't over-tighten silence.
+
 ## Hard rules
 - **No phone numbers or contact swaps** in anything posted.
 - **Never post the same footage on two TikTok accounts** (main vs MHR Daily). Flag any clash.

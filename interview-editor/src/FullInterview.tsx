@@ -42,6 +42,7 @@ export type FullInterview = {
   hookPosition?: "top" | "bottom";
   quotePunchIn?: boolean;
   frame?: { y: number; w: number; right: number } | null;
+  hostTag?: { ms: number; name: string; role: string } | null;
   thumbnail: { frameSec: number; cropX: number; cropY: number; cropW: number; lines: [string, string] } | null;
 };
 
@@ -182,7 +183,7 @@ const Chapter: React.FC<{ label: string }> = ({ label }) => {
   );
 };
 
-const NameTag: React.FC<{ name: string; role: string }> = ({ name, role }) => {
+const NameTag: React.FC<{ name: string; role: string; color?: string }> = ({ name, role, color = COLORS.guest }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   return (
@@ -191,7 +192,7 @@ const NameTag: React.FC<{ name: string; role: string }> = ({ name, role }) => {
         name="Name tag"
         style={{ opacity: inOut(frame, durationInFrames), translate: interpolate(frame, [0, 0.4 * fps], ["-50px 0px", "0px 0px"], { ...clamp, easing: ease }) }}
       >
-        <Pill style={{ borderLeft: `12px solid ${COLORS.guest}`, borderRadius: 999, padding: "16px 34px" }}>
+        <Pill style={{ borderLeft: `12px solid ${color}`, borderRadius: 999, padding: "16px 34px" }}>
           <span style={{ fontSize: 60, textTransform: "uppercase" }}>{name}</span>
           <span style={{ fontSize: 42, fontWeight: 700, opacity: 0.8 }}>{role}</span>
         </Pill>
@@ -617,6 +618,11 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
       <Sequence name="Name tag" from={Math.max(ms(data.nameTagMs), hookFrom + hookLen)} durationInFrames={Math.round(4 * fps)}>
         <NameTag name={data.guest.name} role={data.guest.role} />
       </Sequence>
+      {data.hostTag ? (
+        <Sequence name="Host tag" from={Math.max(ms(data.hostTag.ms), ms(data.nameTagMs) + Math.round(4.5 * fps))} durationInFrames={Math.round(3.5 * fps)}>
+          <NameTag name={data.hostTag.name} role={data.hostTag.role} color={COLORS.host} />
+        </Sequence>
+      ) : null}
       {data.stickers.map((s, i) => (
         <Sequence key={i} name={`Sticker: ${s.text}`} from={ms(s.startMs)} durationInFrames={Math.round((data.stickerStyle === "glass" ? 3.6 : 2.8) * fps)}>
           {data.stickerStyle === "glass" ? <GlassSticker text={s.text} sub={s.sub} side={s.side} /> : <Sticker text={s.text} />}

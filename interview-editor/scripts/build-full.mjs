@@ -173,6 +173,7 @@ const build = (slug) => {
     chapters,
     quotes,
     stickers,
+    hostTag: c.hostTag && at(c.hostTag.line) ? { ms: at(c.hostTag.line).startMs, name: c.hostTag.name, role: c.hostTag.role } : null,
     thumbnail: c.thumbnail ?? null,
     frame: c.frame ?? null,
     sections,

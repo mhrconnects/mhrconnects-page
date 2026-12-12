@@ -1,0 +1,45 @@
+{
+ "title": "Big Sharks \u2014 MHR Daily clips",
+ "raw": "sharky.mov",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "Big Sharks",
+  "role": "Big Hitters CEO"
+ },
+ "guestSide": "right",
+ "layout": "speaker",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "pairGap": 0.5,
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ },
+ "captionFixes": {
+  "37": "I've got a group chat, biggest board members, biggest",
+  "38": "investors, biggest matchmakers, you know there's so much"
+ },
+ "format": "clips",
+ "brandPosition": "under-captions",
+ "parts": [
+  {
+   "name": "rules-for-young-lads",
+   "lines": "71-76",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "ceo-at-25",
+   "lines": "77-96",
+   "trim": {},
+   "hook": [],
+   "hookStyle": "none",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ]
+}

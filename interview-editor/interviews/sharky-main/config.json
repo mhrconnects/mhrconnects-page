@@ -1,0 +1,106 @@
+{
+ "title": "Big Sharks \u2014 main TikTok/Reels series (Part 1-4)",
+ "raw": "sharky.mov",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "Big Sharks",
+  "role": "Big Hitters CEO"
+ },
+ "guestSide": "right",
+ "layout": "speaker",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "pairGap": 0.5,
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ },
+ "captionFixes": {
+  "37": "I've got a group chat, biggest board members, biggest",
+  "38": "investors, biggest matchmakers, you know there's so much"
+ },
+ "format": "parts",
+ "brandPosition": "top",
+ "parts": [
+  {
+   "name": "part1",
+   "lines": "1-43",
+   "trim": {},
+   "hook": [
+    "The face that",
+    "runs the place"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "part2",
+   "lines": "45-70",
+   "trim": {
+    "50": [
+     95.72,
+     null
+    ],
+    "63": [
+     121.58,
+     null
+    ]
+   },
+   "hook": [
+    "He failed at",
+    "60 businesses"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "part3",
+   "lines": "113-114, 116-128",
+   "trim": {
+    "113": [
+     223.98,
+     null
+    ],
+    "114": [
+     null,
+     227.72
+    ]
+   },
+   "hook": [
+    "\u201cF the world\u201d",
+    "mentality"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "part4",
+   "lines": "97, 100, 101, 101, 102-111",
+   "trim": {
+    "97": [
+     null,
+     184.32
+    ],
+    "101#1": [
+     null,
+     191.22
+    ],
+    "101#2": [
+     192.5,
+     null
+    ]
+   },
+   "hook": [
+    "18 and want to",
+    "make it? Do this."
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ]
+}

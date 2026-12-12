@@ -1,0 +1,118 @@
+{
+ "title": "Big Sharks \u2014 YouTube Shorts",
+ "raw": "sharky.mov",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "Big Sharks",
+  "role": "Big Hitters CEO"
+ },
+ "guestSide": "right",
+ "layout": "speaker",
+ "maxGap": 1.0,
+ "minShot": 1.0,
+ "pairGap": 0.5,
+ "reframeDrift": 0,
+ "follow": {
+  "deadZone": 90
+ },
+ "captionFixes": {
+  "37": "I've got a group chat, biggest board members, biggest",
+  "38": "investors, biggest matchmakers, you know there's so much"
+ },
+ "format": "clips",
+ "brandPosition": "under-captions",
+ "endCard": [
+  "Full episode",
+  "Ringside Real Talk EP 6"
+ ],
+ "parts": [
+  {
+   "name": "64-businesses",
+   "lines": "44-53",
+   "trim": {
+    "50": [
+     95.72,
+     null
+    ]
+   },
+   "hook": [
+    "Opened 64 businesses",
+    "60 failed"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "f-the-world",
+   "lines": "113-114, 116-128",
+   "trim": {
+    "113": [
+     223.98,
+     null
+    ],
+    "114": [
+     null,
+     227.72
+    ]
+   },
+   "hook": [
+    "Middle finger",
+    "to everyone"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "networking",
+   "lines": "97, 100, 101, 101, 102-111",
+   "trim": {
+    "97": [
+     null,
+     184.32
+    ],
+    "101#1": [
+     null,
+     191.22
+    ],
+    "101#2": [
+     192.5,
+     null
+    ]
+   },
+   "hook": [
+    "18 and want",
+    "to make it?"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "younger-self",
+   "lines": "87-96",
+   "trim": {},
+   "hook": [
+    "Advice to his",
+    "younger self"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  },
+  {
+   "name": "young-lads",
+   "lines": "71-76",
+   "trim": {},
+   "hook": [
+    "His rules for",
+    "young lads"
+   ],
+   "hookStyle": "text",
+   "motionGraphics": false,
+   "beats": []
+  }
+ ]
+}

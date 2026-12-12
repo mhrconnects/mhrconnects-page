@@ -1,0 +1,82 @@
+{
+ "title": "Big Sharks \u2014 CEO of Big Hitters Promotions",
+ "keep": "1-138, 142-144",
+ "source": "sharky-main",
+ "host": "MHRCONNECTS",
+ "hostLabel": "MHRCONNECTS",
+ "guest": {
+  "name": "Big Sharks",
+  "role": "Big Hitters CEO"
+ },
+ "motto": "Real people, real talk",
+ "teaser": [
+  84.45,
+  87.45
+ ],
+ "hook": [
+  "64 businesses.",
+  "60 failed."
+ ],
+ "chapters": {
+  "1": "Meet Big Sharks",
+  "5": "Starting with nothing",
+  "9": "Running fight nights",
+  "25": "Using social media",
+  "35": "Behind the scenes",
+  "44": "64 businesses, 60 failed",
+  "49": "What makes a business successful",
+  "54": "Starting your own promotion",
+  "63": "Five years from now",
+  "71": "Advice to the younger generation",
+  "77": "How old is he?",
+  "87": "His younger self",
+  "97": "How to network",
+  "112": "Scared of failing?",
+  "129": "Final words"
+ },
+ "quotes": {
+  "62": [
+   "Live, breathe, eat",
+   "and sleep your business"
+  ],
+  "96": [
+   "Stay away",
+   "from honeys"
+  ],
+  "126": [
+   "See yourself",
+   "before you are that man"
+  ]
+ },
+ "stickers": {
+  "15": {
+   "text": "18 hours a day",
+   "sub": "on his phone",
+   "side": "left"
+  },
+  "45": {
+   "text": "64 businesses",
+   "sub": "60 failed",
+   "side": "left"
+  },
+  "85": {
+   "text": "CEO at 25",
+   "sub": "Big Hitters Promotions",
+   "side": "left"
+  }
+ },
+ "maxGap": 1.5,
+ "stickerStyle": "glass",
+ "hookPosition": "bottom",
+ "quotePunchIn": true,
+ "nameTagLine": 2,
+ "subscribeAt": [
+  95,
+  215
+ ],
+ "thumbnail": null,
+ "captionFixes": {
+  "37": "I've got a group chat, biggest board members, biggest",
+  "38": "investors, biggest matchmakers, you know there's so much"
+ }
+}

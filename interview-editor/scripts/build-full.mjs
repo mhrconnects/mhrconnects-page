@@ -89,7 +89,13 @@ const build = (slug) => {
 
   // cold-open teaser
   let teaserFrames = 0;
-  if (c.teaser) {
+  if (Array.isArray(c.teaser)) {
+    // teaser as [fromSec, toSec]: exact soundbite across lines
+    const [a, b] = c.teaser;
+    const ls = lines.filter((l) => l.end > a && l.start < b).map((l) => ({ ...l, start: Math.max(l.start, a), end: Math.min(l.end, b) }));
+    addSegment(ls, a, b, "teaser");
+    teaserFrames = segments[0].durationInFrames;
+  } else if (c.teaser) {
     const l = line(c.teaser);
     addSegment([l], l.start - TEASER_PAD, l.end + TEASER_PAD, "teaser");
     teaserFrames = segments[0].durationInFrames;

@@ -50,19 +50,37 @@ Is he right? 👇
 @[sharky] @[bighitters]
 #mhrconnects #advice #youngceo #mindset #funny
 
-## YOUTUBE SHORTS (exports/sharky-shorts) — each ends on "Full episode"; set the full video as Related video
+## YOUTUBE SHORTS — Part 1–4 (exports/sharky-shorts/partN-youtube.mp4)
+These are the same 4 parts as main TikTok, with the "Full episode" banner at the end. Link each one to the full episode as its Related video, and add all 4 to a "Big Sharks" playlist.
 
-**01 · 64 businesses** — Title: He Opened 64 Businesses… 60 Failed 🥊
-Description: Big Sharks, CEO of Big Hitters Promotions, on failing 60 times and still making it. Full episode on the channel. #mhrconnects #business #entrepreneur #boxing #shorts
+**Part 1** (1:21)
+Title: The Face That Runs the Fight Nights 🥊 Part 1
+Description:
+Part 1 with Big Sharks, CEO of Big Hitters Promotions. Sold-out shows, extra tables and chairs, and running a fight night.
+Full episode: Ringside Real Talk EP 6 on the channel.
+@[sharky] @[bighitters]
+#mhrconnects #boxing #business #bighitterspromotions #shorts
 
-**02 · F the world** — Title: "Middle Finger to Everyone" 😳 Boxing CEO's Mindset Advice
-Description: Scared of failing? Big Sharks says you need a bulletproof mindset. #mhrconnects #mindset #motivation #selfbelief #shorts
+**Part 2** (0:47)
+Title: He Opened 64 Businesses… 60 Failed 😳 Part 2
+Description:
+Part 2. Big Sharks on failing 60 times and still making it. "Live, breathe, eat and sleep your business."
+Full episode: Ringside Real Talk EP 6 on the channel.
+@[sharky] @[bighitters]
+#mhrconnects #entrepreneur #business #failure #shorts
 
-**03 · Networking** — Title: 18 and Want to Make It? Do This 🤝
-Description: Big Sharks, CEO of Big Hitters Promotions, on how to network at 18. #mhrconnects #networking #business #advice #shorts
+**Part 3** (0:31)
+Title: The "F the World" Mentality 🧠 Part 3
+Description:
+Part 3. Scared of failing? Big Sharks says you need a bulletproof mindset, and you have to believe in yourself.
+Full episode: Ringside Real Talk EP 6 on the channel.
+@[sharky] @[bighitters]
+#mhrconnects #mindset #motivation #selfbelief #shorts
 
-**04 · Younger self** — Title: CEO at 25… His Advice to His Younger Self 😂
-Description: "Stay away from honeys." Big Sharks of Big Hitters Promotions. #mhrconnects #advice #youngceo #funny #shorts
-
-**05 · Young lads** — Title: A Boxing CEO's Rules for Young Lads 🥊
-Description: Deen, parents, masjid, sport and good brothers around you. #mhrconnects #advice #deen #boxing #shorts
+**Part 4** (0:32)
+Title: 18 and Want to Make It? Do This 🤝 Part 4
+Description:
+Part 4. Big Sharks on networking at 18: don't be shy, ask people, and make yourself a man of value.
+Full episode: Ringside Real Talk EP 6 on the channel.
+@[sharky] @[bighitters]
+#mhrconnects #networking #advice #business #shorts

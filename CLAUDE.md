@@ -91,6 +91,8 @@ MHRCONNECTS = an 18-year-old interviewing people who've done something, for netw
 4. Push people to the YouTube full episode (Part series, "Full episode" banner, Related video).
 5. Make the guest look good so they share it (tag them). Each guest helps book the next.
 Main TikTok = Part series. MHR Daily = separate one-off moments. YouTube = long-form, plus Shorts pointing to it.
+No random clips: every clip must serve the 5 points above. A moment that's fun in the full video (trash talk, side stories, in-jokes like AP clip 02) does NOT become a clip unless it gives a viewer real advice or shows the guest's credibility. Fewer, stronger clips beat a quota.
+Next job (after the AP EP 5 Shorts are all uploaded): redo the AP clips under these rules.
 Cuts must sound like a real conversation: never cut mid-word (check the audio at every cut), and don't over-tighten silence.
 
 ## Hard rules

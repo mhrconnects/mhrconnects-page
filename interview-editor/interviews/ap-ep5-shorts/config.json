@@ -241,7 +241,7 @@
    "hookStyle": "none",
    "trim": {
     "267": [
-     692.5,
+     694.0,
      null
     ]
    },
@@ -328,7 +328,7 @@
   },
   {
    "name": "nervous",
-   "lines": "94-102",
+   "lines": "94-100, 102",
    "hookStyle": "text",
    "hook": [
     "Every fighter says",
@@ -346,7 +346,17 @@
      "offsetMs": 600
     }
    ],
-   "motionGraphics": false
+   "motionGraphics": false,
+   "trim": {
+    "94": [
+     224.28,
+     null
+    ],
+    "102": [
+     null,
+     249.3
+    ]
+   }
   },
   {
    "name": "day-job",
@@ -420,6 +430,37 @@
      "style": "glass",
      "kicker": "Game plan?",
      "text": "Go to war.",
+     "accent": "teal",
+     "durMs": 2400
+    }
+   ],
+   "motionGraphics": false
+  },
+  {
+   "name": "competition",
+   "lines": "249-252",
+   "hookStyle": "text",
+   "hook": [
+    "It's never",
+    "a competition"
+   ],
+   "trim": {
+    "249": [
+     626.05,
+     null
+    ],
+    "252": [
+     null,
+     641.4
+    ]
+   },
+   "beats": [
+    {
+     "line": 251,
+     "type": "card",
+     "style": "glass",
+     "kicker": "Don't be",
+     "text": "disheartened.",
      "accent": "teal",
      "durMs": 2400
     }

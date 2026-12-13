@@ -13,12 +13,12 @@ import {
 import { bodyFont, headlineFont } from "./fonts";
 
 // MHRCONNECTS channel intro: 5s, 16:9.
-// 0–2.8s: fast hard cuts of real interview footage + "REAL PEOPLE. / REAL TALK."
-// 2.8–5s: logo hit on black with a gold sheen.
-export const INTRO_FRAMES = 150;
-const SHOT = 12; // frames per shot (0.4s)
-const SHOTS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
-const LOGO_AT = SHOTS.length * SHOT; // 84
+// 0–3s: 10 fast hard cuts across guests of real interview footage + "REAL PEOPLE. / REAL TALK."
+// 3–5.2s: logo hit on black with a gold sheen.
+export const INTRO_FRAMES = 156;
+const SHOT = 9; // frames per shot (0.3s)
+const SHOTS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"];
+const LOGO_AT = SHOTS.length * SHOT; // 90
 const GOLD = "#E8C670";
 
 const Shot: React.FC<{ src: string }> = ({ src }) => {
@@ -30,7 +30,7 @@ const Shot: React.FC<{ src: string }> = ({ src }) => {
       <AbsoluteFill style={{ transform: `scale(${scale})` }}>
         <Video
           src={staticFile(`intro/${src}.mp4`)}
-          trimBefore={6}
+          trimBefore={3}
           muted
           style={{ width: 1920, height: 1080, filter: "grayscale(0.5) contrast(1.35) brightness(0.7) sepia(0.15)" }}
         />
@@ -44,7 +44,7 @@ const Shot: React.FC<{ src: string }> = ({ src }) => {
 const BigWord: React.FC<{ text: string; color: string }> = ({ text, color }) => {
   const f = useCurrentFrame();
   const scale = interpolate(f, [0, 6], [1.12, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const spacing = interpolate(f, [0, 42], [14, 26]);
+  const spacing = interpolate(f, [0, 45], [14, 26]);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div
@@ -133,10 +133,10 @@ export const MhrIntro: React.FC = () => {
           <Shot src={s} />
         </Sequence>
       ))}
-      <Sequence from={0} durationInFrames={42}>
+      <Sequence from={0} durationInFrames={LOGO_AT / 2}>
         <BigWord text="Real people." color="white" />
       </Sequence>
-      <Sequence from={42} durationInFrames={42}>
+      <Sequence from={LOGO_AT / 2} durationInFrames={LOGO_AT / 2}>
         <BigWord text="Real talk." color={GOLD} />
       </Sequence>
       <Sequence from={LOGO_AT} durationInFrames={INTRO_FRAMES - LOGO_AT}>

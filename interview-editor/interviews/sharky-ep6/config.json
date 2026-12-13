@@ -69,7 +69,16 @@
   95,
   215
  ],
- "thumbnail": null,
+ "thumbnail": {
+  "frameSec": 9.0,
+  "cropX": 560,
+  "cropY": 100,
+  "cropW": 960,
+  "lines": [
+   "Failed",
+   "Until it worked"
+  ]
+ },
  "captionFixes": {
   "37": "I've got a group chat, biggest board members, biggest",
   "38": "investors, biggest matchmakers, you know there's so much",

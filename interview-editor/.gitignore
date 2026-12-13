@@ -15,3 +15,4 @@ exports/*
 public/interviews/
 public/thumbs/
 public/intro/**/*.mp4
+public/montage/**/*.mp4

@@ -7,8 +7,8 @@ import { RAW_LONG } from "./rawlong.generated";
 import { RawLongVideo } from "./RawLong";
 import { FullInterviewVideo } from "./FullInterview";
 import { INTRO_FRAMES, MhrIntro } from "./Intro";
-import { IntroStyleVideo, styleFrames } from "./IntroStyles";
-import { INTRO_STYLES } from "./introStyles.generated";
+import { MontageVideo } from "./Montage";
+import { MONTAGES } from "./montages.generated";
 import { Thumbnail, type ThumbnailSpec } from "./Thumbnail";
 import { compositionId, FPS } from "./types";
 
@@ -17,9 +17,12 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="mhr-intro" component={MhrIntro} durationInFrames={INTRO_FRAMES} fps={30} width={1920} height={1080} />
-      {INTRO_STYLES.map((st) => (
-        <Composition key={st.id} id={`mhr-intro-${st.id}`} component={IntroStyleVideo} durationInFrames={styleFrames(st)} fps={30} width={1920} height={1080} defaultProps={{ styleId: st.id }} />
-      ))}
+      {MONTAGES.flatMap((m) => [
+        <Composition key={m.id} id={`mhr-${m.id}`} component={MontageVideo} durationInFrames={m.frames} fps={30} width={m.width} height={m.height} defaultProps={{ montageId: m.id, music: true }} />,
+        ...(m.hasScore
+          ? [<Composition key={`${m.id}-nomusic`} id={`mhr-${m.id}-nomusic`} component={MontageVideo} durationInFrames={m.frames} fps={30} width={m.width} height={m.height} defaultProps={{ montageId: m.id, music: false }} />]
+          : []),
+      ])}
       {INTERVIEWS.map((interview) => (
         <Folder key={interview.slug} name={interview.slug}>
           {interview.parts.map((part, i) => (

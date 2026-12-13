@@ -14,8 +14,8 @@
   87.45
  ],
  "hook": [
-  "64 businesses.",
-  "60 failed."
+  "Business after business…",
+  "until one worked."
  ],
  "chapters": {
   "1": "Meet Big Sharks",
@@ -23,7 +23,7 @@
   "9": "Running fight nights",
   "25": "Using social media",
   "35": "Behind the scenes",
-  "44": "64 businesses, 60 failed",
+  "44": "The road to success",
   "49": "What makes a business successful",
   "54": "Starting your own promotion",
   "63": "Five years from now",
@@ -55,8 +55,8 @@
    "side": "left"
   },
   "45": {
-   "text": "64 businesses",
-   "sub": "60 failed",
+   "text": "Never gave up",
+   "sub": "Business after business",
    "side": "left"
   },
   "85": {

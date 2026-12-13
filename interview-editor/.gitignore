@@ -14,3 +14,4 @@ exports/*
 !exports/.gitkeep
 public/interviews/
 public/thumbs/
+public/intro/*.mp4

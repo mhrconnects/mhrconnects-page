@@ -6,6 +6,7 @@ import { FULL_INTERVIEWS } from "./full.generated";
 import { RAW_LONG } from "./rawlong.generated";
 import { RawLongVideo } from "./RawLong";
 import { FullInterviewVideo } from "./FullInterview";
+import { INTRO_FRAMES, MhrIntro } from "./Intro";
 import { Thumbnail, type ThumbnailSpec } from "./Thumbnail";
 import { compositionId, FPS } from "./types";
 
@@ -13,6 +14,7 @@ import { compositionId, FPS } from "./types";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="mhr-intro" component={MhrIntro} durationInFrames={INTRO_FRAMES} fps={30} width={1920} height={1080} />
       {INTERVIEWS.map((interview) => (
         <Folder key={interview.slug} name={interview.slug}>
           {interview.parts.map((part, i) => (

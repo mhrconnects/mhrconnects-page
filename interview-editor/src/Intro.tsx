@@ -19,7 +19,7 @@ export const INTRO_FRAMES = 156;
 const SHOT = 9; // frames per shot (0.3s)
 const SHOTS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"];
 const LOGO_AT = SHOTS.length * SHOT; // 90
-const GOLD = "#E8C670";
+export const GOLD = "#E8C670";
 
 const Shot: React.FC<{ src: string }> = ({ src }) => {
   const f = useCurrentFrame();
@@ -65,7 +65,7 @@ const BigWord: React.FC<{ text: string; color: string }> = ({ text, color }) => 
   );
 };
 
-const LogoHit: React.FC = () => {
+export const LogoHit: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame: f, fps, config: { damping: 11, stiffness: 140, mass: 0.7 } });

@@ -1,6 +1,6 @@
 {
- "title": "Big Sharks \u2014 CEO of Big Hitters Promotions",
- "keep": "1-138, 142-144",
+ "title": "Big Sharks — CEO of Big Hitters Promotions",
+ "keep": "1-144",
  "source": "sharky-main",
  "host": "MHRCONNECTS",
  "hostLabel": "MHRCONNECTS",
@@ -58,11 +58,6 @@
    "text": "Never gave up",
    "sub": "Business after business",
    "side": "left"
-  },
-  "85": {
-   "text": "CEO at 25",
-   "sub": "Big Hitters Promotions",
-   "side": "left"
   }
  },
  "maxGap": 1.5,
@@ -80,7 +75,8 @@
   "38": "investors, biggest matchmakers, you know there's so much",
   "67": "I said Misfits is top of the game.",
   "69": "What about Gorilla promotion?",
-  "117": "rude and a bit cruel but you have to have"
+  "117": "rude and a bit cruel but you have to have",
+  "60": "You've got to sacrifice time with your honey,"
  },
  "hostTag": {
   "line": 9,

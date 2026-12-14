@@ -104,3 +104,9 @@ Cuts must sound like a real conversation: never cut mid-word (check the audio at
 - `interview-editor/` — Remotion project (renders, configs in `interviews/<slug>/config.json`).
 - `social/` — captions, schedules, cut sheets, `EDITING-RULES.md`.
 - Commit and push changes to the working branch when done.
+
+## Marketing team (`.claude/agents/`)
+clip-producer, caption-writer, thumbnail-designer, growth-strategist, guest-booker, brand-checker.
+Guide: `social/MARKETING-TEAM.md`. When Hafizur says "get the team on it", run them in that order:
+clip-producer pitch → he picks → cut sheets → caption-writer + thumbnail-designer → brand-checker → growth-strategist → guest-booker share kit.
+Always run brand-checker before calling anything ready to post.

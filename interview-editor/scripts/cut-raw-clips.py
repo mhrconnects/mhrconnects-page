@@ -1,0 +1,110 @@
+"""Raw 9:16 clips from a landscape interview: hard cuts, captions, name tag. No graphics.
+
+Usage: python3 -I cut-raw-clips.py <clips.json> <src.mov> <a16.wav> <words.json> <faces.json> <outdir>
+clips.json: {"nameTag": "...", "green": [...], "red": [...], "fixes": {"<t>": "word"},
+             "clips": [{"id": "...", "segs": [[from, to], ...], "startAt": {...}}]}
+Each seg keeps the Whisper words whose start is in [from, to]; cut points snap to the quietest
+10ms in the gap around them so no word is clipped.
+"""
+import json, subprocess, sys, wave, os, re
+import numpy as np
+
+cfg_p, src, wav, words_p, faces_p, out = sys.argv[1:7]
+cfg = json.load(open(cfg_p)); W = json.load(open(words_p)); F = json.load(open(faces_p))
+w = wave.open(wav); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+hop = 160; rms = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, "same")[::hop])  # 10ms, 30ms window
+
+def quiet(t0, t1):
+    i0, i1 = int(t0 * 100), max(int(t0 * 100) + 1, int(t1 * 100))
+    return (i0 + int(np.argmin(rms[i0:i1]))) / 100
+
+fixes = {float(k): v for k, v in cfg.get("fixes", {}).items()}
+def text(wd):
+    for t, v in fixes.items():
+        if abs(wd["s"] - t) < 0.03: return v
+    return wd["w"]
+
+def pair_x(t0, t1):
+    xs = []
+    for s in F["samples"]:
+        if t0 <= s["t"] <= t1 and s["faces"]:
+            f = sorted(s["faces"], key=lambda f: -f[2])[:2]
+            xs.append(sum(p[0] for p in f) / len(f) if len(f) == 2 and abs(f[0][0] - f[1][0]) > 150 else None)
+    xs = [x for x in xs if x]
+    return float(np.median(xs)) if xs else 1056.0
+
+CW, CH = 1350, 1080            # source crop (5:4) -> panel 1080x864
+PY = 360                       # panel top in the 1080x1920 frame
+green = {g.upper() for g in cfg.get("green", [])}; red = {r.upper() for r in cfg.get("red", [])}
+
+def ass_time(t):
+    t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+os.makedirs(out, exist_ok=True)
+for clip in cfg["clips"]:
+    segs, caps, t_out = [], [], 0.0
+    for fr, to in clip["segs"]:
+        ws = [x for x in W if fr <= x["s"] <= to and not x.get("skip")]
+        idx0, idx1 = W.index(ws[0]), W.index(ws[-1])
+        prev_e = W[idx0 - 1]["e"] if idx0 else 0
+        nxt_s = W[idx1 + 1]["s"] if idx1 + 1 < len(W) else ws[-1]["e"] + 0.5
+        st = clip.get("startAt", {}).get(str(fr)) or quiet(max(prev_e, ws[0]["s"] - 0.35), ws[0]["s"] - 0.02)
+        en = clip.get("endAt", {}).get(str(to)) or quiet(ws[-1]["e"] + 0.05, min(nxt_s, ws[-1]["e"] + 0.45))
+        segs.append((st, en, pair_x(st, en)))
+        for x in ws: caps.append((x["s"] - st + t_out, x["e"] - st + t_out, text(x)))
+        t_out += en - st
+    total = t_out
+    # caption groups: up to 3 words, break after punctuation
+    groups, g = [], []
+    for c in caps:
+        if not c[2]: continue
+        g.append(c)
+        if len(g) == 3 or re.search(r"[.,?!]$", c[2]): groups.append(g); g = []
+    if g: groups.append(g)
+    ev = []
+    for i, g in enumerate(groups):
+        s = g[0][0]; e = groups[i + 1][0][0] if i + 1 < len(groups) else total
+        e = min(e, g[-1][1] + 0.6)
+        def col(wd):
+            k = re.sub(r"[^\w']", "", wd.upper())
+            return "{\\c&H5EE34A&}" if k in green else "{\\c&H4A4AFF&}" if k in red else "{\\c&HFFFFFF&}"
+        line = " ".join(col(x[2]) + re.sub(r"[.,]$", "", x[2].upper()) for x in g)
+        ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{line}")
+    ev.append(f"Dialogue: 1,{ass_time(3.0)},{ass_time(6.5)},Tag,,0,0,0,,{{\\fad(150,150)}}{cfg['nameTag']}")
+    ass = os.path.join(out, clip["id"] + ".ass")
+    open(ass, "w").write(f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,1010,1
+Style: Tag,Inter Display Bold,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3,1,8,90,90,1290,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "\n".join(ev) + "\n")
+    parts = []
+    for i, (st, en, px) in enumerate(segs):
+        cx = int(min(1920 - CW, max(0, px - CW / 2)))
+        d = en - st
+        sp = os.path.join(out, f"_{clip['id']}_{i}.mkv"); parts.append(sp)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{st:.3f}", "-i", src, "-t", f"{d:.3f}",
+                        "-vf", f"fps=30,crop={CW}:{CH}:{cx}:0", "-af", f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015",
+                        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "8", "-c:a", "pcm_s16le", sp], check=True)
+    n = len(parts); fc = []
+    fc.append("".join(f"[{i}:v][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
+    fc.append("[cv]split[f][b]")
+    fc.append("[b]scale=-2:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12:saturation=0.8[bg]")
+    fc.append("[f]scale=1080:864[fg]")
+    fc.append(f"[bg][fg]overlay=0:{PY},ass={ass}[vo]")
+    fc.append("[ca]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
+    mp4 = os.path.join(out, clip["id"] + ".mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", q] for q in parts), []), "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", mp4], check=True)
+    for q in parts: os.remove(q)
+    print(clip["id"], f"{total:.1f}s", [(round(s, 2), round(e, 2)) for s, e, _ in segs], f"{os.path.getsize(mp4) / 1e6:.1f}MB")
+    print("   ", " ".join(c[2] for c in caps))

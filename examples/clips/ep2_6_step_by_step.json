@@ -1,0 +1,52 @@
+{
+  "title": "Make AI Teach You Step by Step",
+  "description": "Ask Claude to walk you through it and learn the why. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Go *step by step*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Don't just get the answer. Understand it.",
+      "visual": {
+        "type": "hook",
+        "title": "Go *step by step*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "For anything tricky, like a math problem, a plan, or a decision, ask Claude to walk you through it step by step. You'll understand the answer, not just get it.",
+      "visual": {
+        "type": "app",
+        "title": "Walk me through it",
+        "items": [
+          "Walk me through how to calculate a 15% tip on $48, step by step.",
+          "Step 1: 10% of $48 is $4.80. Step 2: 5% is half of that, $2.40. Step 3: add them together. $4.80 plus $2.40 equals $7.20."
+        ]
+      }
+    },
+    {
+      "narration": "This works brilliantly for learning. Instead of copying an answer, you see the thinking behind it. It's also great for big goals, like planning a move or learning a new skill, broken into small, doable steps.",
+      "visual": {
+        "type": "concept",
+        "title": "*Learn* the why",
+        "subtitle": "See the thinking, not just the answer",
+        "icon": "learn"
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

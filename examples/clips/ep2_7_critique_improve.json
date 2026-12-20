@@ -1,0 +1,57 @@
+{
+  "title": "Use AI to Improve Anything You Write",
+  "description": "Find the weaknesses first, then rewrite. Works on emails, essays and posts. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Find the *weak spots*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Want better writing? Ask AI for the weak spots first.",
+      "visual": {
+        "type": "hook",
+        "title": "Find the *weak spots*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Paste anything you've written, and ask Claude to find the weak spots first, then improve it. Like: here's my cover letter, what are its three biggest weaknesses, then rewrite it.",
+      "visual": {
+        "type": "app",
+        "title": "Find the weak spots",
+        "subtitle": "cover_letter.docx",
+        "highlight": "attach",
+        "items": [
+          "What are the 3 biggest weaknesses in my cover letter? Then rewrite it.",
+          "1. The opening is generic. 2. It lists duties instead of results. 3. It doesn't say why you want this company. Here's a stronger version that fixes all three."
+        ]
+      }
+    },
+    {
+      "narration": "Asking for the weaknesses first makes the improvements smarter, because Claude explains what's wrong before fixing it. Try it with emails, essays, social posts, even your own business ideas.",
+      "visual": {
+        "type": "flow",
+        "title": "Critique, then *fix*",
+        "items": [
+          "Paste your work",
+          "Find the weak spots",
+          "Rewrite and improve"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Get AI Answers in the Format You Want",
+  "description": "Tables, bullet points, emails or word limits: just ask. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Set the *format*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Messy AI answers? Tell it exactly how to look.",
+      "visual": {
+        "type": "hook",
+        "title": "Set the *format*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Tell Claude exactly how you want the answer to look. A table. Bullet points. An email. Or a word limit. Word limits are especially useful. Short answers are easier to read, and you can always ask for more detail.",
+      "visual": {
+        "type": "list",
+        "title": "Choose a *format*",
+        "items": [
+          "A table",
+          "Bullet points",
+          "An email",
+          "Under 100 words"
+        ]
+      }
+    },
+    {
+      "narration": "For example: compare three budget laptops for students in a table with price range, battery life, and best use.",
+      "visual": {
+        "type": "app",
+        "title": "Ask for a table",
+        "items": [
+          "Compare 3 types of budget laptop for students in a table: price range, battery life, best use.",
+          "Here's a simple table comparing a Chromebook, a budget Windows laptop and an entry-level MacBook, with typical price range, battery life and what each is best for."
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

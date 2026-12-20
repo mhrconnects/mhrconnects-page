@@ -1,0 +1,61 @@
+{
+  "title": "Stack These Prompt Tricks for Better Answers",
+  "description": "Role + level + format in one prompt, plus how to save your best prompts. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "*Stack* your prompts",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Most people use one prompt trick. Pros stack them.",
+      "visual": {
+        "type": "hook",
+        "title": "*Stack* your prompts",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Now here's the real secret. Combine them. Use a role, your level, and a format in one prompt.",
+      "visual": {
+        "type": "concept",
+        "title": "*Combine* them",
+        "subtitle": "Role + level + format in one prompt",
+        "icon": "puzzle"
+      }
+    },
+    {
+      "narration": "Like this. Act as a patient tutor. Explain photosynthesis like I'm a beginner, in five short bullet points.",
+      "visual": {
+        "type": "app",
+        "title": "All together",
+        "items": [
+          "Act as a patient tutor. Explain photosynthesis like I'm a beginner, in 5 short bullet points.",
+          "Plants make their own food. They use sunlight as energy. They take in water and carbon dioxide. They turn these into sugar. And they release oxygen, the air we breathe."
+        ]
+      }
+    },
+    {
+      "narration": "Pro tip: save your best prompts in a note on your phone. Next time, just copy, paste, and change the details. It saves a ton of time.",
+      "visual": {
+        "type": "concept",
+        "title": "*Save* your best prompts",
+        "subtitle": "Copy, paste, change the details",
+        "icon": "doc"
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

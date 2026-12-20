@@ -1,6 +1,7 @@
 import { Composition, Still } from "remotion";
 import { Short, calculateShortMetadata } from "./Short";
 import { Avatar } from "./Avatar";
+import { STORY_FRAMES, VagueInVagueOut } from "./story/VagueInVagueOut";
 import { Thumbnail } from "./Thumbnail";
 import type { ShortProps } from "./types";
 
@@ -62,6 +63,7 @@ export const RemotionRoot: React.FC = () => (
       height={720}
       defaultProps={{ title: "How AI *actually* reads", icon: "brain" }}
     />
+    <Composition id="StoryVague" component={VagueInVagueOut} width={1080} height={1920} fps={30} durationInFrames={STORY_FRAMES} defaultProps={{ music: true, handle: "" }} />
     <Still id="Avatar" component={Avatar} width={800} height={800} defaultProps={{ variant: "monogram" as const, text: "MHR", icon: "brain" }} />
   </>
 );

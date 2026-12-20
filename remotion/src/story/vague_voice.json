@@ -1,0 +1,26 @@
+[
+ {
+  "src": "voice/vague_v1.wav",
+  "from": 4
+ },
+ {
+  "src": "voice/vague_v2.wav",
+  "from": 84
+ },
+ {
+  "src": "voice/vague_v3.wav",
+  "from": 172
+ },
+ {
+  "src": "voice/vague_v4.wav",
+  "from": 300
+ },
+ {
+  "src": "voice/vague_v5.wav",
+  "from": 446
+ },
+ {
+  "src": "voice/vague_v6.wav",
+  "from": 560
+ }
+]

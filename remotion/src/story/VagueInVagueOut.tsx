@@ -132,7 +132,10 @@ const Typewriter: React.FC<{ lines: string[]; at: number }> = ({ lines, at }) =>
   );
 };
 
-export const VagueInVagueOut: React.FC<{ music?: boolean; handle?: string }> = ({ music = true, handle = "" }) => {
+export type VoiceLine = { src: string; from: number };
+
+export const VagueInVagueOut: React.FC<{ music?: boolean; handle?: string; voice?: VoiceLine[] }> = ({ music = true, handle = "", voice = [] }) => {
+  const musicVol = voice.length ? 0.22 : 0.55;
   const f = useCurrentFrame();
   // timeline
   const A = walkTo(f, 18, 80, -120, 470);
@@ -172,7 +175,10 @@ export const VagueInVagueOut: React.FC<{ music?: boolean; handle?: string }> = (
         <div style={{ position: "absolute", bottom: 420, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 36, color: "rgba(255,255,255,0.45)", letterSpacing: 3, opacity: interpolate(f, [620, 640], [0, 1], C) }}>{handle}</div>
       ) : null}
 
-      {music ? <Audio src={staticFile("music/ambient.wav")} volume={(fr) => interpolate(fr, [0, 20, STORY_FRAMES - 40, STORY_FRAMES], [0, 0.55, 0.55, 0], C)} /> : null}
+      {music ? <Audio src={staticFile("music/ambient.wav")} volume={(fr) => interpolate(fr, [0, 20, STORY_FRAMES - 40, STORY_FRAMES], [0, musicVol, musicVol, 0], C)} /> : null}
+      {voice.map((v, i) => (
+        <Sequence key={`v${i}`} from={v.from} durationInFrames={150} layout="none"><Audio src={staticFile(v.src)} volume={1} /></Sequence>
+      ))}
       <Sequence from={88} durationInFrames={20} layout="none"><Audio src={staticFile("sfx/pop.wav")} volume={0.5} /></Sequence>
       <Sequence from={170} durationInFrames={30} layout="none"><Audio src={staticFile("sfx/impact.wav")} volume={0.35} /></Sequence>
       <Sequence from={362} durationInFrames={20} layout="none"><Audio src={staticFile("sfx/pop.wav")} volume={0.5} /></Sequence>

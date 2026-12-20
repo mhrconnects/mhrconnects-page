@@ -33,6 +33,45 @@ def pair_x(t0, t1):
     xs = [x for x in xs if x]
     return float(np.median(xs)) if xs else 1056.0
 
+def build_tracks():
+    """Follow guest + host faces through the whole video (YuNet faces: [x, y, w, score])."""
+    g = h = None; T = []
+    for s_ in F["samples"]:
+        fs = [f for f in s_["faces"] if f[2] >= 70 and f[1] < 560]
+        if g is None:
+            if len(fs) >= 2:
+                fs.sort(key=lambda f: -f[2]); g0 = fs[0]
+                rest = [f for f in fs[1:] if 150 < f[0] - g0[0] < 800]
+                if rest: g, h = g0[0], rest[0][0]
+            T.append((s_["t"], g, h)); continue
+        def pick(prev, other):
+            c = [f for f in fs if abs(f[0] - prev) < 220 and abs(f[0] - other) > 120]
+            return min(c, key=lambda f: abs(f[0] - prev))[0] if c else prev
+        g, h = pick(g, h), pick(h, g)
+        T.append((s_["t"], g, h))
+    first = next((r for r in T if r[1] is not None), (0, 760, 1300))
+    return [(t, a if a is not None else first[1], b if b is not None else first[2]) for t, a, b in T]
+TRACK = build_tracks()
+
+def face_track(t0, t1, who):
+    k = 1 if who == "guest" else 2
+    pts = [(r[0], r[k]) for r in TRACK if t0 - 0.5 <= r[0] <= t1 + 0.5]
+    ks, t = [], t0
+    while t <= t1 + 0.01:
+        near = [x for tt, x in pts if abs(tt - t) <= 0.5] or [min(pts, key=lambda q: abs(q[0] - t))[1]]
+        ks.append([t - t0, float(np.median(near))]); t += 0.5
+    xs = [k_[1] for k_ in ks]
+    for i in range(len(ks)): ks[i][1] = float(np.mean(xs[max(0, i - 2): i + 3]))
+    return ks
+
+def x_expr(ks, cw):
+    c = lambda x: int(min(1920 - cw, max(0, x - cw / 2)))
+    if len(ks) == 1: return str(c(ks[0][1]))
+    e = str(c(ks[-1][1]))
+    for (ta, xa), (tb, xb) in reversed(list(zip(ks, ks[1:]))):
+        e = f"if(lt(t\\,{tb:.2f})\\,{c(xa)}+({c(xb)}-{c(xa)})*(t-{ta:.2f})/{tb - ta:.2f}\\,{e})"
+    return e
+
 CW, CH = 1350, 1080            # source crop (5:4) -> panel 1080x864
 PY = 360                       # panel top in the 1080x1920 frame
 green = {g.upper() for g in cfg.get("green", [])}; red = {r.upper() for r in cfg.get("red", [])}
@@ -41,17 +80,22 @@ def ass_time(t):
     t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
+SPEAKER = cfg.get("layout") == "speaker"
+CAP_V, TAG_V = (1150, 1320) if SPEAKER else (1010, 1290)
 os.makedirs(out, exist_ok=True)
 for clip in cfg["clips"]:
-    segs, caps, t_out = [], [], 0.0
-    for fr, to in clip["segs"]:
+    segs, caps, t_out, tag_at = [], [], 0.0, None
+    for seg in clip["segs"]:
+        fr, to = seg[0], seg[1]; who = seg[2] if len(seg) > 2 else None
         ws = [x for x in W if fr <= x["s"] <= to and not x.get("skip")]
         idx0, idx1 = W.index(ws[0]), W.index(ws[-1])
         prev_e = W[idx0 - 1]["e"] if idx0 else 0
         nxt_s = W[idx1 + 1]["s"] if idx1 + 1 < len(W) else ws[-1]["e"] + 0.5
         st = clip.get("startAt", {}).get(str(fr)) or quiet(max(prev_e, ws[0]["s"] - 0.35), ws[0]["s"] - 0.02)
         en = clip.get("endAt", {}).get(str(to)) or quiet(ws[-1]["e"] + 0.05, min(nxt_s, ws[-1]["e"] + 0.45))
-        segs.append((st, en, pair_x(st, en)))
+        if segs and segs[-1][1] > st and segs[-1][0] < st: st = segs[-1][1]
+        segs.append((st, en, face_track(st, en, who) if SPEAKER else pair_x(st, en)))
+        if tag_at is None and who == "guest": tag_at = t_out + 0.4
         for x in ws: caps.append((x["s"] - st + t_out, x["e"] - st + t_out, text(x)))
         t_out += en - st
     total = t_out
@@ -71,7 +115,7 @@ for clip in cfg["clips"]:
             return "{\\c&H5EE34A&}" if k in green else "{\\c&H4A4AFF&}" if k in red else "{\\c&HFFFFFF&}"
         line = " ".join(col(x[2]) + re.sub(r"[.,]$", "", x[2].upper()) for x in g)
         ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{line}")
-    ev.append(f"Dialogue: 1,{ass_time(3.0)},{ass_time(6.5)},Tag,,0,0,0,,{{\\fad(150,150)}}{cfg['nameTag']}")
+    ev.append(f"Dialogue: 1,{ass_time(tag_at or 3.0)},{ass_time((tag_at or 3.0) + 3.5)},Tag,,0,0,0,,{{\\fad(150,150)}}{cfg['nameTag']}")
     ass = os.path.join(out, clip["id"] + ".ass")
     open(ass, "w").write(f"""[Script Info]
 ScriptType: v4.00+
@@ -80,26 +124,28 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,1010,1
-Style: Tag,Inter Display Bold,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3,1,8,90,90,1290,1
+Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,{CAP_V},1
+Style: Tag,Inter Display Bold,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3,1,8,90,90,{TAG_V},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(ev) + "\n")
     parts = []
     for i, (st, en, px) in enumerate(segs):
-        cx = int(min(1920 - CW, max(0, px - CW / 2)))
         d = en - st
+        vf = f"fps=30,crop=608:1080:{x_expr(px, 608)}:0,scale=1080:1920:flags=lanczos" if SPEAKER else f"fps=30,crop={CW}:{CH}:{int(min(1920 - CW, max(0, px - CW / 2)))}:0"
         sp = os.path.join(out, f"_{clip['id']}_{i}.mkv"); parts.append(sp)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{st:.3f}", "-i", src, "-t", f"{d:.3f}",
-                        "-vf", f"fps=30,crop={CW}:{CH}:{cx}:0", "-af", f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015",
+                        "-vf", vf, "-af", f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015",
                         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "8", "-c:a", "pcm_s16le", sp], check=True)
     n = len(parts); fc = []
     fc.append("".join(f"[{i}:v][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
-    fc.append("[cv]split[f][b]")
-    fc.append("[b]scale=-2:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12:saturation=0.8[bg]")
-    fc.append("[f]scale=1080:864[fg]")
-    fc.append(f"[bg][fg]overlay=0:{PY},ass={ass}[vo]")
+    if SPEAKER: fc.append(f"[cv]ass={ass}[vo]")
+    else:
+        fc.append("[cv]split[f][b]")
+        fc.append("[b]scale=-2:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12:saturation=0.8[bg]")
+        fc.append("[f]scale=1080:864[fg]")
+        fc.append(f"[bg][fg]overlay=0:{PY},ass={ass}[vo]")
     fc.append("[ca]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
     mp4 = os.path.join(out, clip["id"] + ".mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", q] for q in parts), []), "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",

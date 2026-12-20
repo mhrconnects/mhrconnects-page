@@ -111,3 +111,8 @@ AIsa Social connects TikTok/YouTube/Instagram @mhrconnects (MHR Daily not connec
 Guide: `social/MARKETING-TEAM.md`. When Hafizur says "get the team on it", run them in that order:
 clip-producer pitch → he picks → cut sheets → caption-writer + thumbnail-designer → brand-checker → growth-strategist → publisher (with his yes) → guest-booker share kit.
 Always run brand-checker before calling anything ready to post.
+
+## Grow big (Hafizur's 50 creator skills)
+`.claude/skills/grow-big/SKILL.md`: content strategy, scriptwriting, camera presence, editing, storytelling.
+Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
+Posting rhythm: 2 a day, 12pm + 6pm UK.

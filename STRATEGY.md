@@ -79,10 +79,10 @@
 | The 4-part prompt | `examples/03_prompt_formula.json` | ✅ (old voice) | | | | Re-render |
 | How AI learns | `examples/04_how_ai_learns.json` | ⏳ | | | | |
 | Ep1 Clip 1: What is Claude? | Ep 1 | ✅ | | ✅ | ✅ | |
-| Ep1 Clip 2: Start using Claude | Ep 1 | ✅ | | ✅ | | |
+| Ep1 Clip 2: Start using Claude | Ep 1 | ✅ | | ✅ | ✅ | |
 | Ep1 Clip 3: First chat secret | Ep 1 | ✅ | | ✅ | | |
 | Ep1 Clip 4: Better prompts | Ep 1 | ✅ | | ✅ | | |
-| Ep1 Clip 5: Claude reads your files | Ep 1 | ✅ | | | | |
+| Ep1 Clip 5: Claude reads your files | Ep 1 | ✅ | | ✅ | | |
 | Ep1 Clip 6: Don't trust AI until… | Ep 1 | ✅ | | | | |
 | Ep 2 chapters → ~8 clips | Ep 2 | ⏳ needs clipper tool | | | | |
 
@@ -149,6 +149,8 @@ Not affiliated with Anthropic or any AI company. All tools shown are used for ed
 | 2026-11-23 | Brand name: The AI Classroom, handle @the_aiclassroom |
 
 ## 8b. Accounts & tools
+- Platforms for now (2026-12-20): **TikTok, Instagram, YouTube only**. Facebook on hold.
+- Buffer connector is logged into an MHR Connects account; never use it.
 - Posting via the **Metricool connector**: brand "The AI Classroom" (blogId 8371172). Instagram @theaiclassroomhq,
   TikTok @the_aiclassroom, YouTube new channel. Facebook not connected. Post ONLY to this brand.
 - ⛔ Never use the Google Drive/Sheets/Gmail connectors (owner's MHR Connects account). The old Google Sheet tracker

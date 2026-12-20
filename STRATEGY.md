@@ -149,7 +149,7 @@ Not affiliated with Anthropic or any AI company. All tools shown are used for ed
 | 2026-11-23 | Brand name: The AI Classroom, handle @the_aiclassroom |
 
 ## 8b. Accounts & tools
-- Platforms for now (2026-12-20): **TikTok, Instagram, YouTube only**. Facebook on hold.
+- Platforms for now (2026-12-20): **YouTube + TikTok only**. Instagram and Facebook on hold.
 - Buffer connector is logged into an MHR Connects account; never use it.
 - Posting via the **Metricool connector**: brand "The AI Classroom" (blogId 8371172). Instagram @theaiclassroomhq,
   TikTok @the_aiclassroom, YouTube new channel. Facebook not connected. Post ONLY to this brand.

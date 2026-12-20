@@ -84,7 +84,7 @@
 | Ep1 Clip 4: Better prompts | Ep 1 | ✅ | | ✅ | | |
 | Ep1 Clip 5: Claude reads your files | Ep 1 | ✅ | | ✅ | | |
 | Ep1 Clip 6: Don't trust AI until… | Ep 1 | ✅ | | | | |
-| Ep 2 chapters → ~8 clips | Ep 2 | ⏳ needs clipper tool | | | | |
+| Ep 2 clips 1–8 (power prompts 1–7 + combine) | Ep 2 | ✅ 2026-12-20 (new safe-zone layout) | | | | |
 
 ---
 

@@ -1,0 +1,63 @@
+{
+  "title": "Get AI to Match Your Style",
+  "description": "Paste an example and say what to avoid. Claude does the rest. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Show, don't *tell*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Can't describe the style you want? Do this instead.",
+      "visual": {
+        "type": "hook",
+        "title": "Show, don't *tell*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Describing a style is hard. Showing it is easy. Paste an example of what you like, and ask Claude to match it.",
+      "visual": {
+        "type": "compare",
+        "title": "Tell vs *show*",
+        "items": [
+          "Tell: Write it in a fun tone",
+          "Show: Here's one I like, match this style"
+        ]
+      }
+    },
+    {
+      "narration": "For example: here's a product description I love. Write one in the same style for my handmade candles.",
+      "visual": {
+        "type": "app",
+        "title": "Match my style",
+        "items": [
+          "Here's a description I love: 'Soft, warm, and made to slow your evening down.' Write one like it for my handmade candles.",
+          "Hand-poured, gently scented, and made to turn any quiet night into your favourite part of the day."
+        ]
+      }
+    },
+    {
+      "narration": "You can also say what you don't want. Like: don't make it sound salesy, and avoid long sentences. Telling Claude what to avoid is just as powerful.",
+      "visual": {
+        "type": "concept",
+        "title": "Say what to *avoid*",
+        "subtitle": "\"Don't make it sound salesy\"",
+        "icon": "shield"
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

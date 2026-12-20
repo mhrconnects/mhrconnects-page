@@ -1,0 +1,56 @@
+{
+  "title": "Make AI Ask You Questions First",
+  "description": "The prompt trick that gets answers tailored to you. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Let AI ask *you*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "Stop guessing. Make the AI ask you questions first.",
+      "visual": {
+        "type": "hook",
+        "title": "Let AI ask *you*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Instead of guessing what you need, Claude can interview you. Just add: before you answer, ask me three questions.",
+      "visual": {
+        "type": "app",
+        "title": "Questions first",
+        "items": [
+          "Help me plan a birthday party. Before you answer, ask me 3 questions.",
+          "Happy to help! 1. Who is the party for, and how old are they? 2. Roughly how many guests and what's your budget? 3. Do you prefer home, a venue, or outdoors?"
+        ]
+      }
+    },
+    {
+      "narration": "You answer, and the final result fits you perfectly. It's perfect for plans, gifts, workouts, and anything personal. Like working with someone who actually listens.",
+      "visual": {
+        "type": "flow",
+        "title": "How it *works*",
+        "items": [
+          "You ask for help",
+          "Claude asks questions",
+          "You answer",
+          "A tailored result"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

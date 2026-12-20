@@ -1,0 +1,55 @@
+{
+  "title": "Make AI Explain Anything Simply",
+  "description": "One prompt trick to get answers at your level, from beginner to expert. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "AI too *confusing*?",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "If AI answers confuse you, add this to your prompt.",
+      "visual": {
+        "type": "hook",
+        "title": "AI too *confusing*?",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Claude can explain anything, from beginner to expert. So tell it your level. Like: explain how the stock market works like I'm a complete beginner.",
+      "visual": {
+        "type": "app",
+        "title": "Set your level",
+        "items": [
+          "Explain how the stock market works like I'm a complete beginner.",
+          "Think of a company as a pizza cut into slices. Each slice is a share. When you buy a share, you own a tiny piece of the company, and its value goes up or down with how the company does."
+        ]
+      }
+    },
+    {
+      "narration": "You can say like I'm ten, like I'm a beginner, or like I'm an expert. Same topic, totally different depth. And if an answer is still too complicated, just reply: simpler please. Claude will rewrite it.",
+      "visual": {
+        "type": "list",
+        "title": "Pick your *level*",
+        "items": [
+          "Like I'm 10",
+          "Like a beginner",
+          "Like an expert"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

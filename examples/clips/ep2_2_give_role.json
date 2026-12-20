@@ -1,0 +1,56 @@
+{
+  "title": "One Line That Makes AI Advice Better",
+  "description": "Tell Claude who to be and get advice that fits your situation. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #prompts #aitips #shorts",
+  "tags": [
+    "claude ai",
+    "ai prompts",
+    "ai tips",
+    "prompt engineering",
+    "learn ai",
+    "shorts"
+  ],
+  "thumbnail_text": "Give AI a *role*",
+  "thumbnail_icon": "magic",
+  "scenes": [
+    {
+      "narration": "One line that makes AI advice way more useful.",
+      "visual": {
+        "type": "hook",
+        "title": "Give AI a *role*",
+        "subtitle": "Power prompts"
+      }
+    },
+    {
+      "narration": "Tell Claude who to be, and it changes the style and focus of the answer. For example: act as a friendly career coach and review my plan to switch jobs. Without a role, you get a general answer. With one, you get advice that fits the situation.",
+      "visual": {
+        "type": "app",
+        "title": "Assign a role",
+        "items": [
+          "Act as a friendly career coach. I want to switch from retail to marketing. Where do I start?",
+          "Great goal! Start with your strengths: retail teaches you how customers think. Next, take a free intro marketing course, then build two small sample projects to show employers."
+        ]
+      }
+    },
+    {
+      "narration": "Try a patient tutor, a strict editor, a personal trainer, or a travel planner. The role tells Claude what kind of help you want.",
+      "visual": {
+        "type": "list",
+        "title": "Roles to *try*",
+        "items": [
+          "Patient tutor",
+          "Strict editor",
+          "Personal trainer",
+          "Travel planner"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more prompts like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

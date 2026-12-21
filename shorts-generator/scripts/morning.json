@@ -1,0 +1,12 @@
+{
+  "channel": "Daily Fire",
+  "theme": "forest",
+  "lines": [
+    { "text": "How you start your morning is how you *run* your day." },
+    { "text": "Get up when the alarm goes off." },
+    { "text": "Make your bed. Drink some *water.*" },
+    { "text": "Win the first hour." },
+    { "text": "And you'll *win* the day." }
+  ],
+  "cta": "Follow for your *daily* push"
+}

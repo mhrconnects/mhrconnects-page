@@ -1,0 +1,13 @@
+{
+  "channel": "Daily Fire",
+  "theme": "ember",
+  "lines": [
+    { "text": "Nobody is coming to *save* you." },
+    { "text": "Not today. Not tomorrow." },
+    { "text": "*Motivation* gets you started." },
+    { "text": "*Discipline* keeps you going when it's gone." },
+    { "text": "Do it tired. Do it bored. Do it *anyway.*" },
+    { "text": "That's how the person you want to be gets *built.*" }
+  ],
+  "cta": "Follow for your *daily* push"
+}

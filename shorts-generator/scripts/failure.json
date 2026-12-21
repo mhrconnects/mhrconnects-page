@@ -1,0 +1,12 @@
+{
+  "channel": "Daily Fire",
+  "theme": "midnight",
+  "lines": [
+    { "text": "You failed. *Good.*" },
+    { "text": "Now you know one way that *doesn't* work." },
+    { "text": "Every expert was once a *beginner* who refused to quit." },
+    { "text": "Failure isn't the opposite of success." },
+    { "text": "It's *part* of it." }
+  ],
+  "cta": "Follow for your *daily* push"
+}

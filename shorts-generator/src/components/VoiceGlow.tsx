@@ -2,7 +2,7 @@ import { useWindowedAudioData, visualizeAudio } from "@remotion/media-utils";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 /** A soft glow and audiogram bars that breathe with the narrator's voice. */
-export const VoiceGlow: React.FC<{ src: string; accent: string }> = ({ src, accent }) => {
+export const VoiceGlow: React.FC<{ src: string; accent: string; bars?: boolean }> = ({ src, accent, bars: showBars = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { audioData, dataOffsetInSeconds } = useWindowedAudioData({
@@ -29,12 +29,12 @@ export const VoiceGlow: React.FC<{ src: string; accent: string }> = ({ src, acce
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 60% 28% at 50% 50%, ${accent} 0%, transparent 70%)`,
+          background: `radial-gradient(ellipse 60% 22% at 50% ${showBars ? 50 : 28}%, ${accent} 0%, transparent 70%)`,
           opacity: 0.08 + level * 0.25,
           mixBlendMode: "screen",
         }}
       />
-      <div
+      {showBars ? <div
         style={{
           position: "absolute",
           bottom: 330,
@@ -60,7 +60,7 @@ export const VoiceGlow: React.FC<{ src: string; accent: string }> = ({ src, acce
             }}
           />
         ))}
-      </div>
+      </div> : null}
     </AbsoluteFill>
   );
 };

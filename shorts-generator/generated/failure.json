@@ -4,6 +4,7 @@
   "lines": [
     {
       "text": "You failed. *Good.*",
+      "scene": "fall",
       "voice": {
         "src": "voice/failure/line-0.wav",
         "duration": 1.207
@@ -11,6 +12,7 @@
     },
     {
       "text": "Now you know one way that *doesn't* work.",
+      "scene": "walk",
       "voice": {
         "src": "voice/failure/line-1.wav",
         "duration": 2.281
@@ -18,6 +20,7 @@
     },
     {
       "text": "Every expert was once a *beginner* who refused to quit.",
+      "scene": "climb",
       "voice": {
         "src": "voice/failure/line-2.wav",
         "duration": 3.421
@@ -25,6 +28,7 @@
     },
     {
       "text": "Failure isn't the opposite of success.",
+      "scene": "push",
       "voice": {
         "src": "voice/failure/line-3.wav",
         "duration": 2.357
@@ -32,6 +36,7 @@
     },
     {
       "text": "It's *part* of it.",
+      "scene": "summit",
       "voice": {
         "src": "voice/failure/line-4.wav",
         "duration": 0.969

@@ -1,3 +1,5 @@
+import type { SceneName } from "./stick/scenes";
+
 export type Voice = { src: string; duration: number };
 
 export type Line = {
@@ -7,6 +9,8 @@ export type Line = {
   seconds?: number;
   /** Filled in by voice.py. */
   voice?: Voice;
+  /** Stick-figure scene: walk, run, climb, push, lift, fall, rise, summit. "none" hides it. */
+  scene?: SceneName | "none";
 };
 
 export type ShortProps = {
@@ -27,6 +31,8 @@ export type ShortProps = {
   voice?: string;
   /** Speaking speed for voice.py (1 = normal). */
   speed?: number;
+  /** Animated stick figure acting out each line. Default true. */
+  stickman?: boolean;
   /** Whoosh and impact sound effects. Default true. */
   sfx?: boolean;
 };

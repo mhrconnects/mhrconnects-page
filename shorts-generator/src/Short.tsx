@@ -16,6 +16,8 @@ import { LightLeak } from "./components/LightLeak";
 import { SubscribeButton } from "./components/SubscribeButton";
 import { VoiceGlow } from "./components/VoiceGlow";
 import { body } from "./fonts";
+import { pickScene } from "./stick/scenes";
+import { StickScene } from "./stick/StickScene";
 import { FPS, LEAD, ctaFrames, lineFrames, totalFrames, wordStarts } from "./timing";
 import { THEMES, type ShortProps } from "./types";
 import sample from "../generated/discipline.json";
@@ -46,6 +48,7 @@ export const Short: React.FC<ShortProps> = ({
   cta,
   ctaVoice,
   sfx = true,
+  stickman = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -76,6 +79,7 @@ export const Short: React.FC<ShortProps> = ({
 
       {timed.map((s, i) => {
         const isCta = s.index === -1;
+        const scene = !stickman || isCta || s.scene === "none" ? null : (s.scene ?? pickScene(s.text, s.index));
         const words = s.text.split(/\s+/).filter(Boolean);
         const hitIndex = words.findIndex((w) => w.startsWith("*"));
         const hitFrame =
@@ -85,7 +89,7 @@ export const Short: React.FC<ShortProps> = ({
             {s.voice ? (
               <Sequence from={LEAD} layout="none">
                 <Audio src={staticFile(s.voice.src)} />
-                <VoiceGlow src={s.voice.src} accent={accent} />
+                <VoiceGlow src={s.voice.src} accent={accent} bars={!scene} />
               </Sequence>
             ) : null}
             {isCta ? (
@@ -94,6 +98,14 @@ export const Short: React.FC<ShortProps> = ({
                   <Caption text={s.text} accent={accent} frames={s.frames + 8} voice={s.voice} size={104} />
                 </AbsoluteFill>
                 <SubscribeButton delay={s.voice ? LEAD + 6 : 8} />
+              </>
+            ) : scene ? (
+              <>
+                <StickScene scene={scene} frames={s.frames} accent={accent} />
+                {/* Caption sits in the upper half, above the stage */}
+                <div style={{ position: "absolute", left: 0, right: 0, top: 230, height: 620 }}>
+                  <Caption text={s.text} accent={accent} frames={s.frames} voice={s.voice} size={i === 0 ? 118 : 106} />
+                </div>
               </>
             ) : (
               <Caption

@@ -8,6 +8,9 @@ Turns a short JSON script into a finished **1080×1920 (9:16) YouTube Short**, w
 - **Cinematic look**: drifting glow orbs, rising bokeh particles, film grain, vignette, and a slow camera push
 - **Light-leak flashes** on every cut, with a whoosh sound, plus an impact sound on highlighted words
 - A **voice-reactive glow and audiogram** that move with the narrator
+- An **animated stick figure** acting out each line: walking, running, climbing stairs, pushing a boulder uphill,
+  lifting weights, falling and getting back up, rising from despair, and planting a flag on a summit
+  (with a glowing outline, motion trails, dust, speed lines, light rays and confetti)
 - An **animated Subscribe button** at the end (springs in, cursor clicks, bell rings)
 - Optional background music (lowered automatically under the voice) and optional background footage
 
@@ -40,6 +43,9 @@ The first voice run downloads the voice model (about 120 MB) to `~/.cache/shorts
 ```
 
    - `*word*`: highlight it.
+   - `"scene"` on a line picks the stick-figure animation: `walk`, `run`, `climb`, `push`, `lift`, `fall`, `rise`,
+     `summit`, or `none`. Leave it out and one is chosen from the line's words ("fail" → `fall`, "win" → `summit`, …).
+     Set `"stickman": false` on the script to turn the figure off.
    - `theme`: `sunrise`, `ocean`, `ember`, `forest` or `midnight`.
    - `voice`: deep male voices `am_onyx`, `am_michael`, `am_fenrir`; British `bm_george`, `bm_lewis`;
      female `af_heart`, `af_bella`, `af_nicole`.
@@ -54,6 +60,7 @@ node render-all.mjs morning      # just one
 node render-all.mjs --no-voice   # captions only, no voiceover
 npm run voice                    # only regenerate the voiceover
 npm run dev                      # preview and tweak in Remotion Studio
+                                 # (the "StickLab" composition previews one stick-figure scene)
 ```
 
 ## How it fits together
@@ -63,4 +70,6 @@ npm run dev                      # preview and tweak in Remotion Studio
 - `render-all.mjs` runs `voice.py`, then renders each `generated/*.json` with Remotion.
 - `src/`: the video. `Short.tsx` arranges the scenes, and `components/` holds the background,
   captions, light leak, voice glow and subscribe button.
+- `src/stick/`: the stick figure. `skeleton.ts` has the joints, poses and walk/run cycle,
+  `scenes.tsx` has the eight scenes, and `StickScene.tsx` draws the figure, trails and props.
 - `make-sfx.py` synthesises the whoosh and impact sounds in `public/sfx/`, so they're royalty-free.

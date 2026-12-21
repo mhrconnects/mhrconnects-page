@@ -2,11 +2,26 @@
   "channel": "Daily Fire",
   "theme": "midnight",
   "lines": [
-    { "text": "You failed. *Good.*" },
-    { "text": "Now you know one way that *doesn't* work." },
-    { "text": "Every expert was once a *beginner* who refused to quit." },
-    { "text": "Failure isn't the opposite of success." },
-    { "text": "It's *part* of it." }
+    {
+      "text": "You failed. *Good.*",
+      "scene": "fall"
+    },
+    {
+      "text": "Now you know one way that *doesn't* work.",
+      "scene": "walk"
+    },
+    {
+      "text": "Every expert was once a *beginner* who refused to quit.",
+      "scene": "climb"
+    },
+    {
+      "text": "Failure isn't the opposite of success.",
+      "scene": "push"
+    },
+    {
+      "text": "It's *part* of it.",
+      "scene": "summit"
+    }
   ],
   "cta": "Follow for your *daily* push"
 }

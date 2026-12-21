@@ -4,6 +4,7 @@
   "lines": [
     {
       "text": "Nobody is coming to *save* you.",
+      "scene": "rise",
       "voice": {
         "src": "voice/discipline/line-0.wav",
         "duration": 1.975
@@ -11,6 +12,7 @@
     },
     {
       "text": "Not today. Not tomorrow.",
+      "scene": "walk",
       "voice": {
         "src": "voice/discipline/line-1.wav",
         "duration": 1.686
@@ -18,6 +20,7 @@
     },
     {
       "text": "*Motivation* gets you started.",
+      "scene": "run",
       "voice": {
         "src": "voice/discipline/line-2.wav",
         "duration": 1.96
@@ -25,6 +28,7 @@
     },
     {
       "text": "*Discipline* keeps you going when it's gone.",
+      "scene": "push",
       "voice": {
         "src": "voice/discipline/line-3.wav",
         "duration": 2.318
@@ -32,6 +36,7 @@
     },
     {
       "text": "Do it tired. Do it bored. Do it *anyway.*",
+      "scene": "lift",
       "voice": {
         "src": "voice/discipline/line-4.wav",
         "duration": 2.656
@@ -39,6 +44,7 @@
     },
     {
       "text": "That's how the person you want to be gets *built.*",
+      "scene": "summit",
       "voice": {
         "src": "voice/discipline/line-5.wav",
         "duration": 2.615

@@ -10,6 +10,10 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/noise": "4.0.551",
+    "@remotion/transitions": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"
@@ -28,7 +32,8 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "render:all": "node render-all.mjs",
-    "render": "remotion render Short"
+    "render": "remotion render Short",
+    "voice": "python3 voice.py"
   },
   "allowScripts": {
     "esbuild": false

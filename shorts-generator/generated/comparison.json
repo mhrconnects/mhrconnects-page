@@ -1,0 +1,46 @@
+{
+  "channel": "Daily Fire",
+  "theme": "ocean",
+  "lines": [
+    {
+      "text": "Stop comparing your chapter 1 to their chapter *20.*",
+      "voice": {
+        "src": "voice/comparison/line-0.wav",
+        "duration": 3.447
+      }
+    },
+    {
+      "text": "You only see their *highlights.*",
+      "voice": {
+        "src": "voice/comparison/line-1.wav",
+        "duration": 1.653
+      }
+    },
+    {
+      "text": "Not the years of quiet *work.*",
+      "voice": {
+        "src": "voice/comparison/line-2.wav",
+        "duration": 1.928
+      }
+    },
+    {
+      "text": "Your only competition is who you were *yesterday.*",
+      "voice": {
+        "src": "voice/comparison/line-3.wav",
+        "duration": 3.0
+      }
+    },
+    {
+      "text": "Beat that person. *Every day.*",
+      "voice": {
+        "src": "voice/comparison/line-4.wav",
+        "duration": 1.834
+      }
+    }
+  ],
+  "cta": "Follow for your *daily* push",
+  "ctaVoice": {
+    "src": "voice/comparison/line-5.wav",
+    "duration": 1.634
+  }
+}

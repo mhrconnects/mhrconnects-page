@@ -5,18 +5,23 @@ import {
   Composition,
   Sequence,
   interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { Background } from "./components/Background";
 import { Caption } from "./components/Caption";
-import { FPS, OUTRO_SECONDS, lineFrames, totalFrames } from "./timing";
+import { LightLeak } from "./components/LightLeak";
+import { SubscribeButton } from "./components/SubscribeButton";
+import { VoiceGlow } from "./components/VoiceGlow";
+import { body } from "./fonts";
+import { FPS, LEAD, ctaFrames, lineFrames, totalFrames, wordStarts } from "./timing";
 import { THEMES, type ShortProps } from "./types";
-import sample from "../scripts/discipline.json";
+import sample from "../generated/discipline.json";
 
 const calculateMetadata: CalculateMetadataFunction<ShortProps> = ({ props }) => ({
-  durationInFrames: totalFrames(props.lines, Boolean(props.cta)),
+  durationInFrames: totalFrames(props.lines, props.cta, props.ctaVoice),
 });
 
 export const ShortComposition = () => (
@@ -39,58 +44,120 @@ export const Short: React.FC<ShortProps> = ({
   music,
   background,
   cta,
+  ctaVoice,
+  sfx = true,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const accent = THEMES[theme].accent;
-  let start = 0;
+  const { fps, durationInFrames } = useVideoConfig();
+  const { accent } = THEMES[theme];
+  const hasVoice = lines.some((l) => l.voice);
 
-  const volume = (f: number) =>
-    interpolate(f, [0, 20, durationInFrames - 30, durationInFrames], [0, 0.6, 0.6, 0], {
+  const scenes = lines.map((line, i) => ({ ...line, frames: lineFrames(line), index: i }));
+  if (cta) scenes.push({ text: cta, voice: ctaVoice, frames: ctaFrames(ctaVoice), index: -1 });
+  let cursor = 0;
+  const timed = scenes.map((s) => {
+    const from = cursor;
+    cursor += s.frames;
+    return { ...s, from };
+  });
+
+  const musicLevel = hasVoice ? 0.12 : 0.55;
+  const musicVolume = (f: number) =>
+    interpolate(f, [0, 20, durationInFrames - 30, durationInFrames], [0, musicLevel, musicLevel, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
-  const progress = frame / durationInFrames;
+  const label = spring({ frame: frame - 4, fps, config: { damping: 18 } });
 
   return (
     <AbsoluteFill>
       <Background theme={theme} src={background} />
-      {music ? <Audio src={staticFile(music)} volume={volume} /> : null}
+      {music ? <Audio src={staticFile(music)} volume={musicVolume} /> : null}
 
-      {lines.map((line, i) => {
-        const frames = lineFrames(line);
-        const from = start;
-        start += frames;
+      {timed.map((s, i) => {
+        const isCta = s.index === -1;
+        const words = s.text.split(/\s+/).filter(Boolean);
+        const hitIndex = words.findIndex((w) => w.startsWith("*"));
+        const hitFrame =
+          hitIndex >= 0 ? Math.round(wordStarts(words, s.frames, s.voice)[hitIndex]) : -1;
         return (
-          <Sequence key={i} from={from} durationInFrames={frames}>
-            <Caption text={line.text} accent={accent} frames={frames} />
+          <Sequence key={i} from={s.from} durationInFrames={s.frames} name={s.text}>
+            {s.voice ? (
+              <Sequence from={LEAD} layout="none">
+                <Audio src={staticFile(s.voice.src)} />
+                <VoiceGlow src={s.voice.src} accent={accent} />
+              </Sequence>
+            ) : null}
+            {isCta ? (
+              <>
+                <AbsoluteFill style={{ transform: "translateY(-260px)" }}>
+                  <Caption text={s.text} accent={accent} frames={s.frames + 8} voice={s.voice} size={104} />
+                </AbsoluteFill>
+                <SubscribeButton delay={s.voice ? LEAD + 6 : 8} />
+              </>
+            ) : (
+              <Caption
+                text={s.text}
+                accent={accent}
+                frames={s.frames}
+                voice={s.voice}
+                size={i === 0 ? 136 : 120}
+              />
+            )}
+            {sfx ? (
+              <>
+                <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />
+                {hitFrame >= 0 ? (
+                  <Sequence from={hitFrame} layout="none">
+                    <Audio src={staticFile("sfx/impact.wav")} volume={0.45} />
+                  </Sequence>
+                ) : null}
+              </>
+            ) : null}
           </Sequence>
         );
       })}
 
-      {cta ? (
-        <Sequence from={start} durationInFrames={Math.round(OUTRO_SECONDS * FPS)}>
-          <Caption text={cta} accent={accent} frames={Math.round(OUTRO_SECONDS * FPS) + 8} />
+      {/* Light leak over every cut */}
+      {timed.slice(1).map((s, i) => (
+        <Sequence key={`leak${i}`} from={s.from - 9} durationInFrames={22} layout="none">
+          <LightLeak seed={i * 3 + 1} accent={accent} />
         </Sequence>
-      ) : null}
+      ))}
 
-      {/* Channel label + progress bar, kept inside the safe area */}
+      {/* Channel label */}
       <div
         style={{
           position: "absolute",
           top: 140,
           width: "100%",
-          textAlign: "center",
-          color: "rgba(255,255,255,0.85)",
-          fontFamily: "'Montserrat', 'Arial', sans-serif",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 18,
+          opacity: label,
+          transform: `translateY(${(1 - label) * -30}px)`,
+          color: "rgba(255,255,255,0.9)",
+          fontFamily: body,
           fontWeight: 700,
           fontSize: 44,
-          letterSpacing: 6,
+          letterSpacing: 8,
           textTransform: "uppercase",
         }}
       >
+        <div
+          style={{
+            width: 16,
+            height: 16,
+            borderRadius: 8,
+            background: accent,
+            boxShadow: `0 0 ${16 + 10 * Math.sin(frame / 6)}px ${accent}`,
+          }}
+        />
         {channel}
       </div>
+
+      {/* Progress bar */}
       <div
         style={{
           position: "absolute",
@@ -99,15 +166,16 @@ export const Short: React.FC<ShortProps> = ({
           right: 140,
           height: 8,
           borderRadius: 4,
-          background: "rgba(255,255,255,0.2)",
+          background: "rgba(255,255,255,0.18)",
         }}
       >
         <div
           style={{
-            width: `${progress * 100}%`,
+            width: `${(frame / durationInFrames) * 100}%`,
             height: "100%",
             borderRadius: 4,
             background: accent,
+            boxShadow: `0 0 18px ${accent}`,
           }}
         />
       </div>

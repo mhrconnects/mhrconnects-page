@@ -1,0 +1,46 @@
+{
+  "channel": "Daily Fire",
+  "theme": "forest",
+  "lines": [
+    {
+      "text": "How you start your morning is how you *run* your day.",
+      "voice": {
+        "src": "voice/morning/line-0.wav",
+        "duration": 2.906
+      }
+    },
+    {
+      "text": "Get up when the alarm goes off.",
+      "voice": {
+        "src": "voice/morning/line-1.wav",
+        "duration": 1.845
+      }
+    },
+    {
+      "text": "Make your bed. Drink some *water.*",
+      "voice": {
+        "src": "voice/morning/line-2.wav",
+        "duration": 1.884
+      }
+    },
+    {
+      "text": "Win the first hour.",
+      "voice": {
+        "src": "voice/morning/line-3.wav",
+        "duration": 1.208
+      }
+    },
+    {
+      "text": "And you'll *win* the day.",
+      "voice": {
+        "src": "voice/morning/line-4.wav",
+        "duration": 1.212
+      }
+    }
+  ],
+  "cta": "Follow for your *daily* push",
+  "ctaVoice": {
+    "src": "voice/morning/line-5.wav",
+    "duration": 1.634
+  }
+}

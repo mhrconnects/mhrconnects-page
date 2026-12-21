@@ -1,0 +1,46 @@
+{
+  "channel": "Daily Fire",
+  "theme": "sunrise",
+  "lines": [
+    {
+      "text": "You don't need a *perfect* plan.",
+      "voice": {
+        "src": "voice/small-steps/line-0.wav",
+        "duration": 1.598
+      }
+    },
+    {
+      "text": "You need a *first* step.",
+      "voice": {
+        "src": "voice/small-steps/line-1.wav",
+        "duration": 1.298
+      }
+    },
+    {
+      "text": "One page. One rep. One call.",
+      "voice": {
+        "src": "voice/small-steps/line-2.wav",
+        "duration": 2.389
+      }
+    },
+    {
+      "text": "Small steps, every day, become a *different* life.",
+      "voice": {
+        "src": "voice/small-steps/line-3.wav",
+        "duration": 3.003
+      }
+    },
+    {
+      "text": "Start before you feel *ready.*",
+      "voice": {
+        "src": "voice/small-steps/line-4.wav",
+        "duration": 1.659
+      }
+    }
+  ],
+  "cta": "Follow for your *daily* push",
+  "ctaVoice": {
+    "src": "voice/small-steps/line-5.wav",
+    "duration": 1.634
+  }
+}

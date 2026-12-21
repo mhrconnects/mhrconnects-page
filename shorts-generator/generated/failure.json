@@ -1,0 +1,46 @@
+{
+  "channel": "Daily Fire",
+  "theme": "midnight",
+  "lines": [
+    {
+      "text": "You failed. *Good.*",
+      "voice": {
+        "src": "voice/failure/line-0.wav",
+        "duration": 1.207
+      }
+    },
+    {
+      "text": "Now you know one way that *doesn't* work.",
+      "voice": {
+        "src": "voice/failure/line-1.wav",
+        "duration": 2.281
+      }
+    },
+    {
+      "text": "Every expert was once a *beginner* who refused to quit.",
+      "voice": {
+        "src": "voice/failure/line-2.wav",
+        "duration": 3.421
+      }
+    },
+    {
+      "text": "Failure isn't the opposite of success.",
+      "voice": {
+        "src": "voice/failure/line-3.wav",
+        "duration": 2.357
+      }
+    },
+    {
+      "text": "It's *part* of it.",
+      "voice": {
+        "src": "voice/failure/line-4.wav",
+        "duration": 0.969
+      }
+    }
+  ],
+  "cta": "Follow for your *daily* push",
+  "ctaVoice": {
+    "src": "voice/failure/line-5.wav",
+    "duration": 1.634
+  }
+}

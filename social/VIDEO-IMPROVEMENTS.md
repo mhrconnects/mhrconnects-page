@@ -3,7 +3,9 @@
 Updated: 21 Dec 2026. Source: AIsa live post lists (last 25 YouTube, all TikTok @mhrconnects).
 Re-run after every upload. Newest findings at the top.
 
-## 🔴 Fix now (YouTube)
+> **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
+
+## 🔴 Issues found (YouTube)
 
 | Video | Problem | Fix |
 |---|---|---|

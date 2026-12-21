@@ -116,3 +116,4 @@ Always run brand-checker before calling anything ready to post.
 `.claude/skills/grow-big/SKILL.md`: content strategy, scriptwriting, camera presence, editing, storytelling.
 Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
 Posting rhythm: 2 a day, 12pm + 6pm UK.
+Every video gets audited after upload: `social/VIDEO-IMPROVEMENTS.md` (title, description link, hashtags, spelling, spacing, repeats). Keep it updated.

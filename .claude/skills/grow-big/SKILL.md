@@ -5,6 +5,17 @@ description: The 50 creator skills Hafizur wants MHRCONNECTS to master to "make 
 
 # Grow big: the 50 creator skills, applied to MHRCONNECTS
 
+## #1 GOAL: RETENTION (Hafizur, 21 Dec)
+Every edit decision is judged on one thing: does it keep people watching?
+- **First 2 seconds:** the opening question must be **2s or less**. Cut "And/So/You know", cut the preamble, keep only the core question. If his question is long (e.g. Conor clip 2 at 5s, clip 4 at 4s), use a shorter question from elsewhere in the interview or trim it to the last clause.
+- **Dead air:** inside answers, cut any pause over 0.5s down to about 0.25s. Keep pauses used for effect. Never cut mid-word.
+- **Length:** aim for 20–30s. Under 20 is fine if it's complete. Cut lists ("the people, the venues, the opponents") to the best 1–2 items.
+- **Middle:** a number, twist or second question around 40–60% of the way through.
+- **Ending:** hard cut on the punchline, so it loops straight back into the question.
+- **Captions:** big, on screen from frame 1, word-timed.
+- **Measure:** YouTube Studio → Reach → "Viewed vs swiped away" and average % viewed. TikTok → "Watched full video" and average watch time. Log each clip's numbers in `social/VIDEO-IMPROVEMENTS.md` and copy what holds.
+
+
 Source: a checklist video Hafizur sent (20 Dec 2026). Every plan, clip and caption gets checked against the
 relevant list. Where a matching social-media-skills skill exists, use it.
 

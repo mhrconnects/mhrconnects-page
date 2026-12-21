@@ -1,9 +1,28 @@
 # Video improvements: running audit
 
-Updated: 21 Dec 2026. Source: AIsa live post lists (last 25 YouTube, all TikTok @mhrconnects).
+Updated: 21 Dec 2026, 21:13. Source: AIsa live post lists (last 25 YouTube, all TikTok @mhrconnects).
 Re-run after every upload. Newest findings at the top.
 
 > **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
+
+## 🗓️ Daily audit: 21 Dec, 21:13 (new since the last audit)
+
+**New uploads**
+| Where | Post | Problem | Fix |
+|---|---|---|---|
+| YouTube | x6-xbbcUePw (14:05) "A lot of people give me hate…" | No real title (the caption is the title), **no #shorts, no full-episode link**. Probably the same AP footage as 8vTXceCQAT4 (14 Dec, same topic). Repeated footage loses reach under YouTube's new originality push. | Check whether it's the same clip. If yes, set it to private. If not, retitle it `People Say Interviewing Is Useless. A Boxer Disagrees #shorts` and add the episode link. |
+| YouTube | BZxDdO_Iy4Q (13:00) Conor underdog | **Same title as HGY56bLDce0.** No full-episode link. Only **65 min before** x6-xbbcUePw (rule: 4h+ apart). | Add `Full episode: https://www.youtube.com/watch?v=67-tl9Ofl14`. Fix the HGY56 title (see table below) so the two don't clash. |
+| TikTok | Lucas ×2 (15:28 + 17:08) | **#mhrconnect typo again** (should be #mhrconnects). The two posts are only **1h40 apart**. "A 16 years old" → "A 16-year-old". Check that @Lucas is his real handle. | Edit the captions. Keep 4h+ between posts. |
+| TikTok | AP "Started boxing at 33" (00:18) | Spelling: "finhed" → finished, "your never to late" → you're never too late. **Same story as the 9 Dec post** (153 likes), possibly the same footage. | Fix the caption. Don't re-use posted moments. |
+| TikTok | Dec (20 Dec, 20:24) | "dec" → Dec / Declan. Caption is a question with no hook number or quote. | Lead with his line, e.g. a quote from the clip. |
+
+⚠️ **Lucas clash:** you've already posted Lucas clips on main TikTok. **Don't also post my Lucas 1-min rapid-fire cut there** (repeated footage). Use it on YouTube or skip it. Never put it on MHR Daily.
+
+**What's working (likes · shares)**
+- TikTok: Lucas 16-year-old: **28 · 7 shares in 6h**, a strong share rate. "Hate for interviewing": 54 · 7 comments (debate drives comments). Zakir "what made you get into boxing": 103. Sharky "live, breathe, eat, sleep" is still the best (674 · 63).
+- YouTube: "All Success Comes From Allah" **30 likes · 4 comments**, 4–10× every other Short. Faith/values lines land on YouTube. Conor Shorts: 0–4 likes (the batch upload hurt them).
+
+**Platform news:** YouTube has cut reach for re-uploaded / repeated Shorts and favours original clips ([Android Headlines, Oct 2026](https://www.androidheadlines.com/2026/10/youtube-cuts-reach-reuploaded-shorts-originality-push.html)). Every Short should be a new moment. Reports also say the Shorts feed favours fresh uploads, so post steadily rather than in batches ([Tubefilter](https://www.tubefilter.com/2025/12/05/youtube-shorts-algorithm-change-new-uploads/)).
 
 ## 🔥 Breakdown: the 161k-view video (college student, "tree surgeon")
 66s, one continuous wide shot of both of you, full body, outside a college.

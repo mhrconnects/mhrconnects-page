@@ -5,6 +5,15 @@ Re-run after every upload. Newest findings at the top.
 
 > **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
 
+## ✅ Fixed on YouTube, 21 Dec 22:19 (Hafizur: "fix everything")
+- HGY56bLDce0 title → "113 Losses and He Never Quit #shorts" (no longer a duplicate)
+- BZxDdO_Iy4Q, rNGbOna9V3I, izajtb9bBa0, u1PDhljRmNY: Conor full-episode link + #shorts added
+- 67-tl9Ofl14 title → "113 Losses, 150 Fights, Zero Regrets | Conor | Ringside Real Talk EP 6"
+- j5PmAylZvas, tJVRFo5rq-w, dn_yrqG02Qk, CmA480CU1Oc: playlist line → real Sharky link
+- x6-xbbcUePw: proper title + #shorts description
+- Set to private: n9WmkW5Tj-M (repeat of u1PDhljRmNY) + 4 junk "copy" uploads
+- Still open: AP-era Shorts (13–16 Dec) say "playlist" with no link. They need the AP episode link (not in the last 25 uploads). TikTok captions (#mhrconnect typo, spelling) can't be edited through AIsa; fix them in the TikTok app.
+
 ## 🗓️ Daily audit: 21 Dec, 21:13 (new since the last audit)
 
 **New uploads**

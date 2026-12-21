@@ -1,0 +1,436 @@
+{
+  "format": "long",
+  "title": "Claude Can Read Your Files. Here's How to Use It",
+  "description": "Claude can read your PDFs, notes, screenshots and photos, and most people never use it. In this lesson you'll learn how to upload a file, summarise long documents, find answers inside them, explain images and charts, and compare two files, plus the safety rules to follow.\n\nNew here? Start with Lesson 1: Claude for Beginners.\n\nFeatures change over time, so check claude.ai for the latest.\n\n🔔 Subscribe to The AI Classroom for new AI lessons every day.\n\nNot affiliated with Anthropic.\n\n#claude #ai #learnai #claudeai #aitips",
+  "tags": [
+    "claude ai",
+    "claude files",
+    "upload pdf to claude",
+    "summarize pdf with ai",
+    "claude tutorial",
+    "ai for students",
+    "ai productivity",
+    "learn ai",
+    "claude tips",
+    "ai for beginners",
+    "analyze documents with ai"
+  ],
+  "thumbnail_text": "Claude reads your *files*",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "chapter": "Intro",
+      "narration": "A 30-page report. Three seconds of effort. Five clear bullet points.",
+      "visual": {
+        "type": "app",
+        "title": "Watch this",
+        "subtitle": "report.pdf",
+        "highlight": "attach",
+        "items": [
+          "Summarize this report in 5 bullet points",
+          "1. Sales grew in every region. 2. Costs rose slightly. 3. Online orders doubled. 4. Two new stores opened. 5. Expansion is planned for next year."
+        ]
+      }
+    },
+    {
+      "narration": "Claude can read your files. And most people have no idea.",
+      "visual": {
+        "type": "hook",
+        "title": "Claude reads your *files*",
+        "subtitle": "Lesson 3"
+      }
+    },
+    {
+      "narration": "By the end of this video, you'll turn any file into answers in seconds.",
+      "visual": {
+        "type": "concept",
+        "title": "Files into *answers*",
+        "subtitle": "In seconds, not hours",
+        "icon": "bolt"
+      }
+    },
+    {
+      "narration": "Today: four ways to use it, plus one rule that keeps you safe. And number three is the one people love most.",
+      "visual": {
+        "type": "list",
+        "title": "4 ways + 1 *rule*",
+        "items": [
+          "Summarize",
+          "Find answers",
+          "Explain images",
+          "Compare files"
+        ]
+      }
+    },
+    {
+      "narration": "Quick heads up. All of this works on your phone too.",
+      "visual": {
+        "type": "concept",
+        "title": "Works on your *phone*",
+        "subtitle": "App or browser",
+        "icon": "chat"
+      }
+    },
+    {
+      "chapter": "1. Upload a file",
+      "narration": "First, getting your file in.",
+      "visual": {
+        "type": "section",
+        "number": "01",
+        "title": "Upload a file",
+        "subtitle": "Takes two seconds"
+      }
+    },
+    {
+      "narration": "Tap the attach button next to the message box.",
+      "visual": {
+        "type": "app",
+        "title": "Tap attach",
+        "highlight": "attach"
+      }
+    },
+    {
+      "narration": "Pick a PDF, a document, a screenshot, or a photo. On a computer, you can just drag it in.",
+      "visual": {
+        "type": "list",
+        "title": "What you can *upload*",
+        "items": [
+          "PDFs",
+          "Documents",
+          "Screenshots",
+          "Photos"
+        ]
+      }
+    },
+    {
+      "narration": "Then type what you want. That's it. Now let's use it.",
+      "visual": {
+        "type": "flow",
+        "title": "That's *it*",
+        "items": [
+          "Attach the file",
+          "Say what you want",
+          "Get your answer"
+        ]
+      }
+    },
+    {
+      "narration": "One tip. If a huge file won't upload, split it into parts. Limits depend on your plan.",
+      "visual": {
+        "type": "concept",
+        "title": "Too big? *Split* it",
+        "subtitle": "Upload limits depend on your plan",
+        "icon": "puzzle"
+      }
+    },
+    {
+      "chapter": "2. Summarize anything",
+      "narration": "Way one. Summarize anything.",
+      "visual": {
+        "type": "section",
+        "number": "02",
+        "title": "Summarize anything",
+        "subtitle": "1 of 4"
+      }
+    },
+    {
+      "narration": "Long report? Lecture notes? A boring article you have to read?",
+      "visual": {
+        "type": "concept",
+        "title": "*Too long*",
+        "subtitle": "Didn't read? Claude did.",
+        "icon": "doc"
+      }
+    },
+    {
+      "narration": "Upload it and ask for the key points. You can even choose the format.",
+      "visual": {
+        "type": "app",
+        "title": "Summarize it",
+        "subtitle": "lecture_notes.pdf",
+        "items": [
+          "Turn these notes into a one-page study sheet",
+          "Here's your study sheet: the 6 key ideas, 4 terms to remember, and 3 likely exam questions, each in one short line."
+        ]
+      }
+    },
+    {
+      "narration": "Students, this one's for you. Turn your notes into a quiz.",
+      "visual": {
+        "type": "app",
+        "title": "Make a quiz",
+        "subtitle": "biology_notes.pdf",
+        "items": [
+          "Make 5 quiz questions from these notes, with answers at the end",
+          "Here are 5 questions covering cells, photosynthesis and respiration, from easy to hard. Answers are listed at the bottom."
+        ]
+      }
+    },
+    {
+      "narration": "And keep the chat going. Ask which part matters most, or what to do first.",
+      "visual": {
+        "type": "list",
+        "title": "Then *follow up*",
+        "items": [
+          "What matters most?",
+          "What should I do first?",
+          "Explain point 3"
+        ]
+      }
+    },
+    {
+      "narration": "Pro move: say who it's for. Explain it like I'm a beginner. Or, give me the version for my boss.",
+      "visual": {
+        "type": "compare",
+        "title": "Same file, *different* reader",
+        "items": [
+          "Basic: Summarize this",
+          "Pro: Summarize this for my boss in 3 lines"
+        ]
+      }
+    },
+    {
+      "chapter": "3. Find answers fast",
+      "narration": "Way two. Find answers fast.",
+      "visual": {
+        "type": "section",
+        "number": "03",
+        "title": "Find answers fast",
+        "subtitle": "2 of 4"
+      }
+    },
+    {
+      "narration": "Stop scrolling through forty pages for one detail. Just ask.",
+      "visual": {
+        "type": "app",
+        "title": "Just ask",
+        "subtitle": "tenancy_agreement.pdf",
+        "items": [
+          "When does this contract end, and how much notice do I need to give?",
+          "It ends on the date in section 2. You need to give two months' written notice, as set out in section 8."
+        ]
+      }
+    },
+    {
+      "narration": "Then ask Claude to quote the exact line, so you can check it yourself.",
+      "visual": {
+        "type": "concept",
+        "title": "Ask for the *quote*",
+        "subtitle": "Then check it yourself",
+        "icon": "search"
+      }
+    },
+    {
+      "narration": "Works for manuals, recipes, policies, even the small print in terms and conditions.",
+      "visual": {
+        "type": "list",
+        "title": "Find answers *in*",
+        "items": [
+          "Manuals",
+          "Recipes",
+          "Policies",
+          "Small print"
+        ]
+      }
+    },
+    {
+      "narration": "Pro tip: ask, what should I watch out for in this? It spots things you'd skim past.",
+      "visual": {
+        "type": "app",
+        "title": "Spot the catch",
+        "subtitle": "phone_contract.pdf",
+        "items": [
+          "What should I watch out for in this contract?",
+          "Three things: the price rises after 12 months, there's an early exit fee, and paper bills cost extra each month."
+        ]
+      }
+    },
+    {
+      "chapter": "4. Explain images",
+      "narration": "Way three. And this is the one people love. Explain images.",
+      "visual": {
+        "type": "section",
+        "number": "04",
+        "title": "Explain images",
+        "subtitle": "3 of 4, the fan favourite"
+      }
+    },
+    {
+      "narration": "Screenshot a confusing chart. Claude tells you what it actually means.",
+      "visual": {
+        "type": "app",
+        "title": "Explain this chart",
+        "subtitle": "chart.png",
+        "items": [
+          "What does this chart actually show?",
+          "Website visits grew steadily all year, but they dipped sharply in August. That dip lines up with the site being down for a week."
+        ]
+      }
+    },
+    {
+      "narration": "Or snap a photo of your fridge, and ask what you can cook tonight.",
+      "visual": {
+        "type": "app",
+        "title": "What's for dinner?",
+        "subtitle": "fridge.jpg",
+        "items": [
+          "What can I cook with what's in my fridge?",
+          "You've got eggs, spinach, cheese and peppers. Try a quick veggie omelette, ready in about ten minutes."
+        ]
+      }
+    },
+    {
+      "narration": "Basically, if you can see it, you can ask Claude about it.",
+      "visual": {
+        "type": "concept",
+        "title": "If you can *see* it",
+        "subtitle": "You can ask about it",
+        "icon": "eye"
+      }
+    },
+    {
+      "narration": "Messy handwritten notes? Claude can often read those too, and type them up neatly.",
+      "visual": {
+        "type": "app",
+        "title": "Type it up",
+        "subtitle": "notes_photo.jpg",
+        "items": [
+          "Type up these handwritten notes and fix the spelling",
+          "Here are your notes, typed and tidied into headings and bullet points, with spelling corrected."
+        ]
+      }
+    },
+    {
+      "narration": "Error message on your screen? Screenshot it, and ask what went wrong.",
+      "visual": {
+        "type": "list",
+        "title": "Try it *with*",
+        "items": [
+          "Charts",
+          "Fridge photos",
+          "Error messages",
+          "Handwritten notes"
+        ]
+      }
+    },
+    {
+      "chapter": "5. Compare files",
+      "narration": "Way four. Compare two files.",
+      "visual": {
+        "type": "section",
+        "number": "05",
+        "title": "Compare files",
+        "subtitle": "4 of 4"
+      }
+    },
+    {
+      "narration": "Got two quotes from two builders? Upload both, and ask which is better value.",
+      "visual": {
+        "type": "app",
+        "title": "Which is better?",
+        "subtitle": "quote_A.pdf + quote_B.pdf",
+        "items": [
+          "Compare these two quotes in a table. Which is better value?",
+          "Quote B is cheaper overall, but Quote A includes materials and a 2-year guarantee. Here's a side-by-side table."
+        ]
+      }
+    },
+    {
+      "narration": "Works for job offers, phone plans, insurance, anything.",
+      "visual": {
+        "type": "flow",
+        "title": "Compare *anything*",
+        "items": [
+          "Upload both files",
+          "Ask for a table",
+          "Pick the winner"
+        ]
+      }
+    },
+    {
+      "narration": "Ask what's different, what's the same, and what you might be missing.",
+      "visual": {
+        "type": "list",
+        "title": "Ask *three* things",
+        "items": [
+          "What's different?",
+          "What's the same?",
+          "What am I missing?"
+        ]
+      }
+    },
+    {
+      "narration": "Here's a powerful one. Upload your CV and a job advert, and ask what to improve.",
+      "visual": {
+        "type": "app",
+        "title": "CV vs job advert",
+        "subtitle": "my_cv.pdf + job_advert.pdf",
+        "items": [
+          "How well does my CV match this job? What should I change?",
+          "Strong match on experience, but the advert asks for teamwork and Excel. Add one example of each near the top."
+        ]
+      }
+    },
+    {
+      "chapter": "6. Stay safe",
+      "narration": "And finally, the one rule that keeps you safe.",
+      "visual": {
+        "type": "section",
+        "number": "06",
+        "title": "Stay safe",
+        "subtitle": "The important one"
+      }
+    },
+    {
+      "narration": "Don't upload passwords, bank details, or anything private you wouldn't want stored.",
+      "visual": {
+        "type": "compare",
+        "title": "Think before you *upload*",
+        "items": [
+          "Don't: Passwords, bank details",
+          "Do: Notes, reports, public documents"
+        ]
+      }
+    },
+    {
+      "narration": "And for anything important, like contracts or money, double-check the answer against the file.",
+      "visual": {
+        "type": "concept",
+        "title": "Trust, but *verify*",
+        "subtitle": "Check key facts against the file",
+        "icon": "shield"
+      }
+    },
+    {
+      "narration": "If an answer seems off, ask: where in the file did you find that? Then check it.",
+      "visual": {
+        "type": "concept",
+        "title": "Show me *where*",
+        "subtitle": "\"Where in the file did you find that?\"",
+        "icon": "eye"
+      }
+    },
+    {
+      "chapter": "Recap",
+      "narration": "Quick recap. Upload. Summarize. Find answers. Explain images. Compare files. And stay safe.",
+      "visual": {
+        "type": "flow",
+        "title": "*Recap*",
+        "items": [
+          "Summarize",
+          "Find answers",
+          "Explain images",
+          "Compare files"
+        ]
+      }
+    },
+    {
+      "narration": "Next lesson: Projects, so Claude remembers your files across every chat. Subscribe so you don't miss it.",
+      "visual": {
+        "type": "cta",
+        "title": "*Subscribe*",
+        "subtitle": "Next: Claude Projects"
+      }
+    }
+  ]
+}

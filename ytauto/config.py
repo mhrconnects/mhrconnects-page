@@ -18,8 +18,8 @@ MODEL = "claude-opus-5-5"
 FPS = 30
 
 # Voice. edge-tts is free and sounds natural; list voices with `edge-tts --list-voices`.
-EDGE_VOICE = "en-US-AndrewNeural"
-EDGE_RATE = "+8%"          # slightly faster delivery suits Shorts
+EDGE_VOICE = "en-US-BrianMultilingualNeural"  # upbeat, casual (from Ep 3)
+EDGE_RATE = "+12%"         # energetic delivery for Shorts
 ESPEAK_VOICE = "en-us"     # offline fallback voice (robotic, but works without internet)
 
 # Background music volume relative to the voice (0.0 - 1.0)

@@ -76,7 +76,7 @@ def make_video(script: dict, out_root: Path, engine: str = "auto", voice: str | 
                 tts.synthesize(
                     scene["narration"], job_dir / f"scene{i:02}.wav", engine=eng, voice=voice,
                     pad_seconds=0.55 if long_form else 0.35,
-                    rate="+0%" if long_form else None,  # calmer pace for tutorials
+                    rate="+8%" if long_form else None,  # lively but clear for tutorials
                 )
                 for i, scene in enumerate(scenes)
             ]

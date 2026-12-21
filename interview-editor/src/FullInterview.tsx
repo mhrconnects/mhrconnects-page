@@ -31,7 +31,8 @@ export type FullInterview = {
   totalFrames: number;
   nameTagMs: number;
   subscribeAt: number[];
-  segments: { kind: "teaser" | "main"; from: number; durationInFrames: number; trimBefore: number; frameX?: number }[];
+  segments: { kind: "teaser" | "main"; from: number; durationInFrames: number; trimBefore: number; frameX?: number; zoom?: [number, number, number] }[];
+  guestTags?: { ms: number; name: string; role: string }[];
   words: FullWord[];
   chapters: { startMs: number; label: string }[];
   quotes: { startMs: number; endMs: number; lines: string[]; speaker: Speaker }[];
@@ -563,7 +564,11 @@ const EndCard: React.FC<{ data: FullInterview }> = ({ data }) => {
 
 // frame: punch in on part of the shot (e.g. to leave someone out). Scales the 1920x1080 source so
 // the box {x, y, w} (16:9) fills the screen.
-const videoStyle = (f: { y: number; w: number } | null | undefined, x?: number): React.CSSProperties => {
+const videoStyle = (f: { y: number; w: number } | null | undefined, x?: number, zoom?: [number, number, number]): React.CSSProperties => {
+  if (zoom && zoom[0] > 1) {
+    const [z, zx, zy] = zoom;
+    return { width: 1920 * z, height: 1080 * z, marginLeft: -zx * z, marginTop: -zy * z, maxWidth: "none" };
+  }
   if (!f || x == null) return { width: 1920, height: 1080 };
   const s = 1920 / f.w;
   return { width: 1920 * s, height: 1080 * s, marginLeft: -x * s, marginTop: -f.y * s, maxWidth: "none" };
@@ -586,7 +591,7 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
       <AbsoluteFill style={{ scale: punched ? 1.12 : 1 }}>
         {data.segments.map((s, i) => (
           <Sequence key={i} name={`${s.kind} ${i}`} from={s.from} durationInFrames={s.durationInFrames} premountFor={30}>
-            <Video src={src} trimBefore={s.trimBefore} style={videoStyle(data.frame, s.frameX)} />
+            <Video src={src} trimBefore={s.trimBefore} style={videoStyle(data.frame, s.frameX, s.zoom)} />
           </Sequence>
         ))}
       </AbsoluteFill>
@@ -618,6 +623,11 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
       <Sequence name="Name tag" from={Math.max(ms(data.nameTagMs), hookFrom + hookLen)} durationInFrames={Math.round(4 * fps)}>
         <NameTag name={data.guest.name} role={data.guest.role} />
       </Sequence>
+      {(data.guestTags ?? []).map((t, i) => (
+        <Sequence key={i} name={`Guest tag: ${t.name}`} from={ms(t.ms)} durationInFrames={Math.round(4 * fps)}>
+          <NameTag name={t.name} role={t.role} />
+        </Sequence>
+      ))}
       {data.hostTag ? (
         <Sequence name="Host tag" from={Math.max(ms(data.hostTag.ms), ms(data.nameTagMs) + Math.round(4.5 * fps))} durationInFrames={Math.round(3.5 * fps)}>
           <NameTag name={data.hostTag.name} role={data.hostTag.role} color={COLORS.host} />

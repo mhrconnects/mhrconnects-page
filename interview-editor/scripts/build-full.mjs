@@ -131,6 +131,32 @@ const build = (slug) => {
   console.log(`${slug}-youtube: ${Math.floor(total / FPS / 60)}:${String(Math.round((total / FPS) % 60)).padStart(2, "0")} (teaser ${(teaserFrames / FPS).toFixed(1)}s, ${chapters.length} chapters)`);
   // chapter times for the YouTube description
   console.log(chapters.map((ch) => `${Math.floor(ch.startMs / 60000)}:${String(Math.floor((ch.startMs / 1000) % 60)).padStart(2, "0")} ${ch.label}`).join("\n"));
+  // angles {line: [zoom, x, y]}: camera angle changes (a locked 16:9 box zoomed from the 1920x1080
+  // shot) starting just before that line. Splits main segments there; the angle carries forward.
+  if (c.angles) {
+    const cuts = Object.entries(c.angles)
+      .filter(([n]) => at(n))
+      .map(([n, z]) => ({ f: Math.round((at(n).startMs / 1000 - 0.12) * FPS), z }))
+      .sort((a, b) => a.f - b.f);
+    const split = [];
+    let cur = [1, 0, 0];
+    for (const sg of segments) {
+      if (sg.kind !== "main") { split.push({ ...sg, zoom: c.teaserAngle ?? [1, 0, 0] }); continue; }
+      let start = sg.from;
+      const end = sg.from + sg.durationInFrames;
+      for (const k of cuts) {
+        if (k.f <= start) { if (k.f > sg.from - 1) cur = k.z; continue; }
+        if (k.f >= end) break;
+        if (k.f - start >= 15) split.push({ ...sg, from: start, durationInFrames: k.f - start, trimBefore: sg.trimBefore + (start - sg.from), zoom: cur });
+        else if (split.length && split.at(-1).from + split.at(-1).durationInFrames === start) { /* too short: keep previous angle */ }
+        cur = k.z;
+        if (k.f - start >= 15) start = k.f;
+      }
+      split.push({ ...sg, from: start, durationInFrames: end - start, trimBefore: sg.trimBefore + (start - sg.from), zoom: cur });
+    }
+    segments.length = 0;
+    segments.push(...split);
+  }
   // frame {w, right}: punch in to a 16:9 box w px wide that follows the guest's face, with its right
   // edge `right` px past the face (leaves out someone on the guest's right). Splits segments where
   // the camera moved, so each piece gets its own framing.
@@ -173,6 +199,7 @@ const build = (slug) => {
     chapters,
     quotes,
     stickers,
+    guestTags: Object.entries(c.guestTags ?? {}).filter(([n]) => at(n)).map(([n, [name, role]]) => ({ ms: at(n).startMs, name, role })),
     hostTag: c.hostTag && at(c.hostTag.line) ? { ms: at(c.hostTag.line).startMs, name: c.hostTag.name, role: c.hostTag.role } : null,
     thumbnail: c.thumbnail ?? null,
     frame: c.frame ?? null,

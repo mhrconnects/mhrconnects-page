@@ -1,0 +1,210 @@
+{
+ "id": "ep7-dani-bobo-lucas-full",
+ "maxPause": 1.5,
+ "keepPause": 0.5,
+ "sources": {
+  "dani": {
+   "src": "/tmp/claude-0/s/432386567936/scratchpad/dani/orig.mov",
+   "wav": "/tmp/claude-0/s/432386567936/scratchpad/dani/a16.wav",
+   "words": "/tmp/claude-0/s/432386567936/scratchpad/dani/words.json",
+   "nameTag": "Dani Bobo \u00b7 King of the Ring champ",
+   "bleep": [
+    [
+     4.52,
+     4.86
+    ],
+    [
+     9.03,
+     9.46
+    ],
+    [
+     10.4,
+     10.78
+    ],
+    [
+     86.06,
+     86.32
+    ]
+   ],
+   "fixes": {
+    "4.54": "f***ing",
+    "9.04": "sh**",
+    "10.3": "sh**",
+    "86.08": "f***",
+    "1.66": "Dani",
+    "1.4": "brother.",
+    "2": "Bobo."
+   },
+   "replace": [
+    [
+     0,
+     1.4,
+     [
+      [
+       "Who",
+       0.0,
+       0.08
+      ],
+      [
+       "am",
+       0.08,
+       0.1
+      ],
+      [
+       "I",
+       0.1,
+       0.14
+      ],
+      [
+       "here",
+       0.14,
+       0.26
+      ],
+      [
+       "with",
+       0.26,
+       0.4
+      ],
+      [
+       "today?",
+       0.4,
+       0.58
+      ],
+      [
+       "Dani,",
+       0.6,
+       1.38
+      ]
+     ]
+    ]
+   ]
+  },
+  "lucas": {
+   "src": "/tmp/claude-0/s/432386567936/scratchpad/lucus/orig.mov",
+   "wav": "/tmp/claude-0/s/432386567936/scratchpad/lucus/a16.wav",
+   "words": "/tmp/claude-0/s/432386567936/scratchpad/lucus/words.json",
+   "nameTag": "Lucas \u00b7 16 \u00b7 Boxer",
+   "fixes": {
+    "17.3": "16,",
+    "3.62": "16.",
+    "4.84": "16?"
+   }
+  }
+ },
+ "parts": [
+  [
+   "dani",
+   66.74,
+   71.86,
+   "cold"
+  ],
+  [
+   "lucas",
+   24.95,
+   27.5,
+   "cold"
+  ],
+  [
+   "dani",
+   122.62,
+   127.32,
+   "cold"
+  ],
+  [
+   "dani",
+   0.0,
+   135.9,
+   "main"
+  ],
+  [
+   "lucas",
+   0.0,
+   43.4,
+   "main"
+  ],
+  [
+   "lucas",
+   46.05,
+   256.8,
+   "main"
+  ]
+ ],
+ "chapters": {
+  "dani": [
+   [
+    0,
+    "Dani Bobo, King of the Ring champ"
+   ],
+   [
+    2.46,
+    "How it feels to win"
+   ],
+   [
+    27.78,
+    "Why boxing makes you calmer"
+   ],
+   [
+    46.16,
+    "Advice for new boxers"
+   ],
+   [
+    58.48,
+    "Almost pulled out"
+   ],
+   [
+    76.78,
+    "Wanting to quit"
+   ],
+   [
+    93.66,
+    "Younger self"
+   ],
+   [
+    118.64,
+    "Five years + message"
+   ]
+  ],
+  "lucas": [
+   [
+    0,
+    "Lucas, 16"
+   ],
+   [
+    17.16,
+    "Fight Friday, GCSEs Monday"
+   ],
+   [
+    31.72,
+    "Record + biggest lesson"
+   ],
+   [
+    55.32,
+    "Learning from losses"
+   ],
+   [
+    77.0,
+    "How to warm up for a fight"
+   ],
+   [
+    104.82,
+    "How to cut weight"
+   ],
+   [
+    145.14,
+    "Gym over school"
+   ],
+   [
+    184.0,
+    "Teachers vs parents"
+   ],
+   [
+    206.56,
+    "Five years + Misfits"
+   ],
+   [
+    250.34,
+    "Message to the audience"
+   ]
+  ]
+ }
+}

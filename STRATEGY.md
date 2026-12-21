@@ -64,7 +64,7 @@
 |---|---|---|---|---|---|
 | 1 | Claude for Beginners: The Complete Basics in 5 Minutes | `examples/long_01_claude_basics.json` | ✅ 4:46 | ✅ Re-uploaded to new channel 2026-11-26 | Thumbnail pending verification |
 | 2 | 7 Power Prompts to Get Better Answers From Claude | `examples/long_02_power_prompts.json` | ✅ 4:54 | ⏳ Post Day 3 (~2026-11-25) | Description says "Learn AI with MHR" → change to new name |
-| 3 | Claude With Your Files (PDFs, Notes & Images) | not written | | | Start when owner says "go" |
+| 3 | Claude Can Read Your Files. Here's How to Use It | `examples/long_03_claude_with_files.json` | ✅ 3:33 (Brian voice, lo-fi bed) | ⏳ | Clips 1–5 made |
 | 4 | Claude Projects Explained | | | | |
 | 5 | Study Smarter With Claude | | | | |
 | 6 | 7 Beginner Mistakes to Avoid With AI | | | | |

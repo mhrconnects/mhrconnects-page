@@ -13,8 +13,8 @@ Re-run after every upload. Newest findings at the top.
 | n9WmkW5Tj-M | **Wrong title.** The description is clip 2 (better father), but the title is "Never Held a Glove…", a duplicate of izajtb9bBa0. It also repeats u1PDhljRmNY (the same moment is already a Short). | Set to private, or retitle `Boxing Made Him a Better Father #shorts` |
 | BZxDdO_Iy4Q, rNGbOna9V3I, izajtb9bBa0, n9WmkW5Tj-M | The description is the TikTok caption: **no full-episode link**, and #fightnight/#ukboxing instead of #shorts. | Add `Full episode with Conor: https://www.youtube.com/watch?v=67-tl9Ofl14` + pin it as the first comment |
 | All 5 Conor Shorts | **Uploaded within 1 minute of each other** (17:58–17:59, 20 Dec). The weekly review showed batch dumps get 0–1 likes. All 5 are on 0 likes. | Next time: 2 a day, 12pm + 6pm. For these, set related video + pin a comment so each has its own push. |
-| 67-tl9Ofl14 (Conor long-form) | Description says "Ringside Real Talk EP 6". It's EP 7. The title is missing " \| Ringside Real Talk EP 7". | Title → `113 Losses, 150 Fights, Zero Regrets \| Ringside Real Talk EP 7`; EP 6 → EP 7 |
-| rswFC8S_nVs (Sharky long-form) | `@[sharky]` and `@[bighitters]` placeholders are still live. | Replace with the real handles or delete the lines |
+| 67-tl9Ofl14 (Conor long-form) | ✅ EP 6 is correct (Hafizur, 21 Dec: Conor = EP 6). The title could end " \| Ringside Real Talk EP 6". | Optional title tweak |
+| rswFC8S_nVs (Sharky long-form) | ✅ FIXED 21 Dec: not an episode, so "Ringside Real Talk EP 6" was removed from the title and description, and the `@[...]` placeholders were removed. | Done |
 | c3TRWfLXNR4, WckfbysgdGs, ENAF6V9MY0I, YsB1hG7R-jk | Junk "copy 5FDB…" uploads are public. They drag the channel's average watch time down. | Set to private |
 | 10+ older Shorts | Say "Full video in the Ringside Real Talk playlist 🎥" with **no link**. Nobody can click a playlist that isn't linked. | Add the real episode link to each description |
 

@@ -117,3 +117,5 @@ Always run brand-checker before calling anything ready to post.
 Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
 Posting rhythm: 2 a day, 12pm + 6pm UK.
 Every video gets audited after upload: `social/VIDEO-IMPROVEMENTS.md` (title, description link, hashtags, spelling, spacing, repeats). Keep it updated.
+
+Episode numbering (Hafizur, 21 Dec): Conor = Ringside Real Talk EP 6. Sharky (Big Hitters) is a standalone video, not an episode. The next long interview = EP 7.

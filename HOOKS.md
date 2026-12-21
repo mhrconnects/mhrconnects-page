@@ -59,3 +59,13 @@ If the packaging isn't compelling, the idea isn't ready.
 - Good: hooks lead with a mistake or stakes ("Most people use AI wrong…", "Before you trust AI…").
 - Improve next time: shorter scenes in clips (some scenes hold 8–10s; target ≤ 4s per visual change);
   try a loop ending; make 2–3 hook variants per clip to test across platforms.
+
+## Upgrades from Episode 3 onward (owner asked: better voice, not boring, more retention)
+1. **Energetic voice:** pick from samples with the owner; faster delivery (about +10–15%), shorter sentences.
+2. **Faster pacing:** clips ≤ 4 s per visual; long videos ≤ 8 s per scene (split long scenes).
+3. **Cold open:** show the payoff or result first ("By the end, Claude will write this for you"), then rewind.
+4. **Pattern interrupts every 2–4 s:** zoom punches, sound hits on key words, icon/emoji pops, colour flashes.
+5. **Mini stick-figure skits** (the story style) inside episodes as funny breaks/re-hooks.
+6. **Open loops + visible progress:** "number 5 surprised me", "3 of 7".
+7. **Loop endings** on clips; one short call to action.
+8. **Measure:** owner sends YouTube Studio retention graphs; fix the exact drop-off seconds.

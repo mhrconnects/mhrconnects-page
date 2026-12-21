@@ -52,3 +52,4 @@ it on every future edit. Check this file at the start of every edit. Newest at t
 - EP 5 cut AP off at the very end ("didn't even let him finish"). → Always end on the guest's last finished thought, even if it runs past the planned ending.
 - Two shoots in one video: the host's face looked "two different colours". → Match skin tone between shoots (measure face colour), not just overall brightness.
 - Ringside Real Talk EP 5 = AP (before + after his last fight). Its files keep the slug `ap-ep6`; the next new interview is EP 6.
+- EP 7 (21 Dec): "add graphics and chapters, make it premium and exciting, change angle if needed". → YouTube long-form = premium style with camera angles: wide on questions (sometimes a 1.6x close-up on the host), 1.7x close-up on the guest at the start of each answer, a 1.22x medium every ~7s in long answers. Each shot is locked (no pans), and the other person is kept out of close-ups (`angles` in config, built by the episode's make script).

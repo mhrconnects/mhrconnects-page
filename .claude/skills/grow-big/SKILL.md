@@ -11,7 +11,7 @@ Every edit decision is judged on one thing: does it keep people watching?
 - **Dead air:** inside answers, cut any pause over 0.5s down to about 0.25s. **Keep the pause before a funny or blunt answer** ("…Nah."). The 161k video's pauses were the joke.
 - **Personality first:** deadpan, funny or honest characters and everyday people (the 161k college-student video) can beat polished advice. Rapid-fire short questions give a new mini-hook every 5–8s.
 - **Framing A/B:** the 161k video was a wide 2-shot (both people, no switching). Test it against speaker-follow. Never cut mid-word.
-- **Length:** aim for 20–30s. Under 20 is fine if it's complete. Cut lists ("the people, the venues, the opponents") to the best 1–2 items.
+- **Length:** TikTok main post = 60–80s rapid-fire cut (the 161k video was 66s; Creator Rewards only pays on 1 min+). A new question every 5–10s so something new always happens. Shorts/Reels = single-question clips, 12–30s. Cut lists ("the people, the venues, the opponents") to the best 1–2 items.
 - **Middle:** a number, twist or second question around 40–60% of the way through.
 - **No stray words:** a clip never starts with a leftover word (So / And / Oh yeah / you know) and never cuts off the last word. `cut-raw-clips.py` re-transcribes each cut start and runs each end until the voice stops. Still play the first and last 2s before sending.
 - **Ending:** hard cut on the punchline, so it loops straight back into the question.

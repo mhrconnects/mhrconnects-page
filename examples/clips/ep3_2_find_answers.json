@@ -1,0 +1,78 @@
+{
+  "title": "Find the Catch in Any Contract With AI",
+  "description": "Ask Claude questions about your documents and get the exact line. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #aitips #learnai #shorts",
+  "tags": [
+    "claude ai",
+    "ai tips",
+    "ai for students",
+    "learn ai",
+    "ai productivity",
+    "shorts"
+  ],
+  "thumbnail_text": "Find the *catch*",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "narration": "Forty pages of small print? Find the catch in seconds.",
+      "visual": {
+        "type": "hook",
+        "title": "Find the *catch*",
+        "subtitle": "AI with your files"
+      }
+    },
+    {
+      "narration": "Stop scrolling through forty pages for one detail. Just ask.",
+      "visual": {
+        "type": "app",
+        "title": "Just ask",
+        "subtitle": "tenancy_agreement.pdf",
+        "items": [
+          "When does this contract end, and how much notice do I need to give?",
+          "It ends on the date in section 2. You need to give two months' written notice, as set out in section 8."
+        ]
+      }
+    },
+    {
+      "narration": "Then ask Claude to quote the exact line, so you can check it yourself.",
+      "visual": {
+        "type": "concept",
+        "title": "Ask for the *quote*",
+        "subtitle": "Then check it yourself",
+        "icon": "search"
+      }
+    },
+    {
+      "narration": "Works for manuals, recipes, policies, even the small print in terms and conditions.",
+      "visual": {
+        "type": "list",
+        "title": "Find answers *in*",
+        "items": [
+          "Manuals",
+          "Recipes",
+          "Policies",
+          "Small print"
+        ]
+      }
+    },
+    {
+      "narration": "Pro tip: ask, what should I watch out for in this? It spots things you'd skim past.",
+      "visual": {
+        "type": "app",
+        "title": "Spot the catch",
+        "subtitle": "phone_contract.pdf",
+        "items": [
+          "What should I watch out for in this contract?",
+          "Three things: the price rises after 12 months, there's an early exit fee, and paper bills cost extra each month."
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

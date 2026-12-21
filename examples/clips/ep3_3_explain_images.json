@@ -1,0 +1,90 @@
+{
+  "title": "AI Can Explain Any Photo or Screenshot",
+  "description": "Charts, fridge photos, error messages and handwritten notes: just ask. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #aitips #learnai #shorts",
+  "tags": [
+    "claude ai",
+    "ai tips",
+    "ai for students",
+    "learn ai",
+    "ai productivity",
+    "shorts"
+  ],
+  "thumbnail_text": "Photo your *fridge*",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "narration": "Take a photo of your fridge. Watch what AI does.",
+      "visual": {
+        "type": "hook",
+        "title": "Photo your *fridge*",
+        "subtitle": "AI with your files"
+      }
+    },
+    {
+      "narration": "Screenshot a confusing chart. Claude tells you what it actually means.",
+      "visual": {
+        "type": "app",
+        "title": "Explain this chart",
+        "subtitle": "chart.png",
+        "items": [
+          "What does this chart actually show?",
+          "Website visits grew steadily all year, but they dipped sharply in August. That dip lines up with the site being down for a week."
+        ]
+      }
+    },
+    {
+      "narration": "Or snap a photo of your fridge, and ask what you can cook tonight.",
+      "visual": {
+        "type": "app",
+        "title": "What's for dinner?",
+        "subtitle": "fridge.jpg",
+        "items": [
+          "What can I cook with what's in my fridge?",
+          "You've got eggs, spinach, cheese and peppers. Try a quick veggie omelette, ready in about ten minutes."
+        ]
+      }
+    },
+    {
+      "narration": "Basically, if you can see it, you can ask Claude about it.",
+      "visual": {
+        "type": "concept",
+        "title": "If you can *see* it",
+        "subtitle": "You can ask about it",
+        "icon": "eye"
+      }
+    },
+    {
+      "narration": "Messy handwritten notes? Claude can often read those too, and type them up neatly.",
+      "visual": {
+        "type": "app",
+        "title": "Type it up",
+        "subtitle": "notes_photo.jpg",
+        "items": [
+          "Type up these handwritten notes and fix the spelling",
+          "Here are your notes, typed and tidied into headings and bullet points, with spelling corrected."
+        ]
+      }
+    },
+    {
+      "narration": "Error message on your screen? Screenshot it, and ask what went wrong.",
+      "visual": {
+        "type": "list",
+        "title": "Try it *with*",
+        "items": [
+          "Charts",
+          "Fridge photos",
+          "Error messages",
+          "Handwritten notes"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

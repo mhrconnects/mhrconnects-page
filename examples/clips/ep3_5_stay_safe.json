@@ -1,0 +1,61 @@
+{
+  "title": "What NOT to Upload to AI",
+  "description": "The safety rules for using AI with your files. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #aitips #learnai #shorts",
+  "tags": [
+    "claude ai",
+    "ai tips",
+    "ai for students",
+    "learn ai",
+    "ai productivity",
+    "shorts"
+  ],
+  "thumbnail_text": "Never upload *these*",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "narration": "Never upload these to AI. Here's why.",
+      "visual": {
+        "type": "hook",
+        "title": "Never upload *these*",
+        "subtitle": "AI with your files"
+      }
+    },
+    {
+      "narration": "Don't upload passwords, bank details, or anything private you wouldn't want stored.",
+      "visual": {
+        "type": "compare",
+        "title": "Think before you *upload*",
+        "items": [
+          "Don't: Passwords, bank details",
+          "Do: Notes, reports, public documents"
+        ]
+      }
+    },
+    {
+      "narration": "And for anything important, like contracts or money, double-check the answer against the file.",
+      "visual": {
+        "type": "concept",
+        "title": "Trust, but *verify*",
+        "subtitle": "Check key facts against the file",
+        "icon": "shield"
+      }
+    },
+    {
+      "narration": "If an answer seems off, ask: where in the file did you find that? Then check it.",
+      "visual": {
+        "type": "concept",
+        "title": "Show me *where*",
+        "subtitle": "\"Where in the file did you find that?\"",
+        "icon": "eye"
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

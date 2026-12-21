@@ -1,0 +1,88 @@
+{
+  "title": "Let AI Summarize Anything You Upload",
+  "description": "Upload notes or reports and get the key points, a study sheet or a quiz. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #aitips #learnai #shorts",
+  "tags": [
+    "claude ai",
+    "ai tips",
+    "ai for students",
+    "learn ai",
+    "ai productivity",
+    "shorts"
+  ],
+  "thumbnail_text": "Stop *reading* it all",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "narration": "Stop reading long documents. Do this instead.",
+      "visual": {
+        "type": "hook",
+        "title": "Stop *reading* it all",
+        "subtitle": "AI with your files"
+      }
+    },
+    {
+      "narration": "Long report? Lecture notes? A boring article you have to read?",
+      "visual": {
+        "type": "concept",
+        "title": "*Too long*",
+        "subtitle": "Didn't read? Claude did.",
+        "icon": "doc"
+      }
+    },
+    {
+      "narration": "Upload it and ask for the key points. You can even choose the format.",
+      "visual": {
+        "type": "app",
+        "title": "Summarize it",
+        "subtitle": "lecture_notes.pdf",
+        "items": [
+          "Turn these notes into a one-page study sheet",
+          "Here's your study sheet: the 6 key ideas, 4 terms to remember, and 3 likely exam questions, each in one short line."
+        ]
+      }
+    },
+    {
+      "narration": "Students, this one's for you. Turn your notes into a quiz.",
+      "visual": {
+        "type": "app",
+        "title": "Make a quiz",
+        "subtitle": "biology_notes.pdf",
+        "items": [
+          "Make 5 quiz questions from these notes, with answers at the end",
+          "Here are 5 questions covering cells, photosynthesis and respiration, from easy to hard. Answers are listed at the bottom."
+        ]
+      }
+    },
+    {
+      "narration": "And keep the chat going. Ask which part matters most, or what to do first.",
+      "visual": {
+        "type": "list",
+        "title": "Then *follow up*",
+        "items": [
+          "What matters most?",
+          "What should I do first?",
+          "Explain point 3"
+        ]
+      }
+    },
+    {
+      "narration": "Pro move: say who it's for. Explain it like I'm a beginner. Or, give me the version for my boss.",
+      "visual": {
+        "type": "compare",
+        "title": "Same file, *different* reader",
+        "items": [
+          "Basic: Summarize this",
+          "Pro: Summarize this for my boss in 3 lines"
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

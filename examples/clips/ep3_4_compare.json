@@ -1,0 +1,80 @@
+{
+  "title": "Compare Any Two Files With AI",
+  "description": "Upload both and ask for a table, plus check your CV against a job advert. Follow for daily AI lessons. Not affiliated with Anthropic. #ai #claude #aitips #learnai #shorts",
+  "tags": [
+    "claude ai",
+    "ai tips",
+    "ai for students",
+    "learn ai",
+    "ai productivity",
+    "shorts"
+  ],
+  "thumbnail_text": "Let AI pick the *winner*",
+  "thumbnail_icon": "doc",
+  "scenes": [
+    {
+      "narration": "Two quotes, two job offers? Let AI pick the winner.",
+      "visual": {
+        "type": "hook",
+        "title": "Let AI pick the *winner*",
+        "subtitle": "AI with your files"
+      }
+    },
+    {
+      "narration": "Got two quotes from two builders? Upload both, and ask which is better value.",
+      "visual": {
+        "type": "app",
+        "title": "Which is better?",
+        "subtitle": "quote_A.pdf + quote_B.pdf",
+        "items": [
+          "Compare these two quotes in a table. Which is better value?",
+          "Quote B is cheaper overall, but Quote A includes materials and a 2-year guarantee. Here's a side-by-side table."
+        ]
+      }
+    },
+    {
+      "narration": "Works for job offers, phone plans, insurance, anything.",
+      "visual": {
+        "type": "flow",
+        "title": "Compare *anything*",
+        "items": [
+          "Upload both files",
+          "Ask for a table",
+          "Pick the winner"
+        ]
+      }
+    },
+    {
+      "narration": "Ask what's different, what's the same, and what you might be missing.",
+      "visual": {
+        "type": "list",
+        "title": "Ask *three* things",
+        "items": [
+          "What's different?",
+          "What's the same?",
+          "What am I missing?"
+        ]
+      }
+    },
+    {
+      "narration": "Here's a powerful one. Upload your CV and a job advert, and ask what to improve.",
+      "visual": {
+        "type": "app",
+        "title": "CV vs job advert",
+        "subtitle": "my_cv.pdf + job_advert.pdf",
+        "items": [
+          "How well does my CV match this job? What should I change?",
+          "Strong match on experience, but the advert asks for teamwork and Excel. Add one example of each near the top."
+        ]
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks like this.",
+      "visual": {
+        "type": "cta",
+        "title": "Follow for *more*",
+        "subtitle": "Daily AI lessons"
+      }
+    }
+  ]
+}

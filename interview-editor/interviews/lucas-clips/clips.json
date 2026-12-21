@@ -1,0 +1,146 @@
+{
+ "layout": "speaker",
+ "maxPause": 0.6,
+ "nameTag": "Lucas \u00b7 16 \u00b7 Boxer",
+ "green": [
+  "WINS",
+  "LEARN",
+  "IMPROVED",
+  "GYM",
+  "SUPPORTIVE",
+  "16",
+  "HARDER",
+  "TRAIN"
+ ],
+ "red": [
+  "LOST",
+  "LOSE",
+  "LOSSES",
+  "QUITTING",
+  "FAIL",
+  "HARD",
+  "GCSES",
+  "SCHOOL"
+ ],
+ "fixes": {
+  "17.3": "16,",
+  "3.62": "16.",
+  "4.84": "16?",
+  "17.16": ""
+ },
+ "clips": [
+  {
+   "id": "lucas-01-fight-friday-gcses-monday",
+   "segs": [
+    [
+     17.16,
+     18.5,
+     "host"
+    ],
+    [
+     18.86,
+     19.34,
+     "guest"
+    ],
+    [
+     20.7,
+     21.46,
+     "host"
+    ],
+    [
+     22.52,
+     30.28,
+     "guest"
+    ]
+   ],
+   "startAt": {
+    "17.16": 17.42
+   }
+  },
+  {
+   "id": "lucas-02-learn-more-from-losses",
+   "segs": [
+    [
+     55.68,
+     58.04,
+     "host"
+    ],
+    [
+     58.64,
+     76.1,
+     "guest"
+    ]
+   ]
+  },
+  {
+   "id": "lucas-03-16-gym-every-day",
+   "segs": [
+    [
+     2.0,
+     2.84,
+     "host"
+    ],
+    [
+     3.62,
+     3.62,
+     "guest"
+    ],
+    [
+     4.84,
+     4.84,
+     "host"
+    ],
+    [
+     5.18,
+     5.18,
+     "guest"
+    ],
+    [
+     5.62,
+     6.44,
+     "host"
+    ],
+    [
+     9.14,
+     16.08,
+     "guest"
+    ]
+   ]
+  },
+  {
+   "id": "lucas-04-gym-over-school",
+   "segs": [
+    [
+     147.96,
+     149.48,
+     "host"
+    ],
+    [
+     151.24,
+     152.82,
+     "guest"
+    ],
+    [
+     163.32,
+     171.06,
+     "guest"
+    ],
+    [
+     183.88,
+     186.36,
+     "host"
+    ],
+    [
+     187.26,
+     192.8,
+     "guest"
+    ],
+    [
+     193.22,
+     206.14,
+     "guest"
+    ]
+   ]
+  }
+ ]
+}

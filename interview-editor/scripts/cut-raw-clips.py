@@ -11,8 +11,42 @@ import numpy as np
 
 cfg_p, src, wav, words_p, faces_p, out = sys.argv[1:7]
 cfg = json.load(open(cfg_p)); W = json.load(open(words_p)); F = json.load(open(faces_p))
-w = wave.open(wav); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-hop = 160; rms = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, "same")[::hop])  # 10ms, 30ms window
+w = wave.open(wav); AUD = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+hop = 160; rms = np.sqrt(np.convolve(AUD ** 2, np.ones(480) / 480, "same")[::hop])  # 10ms, 30ms window
+
+_WM = None
+def _model():
+    global _WM
+    if _WM is None:
+        from faster_whisper import WhisperModel
+        _WM = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
+    return _WM
+
+norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
+
+def fix_start(st, first, hard_min):
+    """Re-transcribe 2.5s from the cut; if a stray word comes before the expected first word, skip past it."""
+    seg = AUD[int(st * 16000):int((st + 2.5) * 16000)]
+    pad = np.zeros(8000, np.float32)
+    res, _ = _model().transcribe(np.concatenate([pad, seg.astype(np.float32)]), language="en", word_timestamps=True)
+    ws_ = [(norm(w.word), w.start - 0.5, w.end - 0.5) for r_ in res for w in r_.words]
+    for k, (w_, s_, e_) in enumerate(ws_[:5]):
+        if w_ == norm(first):
+            if k == 0: return st + max(0, s_ - 0.12) if s_ > 0.3 else st
+            prev_e = ws_[k - 1][2]
+            lo, hi = st + max(prev_e, 0), st + s_
+            return max(hard_min, quiet(lo, hi) if hi - lo > 0.02 else hi - 0.03)
+    return st
+
+def fix_end(en, last_e, next_s):
+    """Keep going until the voice actually stops (whisper word ends are often early)."""
+    thr = max(0.006, float(np.percentile(rms[int((en - 2) * 100):int(en * 100)], 60)) * 0.12)
+    cap = min(max(next_s - 0.03, last_e + 0.3), last_e + 0.9)
+    t = int(last_e * 100)
+    while t < int(cap * 100):
+        if all(rms[t:t + 12] < thr): return min(cap, t / 100 + 0.1)
+        t += 1
+    return max(en, cap)
 
 def quiet(t0, t1):
     i0, i1 = int(t0 * 100), max(int(t0 * 100) + 1, int(t1 * 100))
@@ -93,6 +127,8 @@ for clip in cfg["clips"]:
         nxt_s = W[idx1 + 1]["s"] if idx1 + 1 < len(W) else ws[-1]["e"] + 0.5
         st = clip.get("startAt", {}).get(str(fr)) or quiet(max(prev_e, ws[0]["s"] - 0.35), ws[0]["s"] - 0.02)
         en = clip.get("endAt", {}).get(str(to)) or quiet(ws[-1]["e"] + 0.05, min(nxt_s, ws[-1]["e"] + 0.45))
+        if str(fr) not in clip.get("startAt", {}): st = fix_start(st, ws[0]["w"], prev_e - 0.02 if False else 0)
+        if str(to) not in clip.get("endAt", {}): en = fix_end(en, ws[-1]["e"], nxt_s)
         if segs and segs[-1][1] > st and segs[-1][0] < st: st = segs[-1][1]
         pieces = [(st, en)]
         mp = cfg.get("maxPause", 0)
@@ -106,7 +142,7 @@ for clip in cfg["clips"]:
                 if (not q or i == int(en * 100) - 1) and quiet_run is not None:
                     q0, q1 = quiet_run / 100, i / 100
                     if q1 - q0 > mp and q0 > st + 0.1 and q1 < en - 0.1:
-                        pieces.append((a, q0 + 0.12)); a = q1 - 0.12
+                        pieces.append((a, q0 + 0.18)); a = q1 - 0.15
                     quiet_run = None
                 i += 1
             pieces.append((a, en))

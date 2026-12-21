@@ -11,6 +11,7 @@ Every edit decision is judged on one thing: does it keep people watching?
 - **Dead air:** inside answers, cut any pause over 0.5s down to about 0.25s. Keep pauses used for effect. Never cut mid-word.
 - **Length:** aim for 20–30s. Under 20 is fine if it's complete. Cut lists ("the people, the venues, the opponents") to the best 1–2 items.
 - **Middle:** a number, twist or second question around 40–60% of the way through.
+- **No stray words:** a clip never starts with a leftover word (So / And / Oh yeah / you know) and never cuts off the last word. `cut-raw-clips.py` re-transcribes each cut start and runs each end until the voice stops. Still play the first and last 2s before sending.
 - **Ending:** hard cut on the punchline, so it loops straight back into the question.
 - **Captions:** big, on screen from frame 1, word-timed.
 - **Measure:** YouTube Studio → Reach → "Viewed vs swiped away" and average % viewed. TikTok → "Watched full video" and average watch time. Log each clip's numbers in `social/VIDEO-IMPROVEMENTS.md` and copy what holds.

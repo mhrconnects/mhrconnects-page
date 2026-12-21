@@ -45,5 +45,5 @@ export const THEMES: Record<
   ocean: { from: "#020c1b", via: "#0b3d6b", to: "#1fa2a6", accent: "#7ef9ff", hue: 180 },
   ember: { from: "#0d0d0d", via: "#4a0e0e", to: "#c0392b", accent: "#ff9f1c", hue: 330 },
   forest: { from: "#04130b", via: "#14452f", to: "#5a8f29", accent: "#d4f77c", hue: 70 },
-  midnight: { from: "#000000", via: "#16161f", to: "#2c2c3e", accent: "#f5c542", hue: 20 },
+  midnight: { from: "#04050c", via: "#1b2244", to: "#c9763a", accent: "#f5c542", hue: 20 },
 };

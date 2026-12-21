@@ -3,8 +3,16 @@
  * full-frame coordinates (1080 x 1920). `offset` values scroll layers for parallax.
  */
 import { noise2D } from "@remotion/noise";
+import { createContext, useContext } from "react";
 import { random } from "remotion";
 import { THEMES, type ShortProps } from "../types";
+
+/** Each scene instance prefixes its SVG ids, so two scenes can cross-fade without clashing. */
+export const SvgIdContext = createContext("s0-");
+export const useSvgId = () => {
+  const prefix = useContext(SvgIdContext);
+  return (name: string) => `${prefix}${name}`;
+};
 
 export const FW = 1080;
 export const FH = 1920;
@@ -38,20 +46,21 @@ export const palette = (theme: ShortProps["theme"]): Palette => {
 };
 
 export const Sky: React.FC<{ p: Palette; horizonY?: number; night?: number }> = ({ p, horizonY = 1350, night = 0 }) => {
+  const id = useSvgId();
   const top = mixHex(p.skyTop, "#02030a", night);
   const mid = mixHex(p.skyMid, "#070b1c", night);
   const hor = mixHex(p.horizon, "#16203f", night);
   return (
     <>
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id("sky")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={top} />
           <stop offset={(horizonY * 0.55) / FH} stopColor={mid} />
           <stop offset={horizonY / FH} stopColor={hor} />
           <stop offset="1" stopColor={hor} />
         </linearGradient>
       </defs>
-      <rect width={FW} height={FH} fill="url(#sky)" />
+      <rect width={FW} height={FH} fill={`url(#${id("sky")})`} />
     </>
   );
 };
@@ -65,23 +74,28 @@ export const Stars: React.FC<{ f: number; opacity: number }> = ({ f, opacity }) 
   </g>
 );
 
-export const Sun: React.FC<{ x: number; y: number; r: number; p: Palette; glow?: number }> = ({ x, y, r, p, glow = 1 }) => (
+export const Sun: React.FC<{ x: number; y: number; r: number; p: Palette; glow?: number }> = ({ x, y, r, p, glow = 1 }) => {
+  const id = useSvgId();
+  return (
   <g>
     <defs>
-      <radialGradient id="bloom">
+      <radialGradient id={id("bloom")}>
         <stop offset="0" stopColor={p.sun} stopOpacity={0.9 * glow} />
         <stop offset="0.25" stopColor={p.accent} stopOpacity={0.45 * glow} />
         <stop offset="1" stopColor={p.accent} stopOpacity={0} />
       </radialGradient>
     </defs>
-    <circle cx={x} cy={y} r={r * 6} fill="url(#bloom)" />
+    <circle cx={x} cy={y} r={r * 6} fill={`url(#${id("bloom")})`} />
     <circle cx={x} cy={y} r={r} fill={p.sun} />
     <circle cx={x} cy={y} r={r * 0.82} fill="#ffffff" opacity={0.55} />
   </g>
-);
+  );
+};
 
-export const GodRays: React.FC<{ x: number; y: number; f: number; p: Palette; opacity?: number }> = ({ x, y, f, p, opacity = 0.5 }) => (
-  <g opacity={opacity} style={{ mixBlendMode: "screen" }} filter="url(#soft)">
+export const GodRays: React.FC<{ x: number; y: number; f: number; p: Palette; opacity?: number }> = ({ x, y, f, p, opacity = 0.5 }) => {
+  const id = useSvgId();
+  return (
+  <g opacity={opacity} style={{ mixBlendMode: "screen" }} filter={`url(#${id("soft")})`}>
     {new Array(9).fill(0).map((_, i) => {
       const a = -Math.PI / 2 + (i - 4) * 0.28 + Math.sin(f / 70 + i) * 0.04;
       const w = 0.05 + random(`gr${i}`) * 0.07;
@@ -101,12 +115,14 @@ export const GodRays: React.FC<{ x: number; y: number; f: number; p: Palette; op
       );
     })}
   </g>
-);
+  );
+};
 
 /** A mountain range silhouette from layered noise. */
 export const Range: React.FC<{ seed: string; base: number; amp: number; color: string; offset: number; scale?: number; jag?: number; blur?: number; rim?: string }> = ({
   seed, base, amp, color, offset, scale = 520, jag = 0.25, blur = 0, rim,
 }) => {
+  const id = useSvgId();
   const pts: string[] = [];
   for (let x = -40; x <= FW + 40; x += 20) {
     const wx = x + offset;
@@ -115,30 +131,35 @@ export const Range: React.FC<{ seed: string; base: number; amp: number; color: s
   }
   const d = `M -40 ${FH} L ${pts.join(" L ")} L ${FW + 40} ${FH} Z`;
   return (
-    <g filter={blur ? `url(#blur${blur})` : undefined}>
+    <g filter={blur ? `url(#${id(`blur${blur}`)})` : undefined}>
       <path d={d} fill={color} />
       {rim ? <path d={`M ${pts.join(" L ")}`} fill="none" stroke={rim} strokeWidth={2.5} opacity={0.55} /> : null}
     </g>
   );
 };
 
-export const Fog: React.FC<{ y: number; h: number; color: string; opacity: number }> = ({ y, h, color, opacity }) => (
+export const Fog: React.FC<{ y: number; h: number; color: string; opacity: number }> = ({ y, h, color, opacity }) => {
+  const id = useSvgId();
+  return (
   <g>
     <defs>
-      <linearGradient id={`fog${y}`} x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id={id(`fog${y}`)} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor={color} stopOpacity={0} />
         <stop offset="0.5" stopColor={color} stopOpacity={opacity} />
         <stop offset="1" stopColor={color} stopOpacity={0} />
       </linearGradient>
     </defs>
-    <rect x={0} y={y - h / 2} width={FW} height={h} fill={`url(#fog${y})`} />
+    <rect x={0} y={y - h / 2} width={FW} height={h} fill={`url(#${id(`fog${y}`)})`} />
   </g>
-);
+  );
+};
 
 export const Clouds: React.FC<{ y: number; count: number; color: string; opacity: number; offset: number; size?: number; seed?: string }> = ({
   y, count, color, opacity, offset, size = 1, seed = "c",
-}) => (
-  <g opacity={opacity} filter="url(#blur6)">
+}) => {
+  const id = useSvgId();
+  return (
+  <g opacity={opacity} filter={`url(#${id("blur6")})`}>
     {new Array(count).fill(0).map((_, i) => {
       const span = FW + 900;
       const x = ((((random(`${seed}x${i}`) * span - offset) % span) + span) % span) - 450;
@@ -153,7 +174,8 @@ export const Clouds: React.FC<{ y: number; count: number; color: string; opacity
       );
     })}
   </g>
-);
+  );
+};
 
 export const Birds: React.FC<{ f: number; color: string; count?: number }> = ({ f, color, count = 6 }) => (
   <g>
@@ -207,6 +229,7 @@ export const Rain: React.FC<{ f: number; intensity: number }> = ({ f, intensity 
 );
 
 export const Lightning: React.FC<{ flash: number; seed: number }> = ({ flash, seed }) => {
+  const id = useSvgId();
   if (flash <= 0) return null;
   let x = 300 + random(`lx${seed}`) * 480;
   let y = 0;
@@ -219,7 +242,7 @@ export const Lightning: React.FC<{ flash: number; seed: number }> = ({ flash, se
   return (
     <g>
       <rect width={FW} height={FH} fill="#dfe6ff" opacity={flash * 0.45} />
-      <polyline points={pts.join(" ")} fill="none" stroke="#ffffff" strokeWidth={6} opacity={flash} filter="url(#blur2)" />
+      <polyline points={pts.join(" ")} fill="none" stroke="#ffffff" strokeWidth={6} opacity={flash} filter={`url(#${id("blur2")})`} />
       <polyline points={pts.join(" ")} fill="none" stroke="#ffffff" strokeWidth={2.5} opacity={flash} />
     </g>
   );
@@ -238,10 +261,12 @@ export const Embers: React.FC<{ f: number; color: string; count?: number }> = ({
 );
 
 /** Shared SVG filters. */
-export const Filters: React.FC<{ rim: string; light?: { dx: number; dy: number } }> = ({ rim, light = { dx: 0, dy: -4 } }) => (
+export const Filters: React.FC<{ rim: string; light?: { dx: number; dy: number } }> = ({ rim, light = { dx: 0, dy: -4 } }) => {
+  const id = useSvgId();
+  return (
   <defs>
     {/* Hero light: crisp rim on the edge facing the light, plus a soft coloured halo */}
-    <filter id="hero" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1280" height="2120">
+    <filter id={id("hero")} filterUnits="userSpaceOnUse" x="-650" y="-950" width="1300" height="1350">
       <feComponentTransfer in="SourceAlpha" result="solid">
         <feFuncA type="linear" slope="4" intercept="-0.3" />
       </feComponentTransfer>
@@ -254,34 +279,42 @@ export const Filters: React.FC<{ rim: string; light?: { dx: number; dy: number }
       <feComposite in2="b" operator="in" result="halo" />
       <feMerge><feMergeNode in="halo" /><feMergeNode in="SourceGraphic" /><feMergeNode in="rimEdge" /></feMerge>
     </filter>
-    <filter id="blur2"><feGaussianBlur stdDeviation="2" /></filter>
-    <filter id="blur4"><feGaussianBlur stdDeviation="4" /></filter>
-    <filter id="blur6" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="18" /></filter>
-    <filter id="rimGlow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1280" height="2120">
+    <filter id={id("blur2")}><feGaussianBlur stdDeviation="2" /></filter>
+    <filter id={id("blur4")}><feGaussianBlur stdDeviation="4" /></filter>
+    <filter id={id("blur6")} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+    <filter id={id("soft")}><feGaussianBlur stdDeviation="18" /></filter>
+    <filter id={id("rimGlowAbs")} filterUnits="userSpaceOnUse" x="-100" y="-100" width="1280" height="2120">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b" />
+      <feFlood floodColor={rim} floodOpacity="0.9" />
+      <feComposite in2="b" operator="in" result="g" />
+      <feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id={id("rimGlowLocal")} filterUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800">
       <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b" />
       <feFlood floodColor={rim} floodOpacity="0.9" />
       <feComposite in2="b" operator="in" result="g" />
       <feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
   </defs>
-);
+  );
+};
 
 /** Dark foreground terrain from a ground function, with a lit edge. */
 export const Terrain: React.FC<{ ground: (x: number) => number; p: Palette; step?: number }> = ({ ground, p, step = 12 }) => {
+  const id = useSvgId();
   const pts: string[] = [];
   for (let x = -20; x <= FW + 20; x += step) pts.push(`${x},${ground(x)}`);
   return (
     <g>
       <defs>
-        <linearGradient id="groundGlow" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id("groundGlow")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={p.rim} stopOpacity={0.22} />
           <stop offset="0.35" stopColor={p.rim} stopOpacity={0.04} />
           <stop offset="1" stopColor={p.rim} stopOpacity={0} />
         </linearGradient>
       </defs>
       <path d={`M -20 ${FH + 50} L ${pts.join(" L ")} L ${FW + 20} ${FH + 50} Z`} fill={p.ground} />
-      <path d={`M -20 ${FH + 50} L ${pts.join(" L ")} L ${FW + 20} ${FH + 50} Z`} fill="url(#groundGlow)" />
+      <path d={`M -20 ${FH + 50} L ${pts.join(" L ")} L ${FW + 20} ${FH + 50} Z`} fill={`url(#${id("groundGlow")})`} />
       <path d={`M ${pts.join(" L ")}`} fill="none" stroke={p.rim} strokeWidth={3} opacity={0.7} />
     </g>
   );

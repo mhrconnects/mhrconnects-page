@@ -14,7 +14,6 @@ Turns a short JSON script into a finished **1080×1920 (9:16) YouTube Short**, w
   - `push`: boulder up a windswept slope · `lift`: overhead press in front of a giant sun, with embers
   - `fall`: storm, lightning and impact, then the clouds part as the figure gets back up
   - `rise`: sitting in the dark until dawn breaks · `summit`: plants a flag above a sea of clouds
-- An **animated Subscribe button** at the end (springs in, cursor clicks, bell rings)
 - Optional background music (lowered automatically under the voice) and optional background footage
 
 ## Setup (once)
@@ -47,7 +46,9 @@ The first voice run downloads the voice model (about 120 MB) to `~/.cache/shorts
 
    - `*word*`: highlight it.
    - `"scene"` on a line picks the stick-figure animation: `walk`, `run`, `climb`, `push`, `lift`, `fall`, `rise`,
-     `summit`, or `none`. Leave it out and one is chosen from the line's words ("fail" → `fall`, "win" → `summit`, …).
+     `summit`, or `none`. Consecutive lines with the same scene play as one continuous scene, and a line without one
+     continues the previous scene. If no line names a scene, lines are paired up, each pair gets a scene from its
+     words ("fail" → `fall`, "push" → `push`, …), and the video ends on the `summit`.
      Set `"stickman": false` on the script to turn the figure off.
    - `theme`: `sunrise`, `ocean`, `ember`, `forest` or `midnight`.
    - `voice`: deep male voices `am_onyx`, `am_michael`, `am_fenrir`; British `bm_george`, `bm_lewis`;

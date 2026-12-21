@@ -8,7 +8,7 @@
     },
     {
       "text": "Now you know one way that *doesn't* work.",
-      "scene": "walk"
+      "scene": "fall"
     },
     {
       "text": "Every expert was once a *beginner* who refused to quit.",
@@ -16,7 +16,7 @@
     },
     {
       "text": "Failure isn't the opposite of success.",
-      "scene": "push"
+      "scene": "climb"
     },
     {
       "text": "It's *part* of it.",

@@ -12,7 +12,7 @@
     },
     {
       "text": "Now you know one way that *doesn't* work.",
-      "scene": "walk",
+      "scene": "fall",
       "voice": {
         "src": "voice/failure/line-1.wav",
         "duration": 2.281
@@ -28,7 +28,7 @@
     },
     {
       "text": "Failure isn't the opposite of success.",
-      "scene": "push",
+      "scene": "climb",
       "voice": {
         "src": "voice/failure/line-3.wav",
         "duration": 2.357

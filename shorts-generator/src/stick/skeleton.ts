@@ -88,3 +88,23 @@ export const gait = (phase: number, amount = 0, lean = 0): Pose => {
     rh: -swing * s, rk: legKnee(phase + Math.PI),
   };
 };
+
+/** On-screen size of the figure. */
+export const FIG_SCALE = 1.7;
+
+/**
+ * How far the ground must scroll so the planted foot stays locked in place
+ * (no skating). Sums the backward motion of the lower foot frame by frame.
+ */
+export const footTravel = (poseAt: (k: number) => Pose, f: number, scale = FIG_SCALE): number => {
+  let u = 0;
+  let prev = solve(poseAt(0), 0, scale);
+  for (let k = 1; k <= Math.floor(f); k++) {
+    const cur = solve(poseAt(k), 0, scale);
+    const left = cur.lFoot.y >= cur.rFoot.y;
+    const dx = left ? prev.lFoot.x - cur.lFoot.x : prev.rFoot.x - cur.rFoot.x;
+    u += Math.max(0, dx);
+    prev = cur;
+  }
+  return u;
+};

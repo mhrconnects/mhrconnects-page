@@ -2,11 +2,21 @@
   "channel": "Daily Fire",
   "theme": "ocean",
   "lines": [
-    { "text": "Stop comparing your chapter 1 to their chapter *20.*" },
-    { "text": "You only see their *highlights.*" },
-    { "text": "Not the years of quiet *work.*" },
-    { "text": "Your only competition is who you were *yesterday.*" },
-    { "text": "Beat that person. *Every day.*" }
+    {
+      "text": "Stop comparing your chapter 1 to their chapter *20.*"
+    },
+    {
+      "text": "You only see their *highlights.*"
+    },
+    {
+      "text": "Not the years of quiet *work.*"
+    },
+    {
+      "text": "Your only competition is who you were *yesterday.*"
+    },
+    {
+      "text": "Beat that person. *Every day.*"
+    }
   ],
   "cta": "Follow for your *daily* push"
 }

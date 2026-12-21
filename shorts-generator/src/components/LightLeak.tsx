@@ -8,7 +8,7 @@ export const LightLeak: React.FC<{ seed: number; accent: string }> = ({ seed, ac
   const frame = useCurrentFrame();
   const { durationInFrames, width, height } = useVideoConfig();
   const p = frame / (durationInFrames - 1);
-  const intensity = Math.sin(Math.PI * Math.min(1, Math.max(0, p))) ** 1.5;
+  const intensity = 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, p))) ** 2;
   const dir = random(`d${seed}`) > 0.5 ? 1 : -1;
   const blooms = [
     { c: accent, r: 1.1, y: 0.3 },
@@ -37,7 +37,7 @@ export const LightLeak: React.FC<{ seed: number; accent: string }> = ({ seed, ac
           />
         );
       })}
-      <AbsoluteFill style={{ background: "#fff6e8", opacity: intensity * 0.18 }} />
+      
     </AbsoluteFill>
   );
 };

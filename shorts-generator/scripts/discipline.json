@@ -8,11 +8,11 @@
     },
     {
       "text": "Not today. Not tomorrow.",
-      "scene": "walk"
+      "scene": "rise"
     },
     {
       "text": "*Motivation* gets you started.",
-      "scene": "run"
+      "scene": "push"
     },
     {
       "text": "*Discipline* keeps you going when it's gone.",
@@ -20,7 +20,7 @@
     },
     {
       "text": "Do it tired. Do it bored. Do it *anyway.*",
-      "scene": "lift"
+      "scene": "summit"
     },
     {
       "text": "That's how the person you want to be gets *built.*",

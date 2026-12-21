@@ -1,5 +1,5 @@
 import { interpolate, random } from "remotion";
-import { gait, keyframes, lerp, mix, STAND, type Body, type Pose, type Pt } from "./skeleton";
+import { footTravel, gait, keyframes, lerp, mix, STAND, type Body, type Pose, type Pt } from "./skeleton";
 import {
   Birds, City, Clouds, Embers, Fog, FH, FW, Grass, GodRays, Lightning, mixHex, Rain, Range, Sky, Stars, Sun, Terrain,
   type Palette,
@@ -7,7 +7,7 @@ import {
 
 export const W = FW;
 export const H = FH;
-export const G = 1480; // ground level (full-frame y)
+export const G = 1540; // ground level (full-frame y)
 
 export type SceneName = "walk" | "run" | "climb" | "push" | "lift" | "fall" | "rise" | "summit";
 export const SCENES: SceneName[] = ["walk", "run", "climb", "push", "lift", "fall", "rise", "summit"];
@@ -37,7 +37,7 @@ export type Frame = {
   light: Pt;
 };
 
-type Ctx = { f: number; d: number; p: Palette };
+type Ctx = { f: number; d: number; p: Palette; id: (name: string) => string };
 type PR = { pose: Pose; rot: number };
 const mixPR = (a: PR, b: PR, t: number): PR => ({ pose: mix(a.pose, b.pose, t), rot: lerp(a.rot, b.rot, t) });
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -51,21 +51,22 @@ const speedLines = (f: number, color: string) =>
     return <line key={i} x1={x} x2={x + len} y1={y} y2={y} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.3} />;
   });
 
-const dust = (f: number, x: number, y: number, color: string) =>
+const dust = (f: number, x: number, y: number, color: string, id: (n: string) => string) =>
   new Array(10).fill(0).map((_, i) => {
     const life = ((f + i * 4) % 34) / 34;
     return (
       <circle key={i} cx={x - 30 - life * 190 - random(`dx${i}`) * 30} cy={y - life * 50 - random(`dy${i}`) * 25}
-        r={5 + life * 16} fill={color} opacity={(1 - life) * 0.35} filter="url(#blur2)" />
+        r={5 + life * 16} fill={color} opacity={(1 - life) * 0.35} filter={`url(#${id("blur2")})`} />
     );
   });
 
 /* ---------- WALK: golden-hour hills ---------- */
 const walk = ({ f, d, p }: Ctx): Frame => {
-  const u = f * 6;
+  const poseAt = (k: number) => gait(k * 0.2);
+  const u = footTravel(poseAt, f);
   const ground = (x: number) => G + Math.sin((x + u) / 260) * 14;
   return {
-    pose: gait(f * 0.2),
+    pose: poseAt(f),
     x: 540,
     ground,
     trail: true,
@@ -94,11 +95,12 @@ const walk = ({ f, d, p }: Ctx): Frame => {
 };
 
 /* ---------- RUN: city at night ---------- */
-const run = ({ f, d, p }: Ctx): Frame => {
-  const u = f * 22;
+const run = ({ f, d, p, id }: Ctx): Frame => {
+  const poseAt = (k: number) => gait(k * 0.42, 1);
+  const u = footTravel(poseAt, f);
   const shake = Math.sin(f * 1.7) * 2;
   return {
-    pose: gait(f * 0.42, 1),
+    pose: poseAt(f),
     x: 500,
     ground: flat,
     trail: true,
@@ -124,15 +126,19 @@ const run = ({ f, d, p }: Ctx): Frame => {
         })}
       </>
     ),
-    front: dust(f, 500, G, p.rim),
+    front: dust(f, 500, G, p.rim, id),
   };
 };
 
 /* ---------- CLIMB: monumental steps into the clouds ---------- */
 const STEP_W = 130;
 const STEP_H = 70;
+const climbPose = (k: number) => {
+  const g = gait(k * 0.24, 0.25, 6);
+  return { ...g, lk: g.lk * 1.4, rk: g.rk * 1.4 };
+};
 const climb = ({ f, d, p }: Ctx): Frame => {
-  const u = f * 3.4;
+  const u = footTravel(climbPose, f);
   const fx = 420;
   const camY = G - 60 + (u * STEP_H) / STEP_W;
   const stepTop = (xw: number) => -Math.floor(xw / STEP_W) * STEP_H;
@@ -150,7 +156,7 @@ const climb = ({ f, d, p }: Ctx): Frame => {
     );
   }
   return {
-    pose: (() => { const g = gait(f * 0.24, 0.25, 6); return { ...g, lk: g.lk * 1.4, rk: g.rk * 1.4 }; })(),
+    pose: climbPose(f),
     x: fx,
     ground,
     trail: true,
@@ -172,13 +178,16 @@ const climb = ({ f, d, p }: Ctx): Frame => {
 
 /* ---------- PUSH: boulder up a windswept slope ---------- */
 const SLOPE = Math.tan((16 * Math.PI) / 180);
-const push = ({ f, d, p }: Ctx): Frame => {
-  const u = f * 1.8;
-  const fx = 360;
+const pushPose = (k: number): Pose => {
+  const g = gait(k * 0.12, 0, 34);
+  return { ...g, neck: -20, ls: 44, le: 22, rs: 40, re: 26, lh: g.lh * 0.8, rh: g.rh * 0.8 };
+};
+const push = ({ f, d, p, id }: Ctx): Frame => {
+  const u = footTravel(pushPose, f) / Math.cos(Math.atan(SLOPE));
+  const fx = 330;
   const ground = (x: number) => G + 60 - (x - fx) * SLOPE;
-  const g = gait(f * 0.12, 0, 34);
-  const pose: Pose = { ...g, neck: -20, ls: 44, le: 22, rs: 40, re: 26, lh: g.lh * 0.8, rh: g.rh * 0.8 };
-  const R = 140;
+  const pose = pushPose(f);
+  const R = 165;
   const spin = (u / R) * (180 / Math.PI);
   return {
     pose,
@@ -212,7 +221,7 @@ const push = ({ f, d, p }: Ctx): Frame => {
       const by = ground(bx) - R;
       return (
         <g transform={`translate(${bx} ${by})`}>
-          <circle r={R} fill={p.ground} filter="url(#rimGlow)" />
+          <circle r={R} fill={p.ground} filter={`url(#${id("rimGlowLocal")})`} />
           <g transform={`rotate(${spin})`} stroke={mixHex(p.rim, "#000000", 0.4)} strokeWidth={4} fill="none" opacity={0.5} strokeLinecap="round">
             <path d="M -60 -70 L -20 -20 L -45 45 M 30 -90 L 50 -30 M 20 45 L 75 65" />
           </g>
@@ -223,7 +232,7 @@ const push = ({ f, d, p }: Ctx): Frame => {
 };
 
 /* ---------- LIFT: backlit by a giant sun ---------- */
-const lift = ({ f, d, p }: Ctx): Frame => {
+const lift = ({ f, d, p, id }: Ctx): Frame => {
   const c = ((f / d) * 2) % 1;
   const rack: Pose = { lean: 0, neck: 0, ls: -42, le: -138, rs: 42, re: 138, lh: -14, lk: 6, rh: 14, rk: -6 };
   const dip: Pose = { ...rack, lh: -18, lk: 14, rh: 18, rk: -14 };
@@ -253,21 +262,21 @@ const lift = ({ f, d, p }: Ctx): Frame => {
     back: (
       <>
         <Terrain ground={flat} p={p} />
-        <ellipse cx={540} cy={G + 40} rx={360} ry={26} fill={p.sun} opacity={0.12} filter="url(#blur6)" />
+        <ellipse cx={540} cy={G + 40} rx={360} ry={26} fill={p.sun} opacity={0.12} filter={`url(#${id("blur6")})`} />
       </>
     ),
     attach: (pl) => {
       const a = at(pl, pl.b.lHand);
       const b = at(pl, pl.b.rHand);
       const plate = (x: number, y: number, dir: number) => (
-        <g filter="url(#rimGlow)">
+        <g filter={`url(#${id("rimGlowAbs")})`}>
           <rect x={x + dir * 30 - 20} y={y - 95} width={40} height={190} rx={12} fill={p.ground} />
           <rect x={x + dir * 66 - 13} y={y - 66} width={26} height={132} rx={9} fill={p.ground} />
         </g>
       );
       return (
         <g>
-          <line x1={a.x - 120} y1={a.y} x2={b.x + 120} y2={b.y} stroke={p.ground} strokeWidth={12} strokeLinecap="round" filter="url(#rimGlow)" />
+          <line x1={a.x - 120} y1={a.y} x2={b.x + 120} y2={b.y} stroke={p.ground} strokeWidth={12} strokeLinecap="round" filter={`url(#${id("rimGlowAbs")})`} />
           {plate(a.x - 52, a.y, -1)}
           {plate(b.x + 52, b.y, 1)}
         </g>
@@ -285,7 +294,7 @@ const fall = ({ f, d, p }: Ctx): Frame => {
   const pushup: Pose = { lean: 0, neck: -25, ls: 90, le: 0, rs: 90, re: 0, lh: 0, lk: 0, rh: 4, rk: 0 };
   const proud: Pose = { lean: -2, neck: -8, ls: -15, le: 10, rs: 150, re: 30, lh: -6, lk: 0, rh: 6, rk: 0 };
   const moving = t < runEnd + 0.08;
-  const travel = Math.min(f, d * (runEnd + 0.08)) * 20;
+  const travel = footTravel((k) => gait(k * 0.42, 1), Math.min(f, d * runEnd));
   const pr: PR =
     t < runEnd
       ? { pose: gait(f * 0.42, 1), rot: 0 }
@@ -374,7 +383,7 @@ const rise = ({ f, d, p }: Ctx): Frame => {
 };
 
 /* ---------- SUMMIT: above the clouds ---------- */
-const summit = ({ f, d, p }: Ctx): Frame => {
+const summit = ({ f, d, p, id }: Ctx): Frame => {
   const t = f / d;
   const peakX = 540;
   const peakY = G - 110;
@@ -412,7 +421,7 @@ const summit = ({ f, d, p }: Ctx): Frame => {
         <Terrain ground={ground} p={p} step={6} />
         {planted ? (
           <g>
-            <line x1={poleX} y1={poleBase} x2={poleX} y2={poleBase - 270} stroke={p.ground} strokeWidth={8} strokeLinecap="round" filter="url(#rimGlow)" />
+            <line x1={poleX} y1={poleBase} x2={poleX} y2={poleBase - 270} stroke={p.ground} strokeWidth={8} strokeLinecap="round" filter={`url(#${id("rimGlowAbs")})`} />
             {flag(poleX, poleBase - 270)}
           </g>
         ) : null}
@@ -424,7 +433,7 @@ const summit = ({ f, d, p }: Ctx): Frame => {
           const h = at(pl, pl.b.rHand);
           return (
             <g>
-              <line x1={h.x} y1={h.y + 60} x2={h.x} y2={h.y - 210} stroke={p.ground} strokeWidth={8} strokeLinecap="round" filter="url(#rimGlow)" />
+              <line x1={h.x} y1={h.y + 60} x2={h.x} y2={h.y - 210} stroke={p.ground} strokeWidth={8} strokeLinecap="round" filter={`url(#${id("rimGlowAbs")})`} />
               {flag(h.x, h.y - 210)}
             </g>
           );

@@ -5,7 +5,7 @@ export const FPS = 30;
 export const LEAD = 6;
 /** Breathing room after the voice ends. */
 export const TAIL = 12;
-export const CTA_MIN_SECONDS = 2.8;
+export const CTA_MIN_SECONDS = 2.4;
 
 /** Reading speed fallback: ~2.8 words per second, never under 1.6s. */
 export const lineFrames = (line: Line) => {
@@ -18,7 +18,7 @@ export const lineFrames = (line: Line) => {
 export const ctaFrames = (voice?: Voice) =>
   Math.max(
     Math.round(CTA_MIN_SECONDS * FPS),
-    voice ? LEAD + Math.ceil(voice.duration * FPS) + 30 : 0,
+    voice ? LEAD + Math.ceil(voice.duration * FPS) + 24 : 0,
   );
 
 export const totalFrames = (lines: Line[], cta?: string, ctaVoice?: Voice) =>

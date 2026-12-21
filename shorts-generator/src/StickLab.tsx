@@ -10,7 +10,7 @@ type Props = { scene: SceneName; theme: ShortProps["theme"] };
 const StickLab: React.FC<Props> = ({ scene, theme }) => (
   <AbsoluteFill>
     <Background theme={theme} />
-    <StickScene scene={scene} frames={120} theme={theme} />
+    <StickScene scene={scene} frames={120} theme={theme} uid="lab-" />
   </AbsoluteFill>
 );
 

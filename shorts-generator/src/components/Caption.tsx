@@ -1,48 +1,44 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { display } from "../fonts";
 import { wordStarts } from "../timing";
 import type { Voice } from "../types";
 
 const isHighlight = (w: string) => /^\*.*\*[.,!?']*$/.test(w);
 
-/** Kinetic caption: words land as they are spoken; *words* glow in the accent. */
+/**
+ * Caption for one line. The whole line is readable at once (no words waiting
+ * faintly), the word being spoken lights up, *highlighted* words stay in the
+ * accent colour. Nothing is scaled, so words can never overlap.
+ */
 export const Caption: React.FC<{
   text: string;
   accent: string;
   frames: number;
   voice?: Voice;
   size?: number;
-}> = ({ text, accent, frames, voice, size = 120 }) => {
+  /** Show fully on frame 0 (first line of the video: a sharp first frame). */
+  instant?: boolean;
+}> = ({ text, accent, frames, voice, size = 120, instant }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const words = text.split(/\s+/).filter(Boolean);
   const starts = wordStarts(words, frames, voice);
 
-  // Scene camera: punch in, slow push, blur-zoom out
-  const enter = spring({ frame, fps, config: { damping: 20, stiffness: 120 } });
-  const push = interpolate(frame, [0, frames], [0, 0.05]);
-  const exitP = interpolate(frame, [frames - 7, frames], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const scale = 1.08 - 0.08 * enter + push + exitP * 0.15;
+  const enter = instant ? 1 : interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  const exit = interpolate(frame, [frames - 5, frames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-  // Shake when a highlighted word lands
+  // Small kick when the first highlighted word is spoken
   const hitStart = starts.find((_, i) => isHighlight(words[i]));
   const since = hitStart === undefined ? -1 : frame - hitStart;
-  const shake = since >= 0 && since < 12 ? Math.exp(-since / 3) * 9 : 0;
-  const sx = Math.sin(frame * 2.7) * shake;
-  const sy = Math.cos(frame * 3.3) * shake;
+  const kick = since >= 0 && since < 10 ? Math.exp(-since / 3) * 5 : 0;
 
   return (
     <AbsoluteFill
       style={{
         justifyContent: "center",
         alignItems: "center",
-        padding: "0 90px",
-        opacity: 1 - exitP,
-        filter: `blur(${exitP * 14}px)`,
-        transform: `translate(${sx}px, ${sy}px) scale(${scale})`,
+        padding: "0 80px",
+        opacity: enter * exit,
+        transform: `translate(${Math.sin(frame * 2.7) * kick}px, ${(1 - enter) * 24 + Math.cos(frame * 3.1) * kick}px)`,
       }}
     >
       <div
@@ -50,10 +46,11 @@ export const Caption: React.FC<{
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: `${size * 0.08}px ${size * 0.24}px`,
+          columnGap: size * 0.26,
+          rowGap: size * 0.06,
           fontFamily: display,
           fontSize: size,
-          lineHeight: 1.05,
+          lineHeight: 1.08,
           textAlign: "center",
           textTransform: "uppercase",
           letterSpacing: 1,
@@ -63,47 +60,37 @@ export const Caption: React.FC<{
           const highlight = isHighlight(raw);
           const word = raw.replace(/\*/g, "");
           const local = frame - starts[i];
-          const p = spring({
-            frame: local,
-            fps,
-            config: { damping: 12, stiffness: 200, mass: 0.6 },
-          });
           const spoken = local >= 0;
-          const bar = spring({ frame: local - 3, fps, config: { damping: 18 } });
-          const active =
-            local >= 0 && (i === words.length - 1 || frame < starts[i + 1]);
-          const glow = highlight ? 0.6 + 0.4 * Math.sin(frame / 5) : 0;
-
+          const active = local >= 0 && (i === words.length - 1 || frame < starts[i + 1]);
+          const pop = active ? interpolate(local, [0, 4, 10], [0, 1, 0.6], { extrapolateRight: "clamp" }) : 0;
+          const bar = interpolate(local, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          const color = highlight ? accent : active ? "#fff4d6" : "#ffffff";
           return (
             <span
               key={i}
               style={{
                 position: "relative",
                 display: "inline-block",
-                fontSize: highlight ? "1.12em" : undefined,
-                color: highlight && spoken ? accent : "#ffffff",
-                opacity: spoken ? 0.22 + 0.78 * Math.min(1, p * 1.4) : 0.22,
-                filter: spoken ? `blur(${(1 - Math.min(1, p)) * 8}px)` : "none",
-                transform: spoken
-                  ? `translateY(${(1 - p) * -30}px) scale(${
-                      (1.35 - 0.35 * p) * (active ? 1.05 : 1)
-                    }) rotate(${(1 - p) * (i % 2 ? 4 : -4)}deg)`
-                  : "none",
-                textShadow: highlight && spoken
-                  ? `0 0 ${30 * glow}px ${accent}, 0 8px 30px rgba(0,0,0,0.6)`
-                  : "0 8px 30px rgba(0,0,0,0.6)",
+                color,
+                opacity: spoken ? 1 : 0.92,
+                transform: `translateY(${-pop * 6}px)`,
+                textShadow: [
+                  "0 6px 26px rgba(0,0,0,0.75)",
+                  highlight || active ? `0 0 ${18 + pop * 22}px ${highlight ? accent : "rgba(255,230,180,0.8)"}` : "",
+                ].filter(Boolean).join(", "),
+                ...(highlight ? { fontSize: "1.1em", lineHeight: 1 } : {}),
               }}
             >
-              {highlight && spoken ? (
+              {highlight ? (
                 <span
                   style={{
                     position: "absolute",
-                    left: -12,
-                    right: -12,
-                    top: "52%",
-                    height: "42%",
+                    left: -8,
+                    right: -8,
+                    bottom: "8%",
+                    height: "30%",
                     background: accent,
-                    opacity: 0.28,
+                    opacity: 0.3,
                     transform: `scaleX(${bar}) skewX(-12deg)`,
                     transformOrigin: "left center",
                     borderRadius: 6,
@@ -119,3 +106,4 @@ export const Caption: React.FC<{
     </AbsoluteFill>
   );
 };
+

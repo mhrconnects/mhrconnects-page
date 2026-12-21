@@ -87,29 +87,52 @@ for clip in cfg["clips"]:
     segs, caps, t_out, tag_at = [], [], 0.0, None
     for seg in clip["segs"]:
         fr, to = seg[0], seg[1]; who = seg[2] if len(seg) > 2 else None
-        ws = [x for x in W if fr <= x["s"] <= to and not x.get("skip")]
+        ws = [x for x in W if fr - 0.06 <= x["s"] <= to + 0.06 and not x.get("skip")]
         idx0, idx1 = W.index(ws[0]), W.index(ws[-1])
         prev_e = W[idx0 - 1]["e"] if idx0 else 0
         nxt_s = W[idx1 + 1]["s"] if idx1 + 1 < len(W) else ws[-1]["e"] + 0.5
         st = clip.get("startAt", {}).get(str(fr)) or quiet(max(prev_e, ws[0]["s"] - 0.35), ws[0]["s"] - 0.02)
         en = clip.get("endAt", {}).get(str(to)) or quiet(ws[-1]["e"] + 0.05, min(nxt_s, ws[-1]["e"] + 0.45))
         if segs and segs[-1][1] > st and segs[-1][0] < st: st = segs[-1][1]
-        segs.append((st, en, face_track(st, en, who) if SPEAKER else pair_x(st, en)))
+        pieces = [(st, en)]
+        mp = cfg.get("maxPause", 0)
+        if mp:
+            thr = max(0.006, float(np.percentile(rms[int(st * 100):int(en * 100)], 60)) * 0.12)
+            pieces, a, i = [], st, int(st * 100)
+            quiet_run = None
+            while i < int(en * 100):
+                q = rms[i] < thr
+                if q and quiet_run is None: quiet_run = i
+                if (not q or i == int(en * 100) - 1) and quiet_run is not None:
+                    q0, q1 = quiet_run / 100, i / 100
+                    if q1 - q0 > mp and q0 > st + 0.1 and q1 < en - 0.1:
+                        pieces.append((a, q0 + 0.12)); a = q1 - 0.12
+                    quiet_run = None
+                i += 1
+            pieces.append((a, en))
         if tag_at is None and who == "guest": tag_at = t_out + 0.4
-        for x in ws: caps.append((x["s"] - st + t_out, x["e"] - st + t_out, text(x)))
-        t_out += en - st
+        outs = []
+        for a, b in pieces:
+            segs.append((a, b, face_track(a, b, who) if SPEAKER else pair_x(a, b)))
+            outs.append(t_out); t_out += b - a
+        for x in ws:
+            k = max([j for j, (a, b) in enumerate(pieces) if a - 0.2 <= x["s"]] or [0])
+            a, b = pieces[k]
+            s0 = min(max(x["s"], a), b - 0.05)
+            caps.append((s0 - a + outs[k], max(s0 + 0.08, min(x["e"], b)) - a + outs[k], text(x), who))
     total = t_out
     # caption groups: up to 3 words, break after punctuation
     groups, g = [], []
     for c in caps:
         if not c[2]: continue
+        if g and len(c) > 3 and c[3] != g[-1][3]: groups.append(g); g = []
         g.append(c)
         if len(g) == 3 or re.search(r"[.,?!]$", c[2]): groups.append(g); g = []
     if g: groups.append(g)
     ev = []
     for i, g in enumerate(groups):
         s = g[0][0]; e = groups[i + 1][0][0] if i + 1 < len(groups) else total
-        e = min(e, g[-1][1] + 0.6)
+        e = min(e, g[-1][1] + 0.6) if i + 1 == len(groups) or len(g[-1]) < 4 or groups[i + 1][0][3] == g[-1][3] else min(e, g[-1][1] + 0.15)
         def col(wd):
             k = re.sub(r"[^\w']", "", wd.upper())
             return "{\\c&H5EE34A&}" if k in green else "{\\c&H4A4AFF&}" if k in red else "{\\c&HFFFFFF&}"
@@ -135,8 +158,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         d = en - st
         vf = f"fps=30,crop=608:1080:{x_expr(px, 608)}:0,scale=1080:1920:flags=lanczos" if SPEAKER else f"fps=30,crop={CW}:{CH}:{int(min(1920 - CW, max(0, px - CW / 2)))}:0"
         sp = os.path.join(out, f"_{clip['id']}_{i}.mkv"); parts.append(sp)
+        bl = [(max(0, b0 - st), min(d, b1 - st)) for b0, b1 in cfg.get("bleep", []) if b1 > st and b0 < en]
+        mute = "".join(f",volume=0:enable='between(t,{a:.3f},{b:.3f})'" for a, b in bl)
+        beep = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in bl) or "0"
+        af = (f"[0:a]afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015{mute}[m];"
+              f"sine=f=1000:r=48000:d={d:.3f},volume='1.6*({beep})':eval=frame[bp];[m][bp]amix=inputs=2:normalize=0:duration=first[ao]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{st:.3f}", "-i", src, "-t", f"{d:.3f}",
-                        "-vf", vf, "-af", f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015",
+                        "-filter_complex", f"[0:v]{vf}[vo];{af}", "-map", "[vo]", "-map", "[ao]",
                         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "8", "-c:a", "pcm_s16le", sp], check=True)
     n = len(parts); fc = []
     fc.append("".join(f"[{i}:v][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")

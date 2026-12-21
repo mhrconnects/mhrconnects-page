@@ -51,19 +51,23 @@ export const AppScene: React.FC<SceneProps & { highlight?: string; sfx: boolean 
   const drawer = !L.landscape && highlight === "projects";
 
   // ---- timeline
-  const click = 36;
-  const typeStart = pointAt ? 62 : 16;
-  const fileAt = file ? typeStart - 10 : -1;
-  const typeEnd = typeStart + Math.max(Math.min(prompt.length * 0.75, 75), 1);
-  const sendAt = Math.round(typeEnd + 8);
-  const replyStart = sendAt + 24;
+  // Base timeline, compressed when the scene is short so the answer always lands
+  // with at least ~40% of the scene left to read it.
+  const baseReply = (pointAt ? 62 : 16) + Math.max(Math.min(prompt.length * 0.75, 75), 1) + 32;
+  const k = prompt ? Math.min(1, (durationInFrames * 0.55) / baseReply) : 1;
+  const click = Math.round(36 * k);
+  const typeStart = Math.round((pointAt ? 62 : 16) * k);
+  const fileAt = file ? Math.max(0, typeStart - 10) : -1;
+  const typeEnd = typeStart + Math.max(Math.min(prompt.length * 0.75, 75), 1) * k;
+  const sendAt = Math.round(typeEnd + 8 * k);
+  const replyStart = sendAt + Math.round(24 * k);
   const sent = !!prompt && frame >= sendAt;
 
   const enter = pop(frame, fps, 0, 18);
   const typed = prompt.slice(0, Math.floor(interpolate(frame, [typeStart, typeEnd], [0, prompt.length], CLAMP)));
 
   // cursor path
-  const cp = interpolate(frame, [8, 34], [0, 1], { ...CLAMP, easing: EASE_OUT });
+  const cp = interpolate(frame, [Math.round(8 * k), Math.max(Math.round(34 * k), Math.round(8 * k) + 1)], [0, 1], { ...CLAMP, easing: EASE_OUT });
   const cx = target ? interpolate(cp, [0, 1], [W * 0.62, target.x + target.w / 2]) : 0;
   const cy = target ? interpolate(cp, [0, 1], [H * 0.55, target.y + target.h / 2]) : 0;
   const ripple = interpolate(frame, [click, click + 16], [0, 1], CLAMP);
@@ -250,7 +254,7 @@ export const AppScene: React.FC<SceneProps & { highlight?: string; sfx: boolean 
                 left: cx - 6,
                 top: cy - 4,
                 scale: frame >= click && frame < click + 5 ? 0.85 : 1,
-                opacity: interpolate(frame, [6, 10, typeStart - 4, typeStart], [0, 1, 1, 0], CLAMP),
+                opacity: interpolate(frame, [Math.round(6 * k), Math.round(6 * k) + 4, Math.max(typeStart - 4, Math.round(6 * k) + 5), Math.max(typeStart, Math.round(6 * k) + 6)], [0, 1, 1, 0], CLAMP),
                 filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.6))",
               }}
             >

@@ -11,3 +11,6 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// The cinematic stick-figure scenes use heavy SVG filters; rendering frames in
+// parallel can make headless Chrome capture stale tiles. One at a time is reliable.
+Config.setConcurrency(1);

@@ -2,7 +2,7 @@ import { AbsoluteFill, Composition } from "remotion";
 import { Background } from "./components/Background";
 import { SCENES, type SceneName } from "./stick/scenes";
 import { StickScene } from "./stick/StickScene";
-import { THEMES, type ShortProps } from "./types";
+import type { ShortProps } from "./types";
 
 type Props = { scene: SceneName; theme: ShortProps["theme"] };
 
@@ -10,7 +10,7 @@ type Props = { scene: SceneName; theme: ShortProps["theme"] };
 const StickLab: React.FC<Props> = ({ scene, theme }) => (
   <AbsoluteFill>
     <Background theme={theme} />
-    <StickScene scene={scene} frames={120} accent={THEMES[theme].accent} />
+    <StickScene scene={scene} frames={120} theme={theme} />
   </AbsoluteFill>
 );
 

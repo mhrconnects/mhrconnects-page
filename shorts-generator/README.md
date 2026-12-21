@@ -8,9 +8,12 @@ Turns a short JSON script into a finished **1080×1920 (9:16) YouTube Short**, w
 - **Cinematic look**: drifting glow orbs, rising bokeh particles, film grain, vignette, and a slow camera push
 - **Light-leak flashes** on every cut, with a whoosh sound, plus an impact sound on highlighted words
 - A **voice-reactive glow and audiogram** that move with the narrator
-- An **animated stick figure** acting out each line: walking, running, climbing stairs, pushing a boulder uphill,
-  lifting weights, falling and getting back up, rising from despair, and planting a flag on a summit
-  (with a glowing outline, motion trails, dust, speed lines, light rays and confetti)
+- **Cinematic stick-figure scenes** acting out each line. The hero is a backlit silhouette with a glowing rim light,
+  set in a full-screen world with parallax mountains, fog, god rays, clouds and birds, plus camera push-ins and shakes:
+  - `walk`: golden-hour hills · `run`: night city sprint · `climb`: giant steps into the clouds
+  - `push`: boulder up a windswept slope · `lift`: overhead press in front of a giant sun, with embers
+  - `fall`: storm, lightning and impact, then the clouds part as the figure gets back up
+  - `rise`: sitting in the dark until dawn breaks · `summit`: plants a flag above a sea of clouds
 - An **animated Subscribe button** at the end (springs in, cursor clicks, bell rings)
 - Optional background music (lowered automatically under the voice) and optional background footage
 
@@ -63,6 +66,9 @@ npm run dev                      # preview and tweak in Remotion Studio
                                  # (the "StickLab" composition previews one stick-figure scene)
 ```
 
+Rendering takes about 1 second per frame, so roughly 10 minutes per 20-second Short. The project renders one
+frame at a time on purpose: the heavy cinematic effects can glitch in headless Chrome when frames render in parallel.
+
 ## How it fits together
 
 - `voice.py` speaks each line, trims silence, and writes `public/voice/<name>/` plus
@@ -71,5 +77,6 @@ npm run dev                      # preview and tweak in Remotion Studio
 - `src/`: the video. `Short.tsx` arranges the scenes, and `components/` holds the background,
   captions, light leak, voice glow and subscribe button.
 - `src/stick/`: the stick figure. `skeleton.ts` has the joints, poses and walk/run cycle,
-  `scenes.tsx` has the eight scenes, and `StickScene.tsx` draws the figure, trails and props.
+  `world.tsx` has the environment layers (sky, sun, god rays, mountain ranges, city, clouds, rain, lightning, embers),
+  `scenes.tsx` has the eight scenes and their camera moves, and `StickScene.tsx` draws the lit silhouette and colour grade.
 - `make-sfx.py` synthesises the whoosh and impact sounds in `public/sfx/`, so they're royalty-free.

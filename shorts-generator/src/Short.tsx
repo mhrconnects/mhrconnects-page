@@ -101,7 +101,7 @@ export const Short: React.FC<ShortProps> = ({
               </>
             ) : scene ? (
               <>
-                <StickScene scene={scene} frames={s.frames} accent={accent} />
+                <StickScene scene={scene} frames={s.frames} theme={theme} />
                 {/* Caption sits in the upper half, above the stage */}
                 <div style={{ position: "absolute", left: 0, right: 0, top: 230, height: 620 }}>
                   <Caption text={s.text} accent={accent} frames={s.frames} voice={s.voice} size={i === 0 ? 118 : 106} />

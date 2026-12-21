@@ -76,7 +76,7 @@ frame at a time on purpose: the heavy cinematic effects can glitch in headless C
   `generated/<name>.json` (your script with the voice timings added).
 - `render-all.mjs` runs `voice.py`, then renders each `generated/*.json` with Remotion.
 - `src/`: the video. `Short.tsx` arranges the scenes, and `components/` holds the background,
-  captions, light leak, voice glow and subscribe button.
+  captions, light leak and voice glow.
 - `src/stick/`: the stick figure. `skeleton.ts` has the joints, poses and walk/run cycle,
   `world.tsx` has the environment layers (sky, sun, god rays, mountain ranges, city, clouds, rain, lightning, embers),
   `scenes.tsx` has the eight scenes and their camera moves, and `StickScene.tsx` draws the lit silhouette and colour grade.

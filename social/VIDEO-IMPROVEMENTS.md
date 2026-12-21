@@ -5,6 +5,26 @@ Re-run after every upload. Newest findings at the top.
 
 > **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
 
+## 🔥 Breakdown: the 161k-view video (college student, "tree surgeon")
+66s, one continuous wide shot of both of you, full body, outside a college.
+
+**Why it worked**
+1. **Opens straight on a question** ("What are you currently studying in college?"). No intro, no name.
+2. **Relatable, ordinary guy.** Level 1 Multiskills, "I didn't want to, I just got forced on it". Every college kid knows someone like him.
+3. **Deadpan answers are the entertainment.** "Nah." (do you want to do that?) · "Nah." (anything for the audience?) · "Wear silver, chase the gold" (he flipped the saying). People rewatch and comment on lines like these.
+4. **Comment bait without trying.** Tree surgeon ("a what?"), the silver/gold mix-up, Preston being 2.5 hours away. People correct, tag mates, and argue in the comments.
+5. **Awkward pauses were left in.** The silences before "Nah" are the joke. Trimming them would kill it.
+6. **A wide 2-shot, no switching.** You see both reactions at once (your face when he says "Nah").
+7. **Word-by-word captions with a yellow highlight**, readable on mute.
+8. **Rapid-fire questions (8 in 66s)**, so a new mini-hook comes every 5–8s.
+
+**What this changes in our rules**
+- **Personality > polish.** Pick guests and moments with a strong character (deadpan, funny, honest), not only good advice.
+- **Keep the comedic pause.** Only trim dead air when nothing is happening. A pause before a funny or blunt answer stays.
+- **Test the wide 2-shot vs speaker-follow.** The viral one is the wide shot, so A/B test it on the next guest.
+- **Rapid-fire question format.** Many short questions with short answers can beat one long story. Use it for everyday people (college, street).
+- **Everyday people work.** Not just boxers and CEOs: college students, workers, people with normal jobs.
+
 ## 🔴 Issues found (YouTube)
 
 | Video | Problem | Fix |

@@ -8,7 +8,9 @@ description: The 50 creator skills Hafizur wants MHRCONNECTS to master to "make 
 ## #1 GOAL: RETENTION (Hafizur, 21 Dec)
 Every edit decision is judged on one thing: does it keep people watching?
 - **First 2 seconds:** the opening question must be **2s or less**. Cut "And/So/You know", cut the preamble, keep only the core question. If his question is long (e.g. Conor clip 2 at 5s, clip 4 at 4s), use a shorter question from elsewhere in the interview or trim it to the last clause.
-- **Dead air:** inside answers, cut any pause over 0.5s down to about 0.25s. Keep pauses used for effect. Never cut mid-word.
+- **Dead air:** inside answers, cut any pause over 0.5s down to about 0.25s. **Keep the pause before a funny or blunt answer** ("…Nah."). The 161k video's pauses were the joke.
+- **Personality first:** deadpan, funny or honest characters and everyday people (the 161k college-student video) can beat polished advice. Rapid-fire short questions give a new mini-hook every 5–8s.
+- **Framing A/B:** the 161k video was a wide 2-shot (both people, no switching). Test it against speaker-follow. Never cut mid-word.
 - **Length:** aim for 20–30s. Under 20 is fine if it's complete. Cut lists ("the people, the venues, the opponents") to the best 1–2 items.
 - **Middle:** a number, twist or second question around 40–60% of the way through.
 - **No stray words:** a clip never starts with a leftover word (So / And / Oh yeah / you know) and never cuts off the last word. `cut-raw-clips.py` re-transcribes each cut start and runs each end until the voice stops. Still play the first and last 2s before sending.

@@ -101,3 +101,9 @@ Shares are the top signal after watch time, so end clips on a line people want t
 - [ ] Caption: number/quote → question → 4–5 tags; guest @ tagged (real handle only)
 - [ ] Not a repeat of a moment already posted on that account
 - [ ] Spaced at least 4h from the last post
+
+## Lucas footage already used (22 Dec)
+- TikTok main: Lucas source 0:00–2:15 posted by Hafizur. Instagram: trial reels (warm-up, weight cut, gym/school, come back stronger).
+- Still new for TikTok main: lucas-04 gym over school (2:28–3:26), lucas-08 come back stronger (3:28–4:17). Nothing else.
+- MHR Daily: no Lucas 0:00–2:15 footage (same-footage rule).
+- IG trial results (~11h): warm-up 1,926 · weight cut 1,631 · gym/school 1,275 · come back stronger 357. Practical how-to questions win; generic ones (5 years, biggest lesson) flop.

@@ -3,7 +3,7 @@
 Before scheduling a row: list_posts on the channel (sent + scheduled) and skip it if that clip or title is already there. No duplicates.
 Rules: 1 YouTube post per day (Buffer free plan), max 10 scheduled at once. 12:00 UK.
 All: type short (EP = regularVideo), categoryId 17, madeForKids false, public, schedulingType automatic, customScheduled.
-When a post is scheduled, change its status to `scheduled <buffer post id>`.
+**Only schedule rows whose status is `approved` (Hafizur says yes). Rows marked `pending` need his yes first: send him the title + clip and ask.** When a post is scheduled, change its status to `scheduled <buffer post id>`.
 `<EP7 URL>` / `<EP8 URL>` / `<EP9 URL>`: take the live YouTube link from the episode's Buffer post (get_post). If not live yet, write "Full episode: Ringside Real Talk EP N with <Name>".
 
 | Date | Asset | Title | Text | Status |

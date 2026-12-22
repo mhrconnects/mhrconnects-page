@@ -1,5 +1,6 @@
 # YouTube queue (Buffer, channel "MHR" 6b2aa84701be4a856cb49a32, org 6b28040901406055fd3351fb)
 
+Before scheduling a row: list_posts on the channel (sent + scheduled) and skip it if that clip or title is already there. No duplicates.
 Rules: 1 YouTube post per day (Buffer free plan), max 10 scheduled at once. 12:00 UK.
 All: type short (EP = regularVideo), categoryId 17, madeForKids false, public, schedulingType automatic, customScheduled.
 When a post is scheduled, change its status to `scheduled <buffer post id>`.

@@ -4,6 +4,46 @@ Append a new week at the top. Never delete old weeks.
 
 ---
 
+## 22 Dec 2026 (data: Buffer metrics, Instagram + YouTube, last 4 weeks)
+
+**Instagram:** 52 posts, 137k views, 105k reach, 492 shares, avg watch **9.5s**.
+**YouTube:** 46 posts, 30.6k views. Shorts ≈ **1,000 views each**. Long-form gets **22–38 views**.
+
+### Instagram, per reel
+| Reel | Len | Views | Avg watch | Shares |
+|---|--:|--:|--:|--:|
+| "From going to jail to changing his life" | 66s | **3,437** | **13.8s** | **20** |
+| Lucas: won't cut weight like UFC | 25s | 1,930 | **14.8s** | 0 |
+| Lucas: warm-up | 23s | 1,869 | 9.8s | 0 |
+| Lucas: gym or school | 36s | 1,849 | 12.8s | 0 |
+| Dani: "way more chill" | 23s | 1,776 | 9.2s | 0 |
+| "Never too late to start" | 17s | 1,692 | 7.9s | 6 |
+| Dani: still thinks about quitting | 14s | 1,402 | 7.1s | 0 |
+| Lucas: "come back stronger" | 14s | 591 | 6.8s | 0 |
+| Dani: nearly pulled out, won belt | 14s | **241** | 5.0s | 0 |
+| Montage "life advice from strangers" | 23s | **133** | **1.3s** | 0 |
+
+### YouTube Shorts
+Sharky 60 businesses 1,020 · Conor better father 1,189 · Conor underdog 1,126 · faith "Allah would save you" 1,089 (**30 likes, 4 comments, best engagement**) · Sharky deen 992 · AP at 33: 283.
+Long-form: EP 6 Conor 38 views, Sharky 22. **Shorts aren't sending people to the full episode.**
+
+### What it means
+1. **Life-change stories get shared.** Jail → changed life is the only reel with real shares (20) and the longest watch. Tips (warm-up, weight cut) get views and likes but 0 shares.
+2. **People watch ~8–15s.** Whatever matters has to land by second 8. Clips of 14s that open on a question lose people faster than 25s clips that open on a strong line.
+3. **Dumping posts kills the last ones.** Dani's 3 reels went out 2 minutes apart: 1,776 → 1,402 → 241. Space reels **at least 2–3 hours apart**.
+4. **Montages without one face and one hook die** (1.3s average watch).
+5. **Faith/values lines get comments** on YouTube. Keep them when the guest says them naturally.
+6. **Long-form gets almost no clicks from Shorts.** It needs the Related video link set on every Short in YouTube Studio (Buffer can't set it) and a pinned comment.
+
+### Changes I'm applying from now
+- Cut every clip so the key line lands **by 0:08**. Aim for 15–30s.
+- Caption opener = the change ("From X to Y", "Nearly quit → won the belt"), then "Send this to someone who…" on story clips.
+- Instagram: **one reel every 2–3 hours, max 3 a day**. No more 7-at-once.
+- Every YouTube Short: Related video = the episode (Hafizur sets in Studio until I can).
+- Priority when picking clips: life-change story > bold number > single tip.
+
+---
+
 ## Week of 14 Dec 2026 (data: 1–13 Dec, pulled from TikTok + YouTube via AIsa)
 
 **Followers:** TikTok 893 · YouTube 75 · Instagram 173 (Instagram not readable: needs reconnecting in AIsa)

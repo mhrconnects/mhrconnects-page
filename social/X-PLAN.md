@@ -49,4 +49,4 @@ When the queue runs low: cut new X clips from Sharky (64 businesses, 60 failed),
 Name: **MHRCONNECTS 🎤**
 Bio: **18. Interviewing fighters, founders and real people in Manchester. One real lesson per clip. New interview every week 🥊**
 Location: **Manchester, UK**
-Pin: the Zakir "pro + eight figures" post once it's out.
+Pin: the Zakir "pro + eight figures" post (live 22 Dec 8pm): https://x.com/mhrconnects/status/2135465456651710712. Hafizur likes this one most.

@@ -86,6 +86,7 @@ def build_tracks():
     first = next((r for r in T if r[1] is not None), (0, 760, 1300))
     return [(t, a if a is not None else first[1], b if b is not None else first[2]) for t, a, b in T]
 TRACK = build_tracks()
+if cfg.get("swapSides"): TRACK = [(t, b, a_) for t, a_, b in TRACK]
 
 def face_track(t0, t1, who):
     k = 1 if who == "guest" else 2

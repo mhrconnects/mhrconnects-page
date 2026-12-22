@@ -4,6 +4,40 @@ Append a new week at the top. Never delete old weeks.
 
 ---
 
+## 22 Dec 2026: TikTok check (last 25 posts, 9–22 Dec, likes/shares/comments only: views cost $0.69 and the AIsa balance is $0)
+
+**The problem: likes fell from ~100–676 (9–12 Dec) to 11–58 (14–22 Dec).**
+
+| Post | Likes | Shares | Caption style |
+|---|--:|--:|---|
+| Sharky "live, breathe, eat and sleep your business" (11 Dec) | **676** | **63** | quote + who he is + "drop a follow" |
+| AP "Started boxing at 33. 16 fights later" (9 Dec) | 154 | 16 | number + quote + question |
+| Zakir "What made him get into boxing" (16 Dec) | 103 | 2 | tags guest |
+| Hassam "couldn't wait to say this" (10 Dec) | 97 | 37 | curiosity |
+| Zakir 5 years + younger self + audience (16 Dec) | 80 | 18 | tags guest |
+| "Did you ever feel like quitting boxing" (15 Dec) | 32 | 1 | plain question |
+| "When did you first ever think about the business" (19 Dec) | 20 | 0 | plain question, 1 hashtag |
+| "So where does dec see boxing in the long term" (20 Dec) | 14 | 0 | plain question, typo |
+| Lucas "Gym or school?" (22 Dec) | 11 | 0 | posted <2h after Instagram trial |
+
+### What's wrong
+1. **Captions went back to plain questions.** Every top post opens with a quote, a number or a claim. Since 14 Dec most open with the interviewer's question ("Did you ever…", "Where does…", "What's one advice…"). Those are all at 14–34 likes.
+2. **"Drop a follow" vanished after 12 Dec.** The 3 Sharky posts that had it did 47–676.
+3. **Hashtag is still `#mhrconnect` (no s)** on almost every post, plus `#publicspeaking` and `#streetinterview`, which don't describe a ringside boxing clip.
+4. **Typos and lowercase names:** "dec", "finhed", "Your never to late", "Connor". These look rushed.
+5. **The video likely opens on the question too.** The caption usually mirrors the first line, so these clips probably start with "Did you ever…" instead of the answer. That kills the first 2 seconds.
+6. **Long chunks:** several posts cover 2–3 questions (Zakir "5 years and advice to his younger self and the audience", Lucas 0:00–2:15). One moment per clip does better.
+
+### Fix (for every TikTok from now)
+- **Open the video on the guest's strongest line**, never on the question. The question comes after, if at all.
+- **Caption = the line or the number first**, then who they are, then a question. E.g. "64 businesses, 60 failed. Now he sells out every show."
+- **End with "Drop a follow for more real people, real talk."**
+- Hashtags: `#mhrconnects` (with s) + `#boxing` + 2–3 that fit the topic. Drop `#publicspeaking`.
+- One moment per clip, 15–40s. Spell names right and capitalise them.
+- To get views/watch time: paste a TikTok Studio screenshot, or top up AIsa ($0.69 per pull).
+
+---
+
 ## 22 Dec 2026 (data: Buffer metrics, Instagram + YouTube, last 4 weeks)
 
 **Instagram:** 52 posts, 137k views, 105k reach, 492 shares, avg watch **9.5s**.

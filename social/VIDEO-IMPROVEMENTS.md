@@ -1,6 +1,6 @@
 # Video improvements: running audit
 
-Updated: 21 Dec 2026, 21:13. Source: AIsa live post lists (last 25 YouTube, all TikTok @mhrconnects).
+Updated: 22 Dec 2026, 21:15. Source: AIsa live post list (last 25 YouTube). TikTok skipped: on hold per Hafizur (22 Dec).
 Re-run after every upload. Newest findings at the top.
 
 > **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
@@ -13,6 +13,22 @@ Re-run after every upload. Newest findings at the top.
 - x6-xbbcUePw: proper title + #shorts description
 - Set to private: n9WmkW5Tj-M (repeat of u1PDhljRmNY) + 4 junk "copy" uploads
 - Still open: AP-era Shorts (13–16 Dec) say "playlist" with no link. They need the AP episode link (not in the last 25 uploads). TikTok captions (#mhrconnect typo, spelling) can't be edited through AIsa; fix them in the TikTok app.
+
+## 🗓️ Daily audit: 22 Dec, 21:15 (new since the last audit)
+
+**New uploads (YouTube)**
+| Post | Problem | Fix |
+|---|---|---|
+| rNGbOna9V3I (15:00) Conor 10→60 fights | Title, link, #shorts are fine. | none |
+| izajtb9bBa0 + HGY56bLDce0 (18:00) Conor | Fine on their own, but **both went out in the same minute as the Dani Short**, scheduled straight in YouTube Studio, not by Buffer. | Hafizur: clear Studio → Content → Scheduled. From 23 Dec, Buffer posts one a day at 12pm. |
+| yT_LtGXfeiA (18:01) Dani "nearly pulled out" | 0 views/likes after 3h, buried under the 3 Conor Shorts. The description says "Full episode: Ringside Real Talk EP 7" **with no link yet**. | The link is added automatically when EP 7 goes live (23 Dec scheduled task). Don't delete or re-upload it. |
+
+**What's working (likes · comments)**
+- izajtb9bBa0 "Never held a glove": **6 · 1**, the best Conor Short. "Start from zero" stories beat record/stat stories.
+- "All Success Comes From Allah" is still the top Short (30 · 4). Faith/values lines are the strongest on YouTube.
+- Long-form (Conor EP 6, Sharky) is still on 1 like each. The Shorts' full-episode links aren't pulling people through yet, so set **Related video** in Studio on every Short.
+
+**Platform news:** nothing new this week. The originality push (repeated footage loses reach) and the freshness bias (steady uploads beat batches) still apply ([MediaPost](https://www.mediapost.com/publications/article/418466/), [Tubefilter](https://www.tubefilter.com/2025/12/05/youtube-shorts-algorithm-change-new-uploads/)).
 
 ## 🗓️ Daily audit: 21 Dec, 21:13 (new since the last audit)
 

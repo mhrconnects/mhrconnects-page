@@ -175,6 +175,7 @@ for clip in cfg["clips"]:
         line = " ".join(col(x[2]) + re.sub(r"[.,]$", "", x[2].upper()) for x in g)
         ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{line}")
     ev.append(f"Dialogue: 1,{ass_time(tag_at or 3.0)},{ass_time((tag_at or 3.0) + 3.5)},Tag,,0,0,0,,{{\\fad(150,150)}}{cfg['nameTag']}")
+    if cfg.get("endCard"): ev.append(f"Dialogue: 2,{ass_time(max(0, total - 2.8))},{ass_time(total)},End,,0,0,0,,{{\\fad(120,0)}}{cfg['endCard']}")
     ass = os.path.join(out, clip["id"] + ".ass")
     open(ass, "w").write(f"""[Script Info]
 ScriptType: v4.00+
@@ -184,6 +185,7 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,{CAP_V},1
+Style: End,Inter Display Black,62,&H00000000,&H00000000,&H003CC9FF,&H003CC9FF,-1,0,0,0,100,100,1,0,3,18,0,8,90,90,300,1
 Style: Tag,Inter Display Bold,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3,1,8,90,90,{TAG_V},1
 
 [Events]

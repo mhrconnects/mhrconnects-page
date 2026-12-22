@@ -1,0 +1,13 @@
+{"layout":"speaker","maxPause":0.6,"nameTag":"Zakir Khan · Boxer & founder, Movement","endCard":"DROP A FOLLOW 🔔",
+ "green":["GOOD","PRO","DISCIPLINED","DEDICATED","STRONG","CONFIDENCE","AFFORDABLE","PROFIT","PROFITS","EIGHT","1,000","STORES","SMALL","STEPS","RIGHT","CATCHY"],
+ "red":["HARD","QUITTING","BREAK","WRONG","EXPENSIVE","DRAINING","ONE"],
+ "fixes":{"51.48":"Big","51.8":"Hitters","52.0":"Promotions,","78.64":"an","78.82":"eight-figure","313.14":"1,000","313.28":"","222.32":"up,","222.5":""},
+ "clips":[
+  {"id":"zakir-01-boxing-while-working","segs":[[19.22,21.14,"host"],[22.08,36.6,"guest"]]},
+  {"id":"zakir-02-almost-quit-then-used-it-for-his-brand","segs":[[37.0,39.32,"host"],[39.58,44.7,"guest"],[46.62,58.62,"guest"]]},
+  {"id":"zakir-03-discipline-pick-your-crowd","segs":[[104.38,106.78,"host"],[107.54,108.86,"host"],[110.78,131.66,"guest"]]},
+  {"id":"zakir-04-won-with-one-spar","segs":[[144.08,146.94,"host"],[147.16,159.42,"guest"]]},
+  {"id":"zakir-05-named-his-brand-with-ai","segs":[[211.2,217.86,"host"],[218.44,239.42,"guest"]]},
+  {"id":"zakir-06-pricing-and-profit","segs":[[256.74,259.68,"host"],[259.76,269.0,"guest"],[269.36,275.88,"host"],[275.98,287.04,"guest"]]},
+  {"id":"zakir-07-pro-boxer-eight-figures","segs":[[58.86,61.36,"host"],[61.66,81.44,"guest"],[307.14,309.38,"host"],[309.68,313.84,"guest"]]}
+ ]}

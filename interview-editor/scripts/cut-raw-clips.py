@@ -186,7 +186,7 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,{CAP_V},1
-Style: End,Inter Display Black,62,&H00000000,&H00000000,&H003CC9FF,&H003CC9FF,-1,0,0,0,100,100,1,0,3,18,0,8,90,90,300,1
+Style: End,Inter Display Black,62,&H00000000,&H00000000,&H003CC9FF,&H003CC9FF,-1,0,0,0,100,100,1,0,3,18,0,8,90,90,{CAP_V - 135},1
 Style: Tag,Inter Display Bold,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,3,1,8,90,90,{TAG_V},1
 
 [Events]

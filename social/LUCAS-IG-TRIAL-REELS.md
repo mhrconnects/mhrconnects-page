@@ -13,3 +13,10 @@ Captions: see chat 21 Dec. No "YouTube", no "link in bio".
 - Tue 22 18:00 weight cut (6b29c3e1b3b57be55d06a85c)
 - Wed 23 12:00 gym over school (6b29c3e3b3fbd43a639e495c)
 - Wed 23 18:00 come back stronger (6b29c3e58ce2727aa10a2ca7)
+
+## Posted now (22 Dec, 02:14), Hafizur's call. All sent as trial reels (manual share)
+- Warm-up: https://www.instagram.com/reel/DhO9B4AIOqQ/
+- Weight cut: https://www.instagram.com/reel/DhO9BwFhs-Z/
+- Gym over school: https://www.instagram.com/reel/DhO9COqKCWn/
+- Come back stronger: https://www.instagram.com/reel/DhO9CbJhNP4/
+Check at 72h (Fri 25, ~2am): share the winner to followers.

@@ -84,6 +84,7 @@ Buffer free plan = **1 YouTube post per day**, so it's one a day. All public, Sp
 | Tue 29 12pm | Short: lucas-02 learn from losses | 6b2aa90fd98eb5b0fea0c2c1 |
 | Wed 30 12pm | Short: dani-05 sacrifice is pain | 6b2aa942a43febbcaf8097f7 |
 | Thu 31 12pm | Short: lucas-05 warm-up | 6b2aa9135f2e5db461a6cb73 |
+| Fri 1 Jan 12pm | Short: dani-04 ups & downs | 6b2abd33ebb2a1830b5e1829 |
 
 Still to do: after EP 7/EP 8 go live, add them to the "Ringside Real Talk" playlist (AIsa, PLWhAYksCWOMc) and set the thumbnails; edit Shorts descriptions to add the real links. Hafizur sets Related video on each Short.
-Not yet scheduled (limit 10): dani-04 ups & downs, lucas-04 gym over school, lucas-03 gym every day, lucas-07 biggest lesson.
+Not yet scheduled (limit 10): lucas-04 gym over school, lucas-03 gym every day, lucas-07 biggest lesson.

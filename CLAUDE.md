@@ -108,7 +108,7 @@ Cuts must sound like a real conversation: never cut mid-word (check the audio at
 ## Marketing team (`.claude/agents/`)
 clip-producer, caption-writer, thumbnail-designer, growth-strategist, guest-booker, brand-checker, publisher.
 AIsa Social connects TikTok/YouTube/Instagram @mhrconnects (MHR Daily not connected). Never publish without Hafizur's yes for that specific post.
-**Update (Hafizur, 22 Dec): "Just do it on your own, don't need to ask every time."** Claude may schedule/publish finished, brand-checked posts (YouTube via Buffer, Instagram trial reels) without asking per post. Still never post anything that breaks the hard rules, and still tell him what went out.
+**Update (Hafizur, 22 Dec): "Just do it on your own, don't need to ask every time."** Claude may schedule/publish finished, brand-checked posts (YouTube via Buffer, Instagram trial reels) without asking per post. Still never post anything that breaks the hard rules, and still tell him what went out. Only ask first for big things (deleting posts, spending money, new accounts, anything off-brand or risky).
 Guide: `social/MARKETING-TEAM.md`. When Hafizur says "get the team on it", run them in that order:
 clip-producer pitch → he picks → cut sheets → caption-writer + thumbnail-designer → brand-checker → growth-strategist → publisher (with his yes) → guest-booker share kit.
 Always run brand-checker before calling anything ready to post.

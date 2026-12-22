@@ -38,7 +38,7 @@ Long-form: EP 6 Conor 38 views, Sharky 22. **Shorts aren't sending people to the
 ### Changes I'm applying from now
 - Cut every clip so the key line lands **by 0:08**. Aim for 15–30s.
 - Caption opener = the change ("From X to Y", "Nearly quit → won the belt"), then "Send this to someone who…" on story clips.
-- Instagram: **one reel every 2–3 hours, max 3 a day**. No more 7-at-once.
+- Instagram: **normal reels** one every 2–3 hours, max 3 a day. **Trial reels can go out together**: Lucas's 4 trials went out at the same minute and 3 of them got ~1.9k each. The Dani drop-off was normal reels.
 - Every YouTube Short: Related video = the episode (Hafizur sets in Studio until I can).
 - Priority when picking clips: life-change story > bold number > single tip.
 

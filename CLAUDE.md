@@ -117,7 +117,7 @@ Always run brand-checker before calling anything ready to post.
 `.claude/skills/grow-big/SKILL.md`: content strategy, scriptwriting, camera presence, editing, storytelling.
 Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
 Posting rhythm: 2 a day, 12pm + 6pm UK.
-**Learn every time:** before cutting or captioning a new batch, pull Buffer metrics (get_post includeMetrics / get_aggregated_post_metrics) for the last batch, add the findings to `social/WHAT-WORKS.md` (newest on top), and apply its "Changes I'm applying" list. Instagram: space reels 2–3h apart, max 3 a day.
+**Learn every time:** before cutting or captioning a new batch, pull Buffer metrics (get_post includeMetrics / get_aggregated_post_metrics) for the last batch, add the findings to `social/WHAT-WORKS.md` (newest on top), and apply its "Changes I'm applying" list. Instagram: normal reels 2–3h apart, max 3 a day. Trial reels can go out together (Lucas's 4 posted at once all did ~1.9k).
 Every video gets audited after upload: `social/VIDEO-IMPROVEMENTS.md` (title, description link, hashtags, spelling, spacing, repeats). Keep it updated.
 
 Episode numbering (Hafizur, 21 Dec): Conor = Ringside Real Talk EP 6. Sharky (Big Hitters) is a standalone video, not an episode. The next long interview = EP 7.

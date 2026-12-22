@@ -66,3 +66,24 @@ Real people, real talk.
 
 Shorts copy (title + description) is in the chat message of 21 Dec. Swap [EP7 LINK] → EP 8 link on Lucas Shorts.
 Don't upload the 1-minute rapid-fire cuts on YouTube (they repeat these Shorts).
+
+---
+
+## Scheduled in Buffer (22 Dec), channel "MHR"
+Buffer free plan = **1 YouTube post per day**, so it's one a day. All public, Sports, not made for kids.
+
+| When (UK) | Video | Buffer post ID |
+|---|---|---|
+| Tue 22 6pm | Short: dani-02 nearly pulled out | 6b2aa8fe9df8fab15520de14 |
+| Wed 23 12pm | **EP 7 Dani Bobo** | 6b2aa9009df8fab15520e057 |
+| Thu 24 12pm | **EP 8 Lucas** | 6b2aa93b5f2e5db461a6e6c1 |
+| Fri 25 12pm | Short: lucas-01 Fight Friday / GCSEs | 6b2aa9048b405fb432ea108f |
+| Sat 26 12pm | Short: dani-03 boxing won't make you violent | 6b2aa93d8b405fb432ea2eb3 |
+| Sun 27 12pm | Short: lucas-06 weight cut | 6b2aa90a9df8fab15520e2dc |
+| Mon 28 12pm | Short: dani-01 wanted to quit | 6b2aa9409df8fab15520fdab |
+| Tue 29 12pm | Short: lucas-02 learn from losses | 6b2aa90fd98eb5b0fea0c2c1 |
+| Wed 30 12pm | Short: dani-05 sacrifice is pain | 6b2aa942a43febbcaf8097f7 |
+| Thu 31 12pm | Short: lucas-05 warm-up | 6b2aa9135f2e5db461a6cb73 |
+
+Still to do: after EP 7/EP 8 go live, add them to the "Ringside Real Talk" playlist (AIsa, PLWhAYksCWOMc) and set the thumbnails; edit Shorts descriptions to add the real links. Hafizur sets Related video on each Short.
+Not yet scheduled (limit 10): dani-04 ups & downs, lucas-04 gym over school, lucas-03 gym every day, lucas-07 biggest lesson.

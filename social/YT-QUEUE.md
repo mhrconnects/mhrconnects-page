@@ -1,3 +1,5 @@
+> **RETIRED 22 Dec:** Hafizur uploads YouTube manually. Use `social/YT-UPLOAD-PACK.md`. Don't schedule anything from this file.
+
 # YouTube queue (Buffer, channel "MHR" 6b2aa84701be4a856cb49a32, org 6b28040901406055fd3351fb)
 
 Before scheduling a row: list_posts on the channel (sent + scheduled) and skip it if that clip or title is already there. No duplicates.

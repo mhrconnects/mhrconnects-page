@@ -1,0 +1,367 @@
+# YouTube upload pack: 20 videos, you upload by hand
+
+Hafizur uploads these himself in YouTube Studio. Buffer is OFF for YouTube (the 10 old Buffer posts are drafts, not deleted).
+
+**How:** upload each one in Studio, set **Schedule** for its date at **12:00pm**. One a day, nothing else on YouTube that day.
+**Every video:** Not made for kids · Category: Sports · add to the **Ringside Real Talk** playlist.
+**Episodes:** upload the thumbnail. **Shorts:** set **Related video** = that episode, and replace `[paste EP N link]` with the episode's link (Studio shows it the moment you schedule the episode).
+Files are in `interview-editor/exports/`. Thumbnails in `social/thumbnails/`.
+
+## 1. Wed 23 Dec, 12pm · EP 7
+**File:** `ep7-dani-bobo-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep7-dani-bobo.jpg`
+
+**Title**
+```
+Injured, Still Won the Belt | Dani Bobo | Ringside Real Talk EP 7
+```
+**Description**
+```
+Two weeks before his King of the Ring fight, Dani Bobo was going to pull out with his bicep and shoulder hurting. He fought anyway and walked out with the belt. Straight after the fight: sacrifice, wanting to quit, and the advice he'd give his younger self.
+
+Real people, real talk.
+
+0:00 Dani Bobo, King of the Ring champ
+0:32 Boxing makes you calmer
+0:51 Advice for new boxers
+1:03 Nearly pulled out injured
+1:21 Wanting to quit
+1:38 Younger self
+2:03 Five years from now
+
+Subscribe for the next Ringside Real Talk.
+
+#RingsideRealTalk #boxing #kingofthering #manchester #mhrconnects
+```
+
+## 2. Thu 24 Dec, 12pm · EP 8
+**File:** `ep8-lucas-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep8-lucas.jpg`
+
+**Title**
+```
+16, Fight on Friday, GCSEs on Monday | Lucas | Ringside Real Talk EP 8
+```
+**Description**
+```
+Lucas is 16. He had a fight on a Friday and his GCSEs on the Monday. How he got into boxing from one phone call, why you learn more from losses, how he warms up, how he'd cut 5kg, and what his teachers and parents think.
+
+Real people, real talk.
+
+0:00 Lucas, 16
+0:19 Fight Friday, GCSEs Monday
+0:34 Record + biggest lesson
+0:56 Learning from losses
+1:17 How to warm up for a fight
+1:45 How to cut weight
+2:26 Gym over school
+3:04 Teachers vs parents
+3:27 Five years + Misfits
+4:11 Message to the audience
+
+Subscribe for the next Ringside Real Talk.
+
+#RingsideRealTalk #boxing #youngboxer #manchester #mhrconnects
+```
+
+## 3. Fri 25 Dec, 12pm · Short
+**File:** `lucas-01-fight-friday-gcses-monday.mp4`
+
+**Title**
+```
+Fight on Friday, GCSEs on Monday 😭 #shorts
+```
+**Description**
+```
+16 years old, in fight camp during his GCSEs. How would you balance it? 👇
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #gcses #mhrconnects
+```
+
+## 4. Sat 26 Dec, 12pm · Short
+**File:** `dani-03-boxing-wont-make-you-violent.mp4`
+
+**Title**
+```
+Boxing Doesn't Make You Violent. It Does the Opposite #shorts
+```
+**Description**
+```
+"You actually become way more chill." King of the Ring champ Dani Bobo on what boxing really does to you.
+
+Full episode: [paste EP 7 link]
+
+#shorts #boxing #confidence #mhrconnects
+```
+
+## 5. Sun 27 Dec, 12pm · Short
+**File:** `lucas-06-dont-cut-weight-last-minute.mp4`
+
+**Title**
+```
+Why This 16-Year-Old Won't Cut Weight Like UFC Fighters #shorts
+```
+**Description**
+```
+"Mentally you're drained." Lucas on cutting 5kg slowly instead of the day before.
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #weightcut #mhrconnects
+```
+
+## 6. Mon 28 Dec, 12pm · Short
+**File:** `dani-01-wanted-to-quit.mp4`
+
+**Title**
+```
+"Should I Quit This?" What Kept the Champ Going #shorts
+```
+**Description**
+```
+Even to this day he thinks about quitting. What made him stay? "Heart. Just heart."
+
+Full episode: [paste EP 7 link]
+
+#shorts #boxing #nevergiveup #mhrconnects
+```
+
+## 7. Tue 29 Dec, 12pm · Short
+**File:** `lucas-02-learn-more-from-losses.mp4`
+
+**Title**
+```
+You Learn More From Losses Than Wins 🥊 #shorts
+```
+**Description**
+```
+"When you lose, you look into everything." A 16-year-old boxer on why losing makes you better.
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #mindset #mhrconnects
+```
+
+## 8. Wed 30 Dec, 12pm · Short
+**File:** `dani-05-sacrifice-is-pain.mp4`
+
+**Title**
+```
+"Sacrifice Is Just Pain" (King of the Ring Champ) #shorts
+```
+**Description**
+```
+"You've got to be able to enjoy pain." Dani Bobo minutes after winning the belt.
+
+Full episode: [paste EP 7 link]
+
+#shorts #boxing #sacrifice #mhrconnects
+```
+
+## 9. Thu 31 Dec, 12pm · Short
+**File:** `lucas-05-warm-up-before-a-fight.mp4`
+
+**Title**
+```
+How a Boxer Warms Up Before a Fight #shorts
+```
+**Description**
+```
+Stretch, skip, shadow box, light pads. "You don't want to tire yourself out before a fight."
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #boxingtraining #mhrconnects
+```
+
+## 10. Fri 1 Jan, 12pm · Short
+**File:** `dani-04-take-the-ups-like-the-downs.mp4`
+
+**Title**
+```
+Advice to His Younger Self: Take the Downs Like the Ups #shorts
+```
+**Description**
+```
+"Take the ups the same way you take the downs." And in 5 years? "Hopefully alive." 😂
+
+Full episode: [paste EP 7 link]
+
+#shorts #boxing #advice #mhrconnects
+```
+
+## 11. Sat 2 Jan, 12pm · Short
+**File:** `lucas-04-gym-over-school.mp4`
+
+**Title**
+```
+Gym or School? His Teachers vs His Parents #shorts
+```
+**Description**
+```
+"I would've rather been in the gym than going to school." What would your parents say? 👇
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #school #mhrconnects
+```
+
+## 12. Sun 3 Jan, 12pm · Short
+**File:** `lucas-03-16-gym-every-day.mp4`
+
+**Title**
+```
+16 and in the Gym Every Day Since One Phone Call #shorts
+```
+**Description**
+```
+"Do you want to fight this guy?" One call, and he's been in the gym every day since.
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #motivation #mhrconnects
+```
+
+## 13. Mon 4 Jan, 12pm · Short
+**File:** `lucas-07-biggest-lesson.mp4`
+
+**Title**
+```
+What Boxing Really Teaches You #shorts
+```
+**Description**
+```
+"It teaches you more than just boxing." Humble, respectful, calmer. It changes your whole life.
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #lifelessons #mhrconnects
+```
+
+## 14. Tue 5 Jan, 12pm · EP 9
+**File:** `ep9-zakir-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep9-zakir.jpg`
+
+**Title**
+```
+23, Boxer and Building an 8-Figure Brand | Zakir Khan | Ringside Real Talk EP 9
+```
+**Description**
+```
+Zakir Khan is 23. He boxes on Big Hitters Promotions and runs his own supplement brand, Movement. Straight after his fight: juggling boxing with work, nearly quitting, winning off one spar, naming his brand with AI, how he priced his product, and his plan for eight figures and 1,000 stores.
+
+Real people, real talk.
+
+0:00 Zakir Khan, boxer + business owner
+0:23 Boxing while working
+0:41 Nearly quitting boxing
+1:03 Going pro in 5 years
+1:28 Advice to his younger self
+1:48 How to get disciplined
+2:16 Advice for new boxers
+2:28 Won with one spar
+2:45 Movement Supplements
+3:13 Starting the business
+3:35 Naming the brand with AI
+4:16 Pricing + profit
+4:47 Eight figures + 1,000 stores
+
+Subscribe for the next Ringside Real Talk.
+
+#RingsideRealTalk #boxing #entrepreneur #manchester #mhrconnects
+```
+
+## 15. Wed 6 Jan, 12pm · Short
+**File:** `zakir-yt-07-pro-boxer-eight-figures.mp4`
+
+**Title**
+```
+Pro Boxer AND an 8-Figure Business? #shorts
+```
+**Description**
+```
+"In five years, inshallah, I do want to go pro." Then eight figures and 1,000 stores.
+
+Full episode: [paste EP 9 link]
+
+#shorts #boxing #goals #mhrconnects
+```
+
+## 16. Thu 7 Jan, 12pm · Short
+**File:** `zakir-yt-05-named-his-brand-with-ai.mp4`
+
+**Title**
+```
+He Used AI to Name His Brand 🤖 #shorts
+```
+**Description**
+```
+"I had to think about a good name, a catchy name that I could promote." Would you use AI? 👇
+
+Full episode: [paste EP 9 link]
+
+#shorts #business #entrepreneur #mhrconnects
+```
+
+## 17. Fri 8 Jan, 12pm · Short
+**File:** `zakir-yt-06-pricing-and-profit.mp4`
+
+**Title**
+```
+How a 23-Year-Old Priced His Own Product 💰 #shorts
+```
+**Description**
+```
+"I had to get something that was affordable, and I had to, like, do my research."
+
+Full episode: [paste EP 9 link]
+
+#shorts #business #smallbusiness #mhrconnects
+```
+
+## 18. Sat 9 Jan, 12pm · Short
+**File:** `zakir-yt-03-discipline-pick-your-crowd.mp4`
+
+**Title**
+```
+No Discipline? Change Your Crowd #shorts
+```
+**Description**
+```
+"Choose your crowd correctly, and small steps. Try achieving something every day."
+
+Full episode: [paste EP 9 link]
+
+#shorts #discipline #mindset #mhrconnects
+```
+
+## 19. Sun 10 Jan, 12pm · Short
+**File:** `zakir-yt-04-won-with-one-spar.mp4`
+
+**Title**
+```
+One Spar All Camp… Still Won #shorts
+```
+**Description**
+```
+"That's about the confidence you have in yourself. And then that showed."
+
+Full episode: [paste EP 9 link]
+
+#shorts #boxing #confidence #mhrconnects
+```
+
+## 20. Mon 11 Jan, 12pm · Short
+**File:** `lucas-08-come-back-stronger.mp4`
+
+**Title**
+```
+16-Year-Old's Advice: If You Lose, Come Back Stronger #shorts
+```
+**Description**
+```
+"If you do lose, come back stronger." A 16-year-old boxer's message to anyone starting out.
+
+Full episode: [paste EP 8 link]
+
+#shorts #boxing #nevergiveup #mhrconnects
+```

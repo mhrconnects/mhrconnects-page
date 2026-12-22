@@ -119,6 +119,7 @@ Check every pitch, clip and caption against it, and run its clip check before ca
 Posting rhythm: 2 a day, 12pm + 6pm UK.
 **WHO DECIDES WHAT (Hafizur, 22 Dec, latest, overrides earlier):**
 - **X: Claude runs it fully, no permission needed.** "You manage the X account fully without my permission. Just try to get me more followers and views." Post, edit, reschedule, write, test.
+- **YouTube: Hafizur uploads MANUALLY himself (22 Dec).** Don't post or schedule YouTube through Buffer at all. Claude makes the files, titles, descriptions, thumbnails and dates, all in `social/YT-UPLOAD-PACK.md`. The old Buffer YouTube posts are drafts.
 - **Instagram + YouTube: Hafizur approves.** "I'm gonna work with you, but obviously my permission, what gets approved, what doesn't." Prep everything (cuts, titles, captions, thumbnails, times) and send it to him. Schedule or publish ONLY what he has said yes to. Small fixes he already agreed to (adding a full-episode link once an episode is live) are fine.
 - Always ask for: spending money, deleting posts, new accounts, messaging real people. TikTok paused.
 **X (@mhrconnects):** Hafizur: "You run the X account the way you want, don't ask me." Claude runs it fully: 3 posts/day (12pm, 5pm, 9pm UK), queue + log in `social/X-PLAN.md`.

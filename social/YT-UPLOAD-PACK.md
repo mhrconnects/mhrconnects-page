@@ -4,7 +4,7 @@ Hafizur uploads these himself in YouTube Studio. Buffer is OFF for YouTube (the 
 
 **How:** upload each one in Studio, set **Schedule** for its date at **12:00pm**. One a day, nothing else on YouTube that day.
 **Every video:** Not made for kids · Category: Sports · add to the **Ringside Real Talk** playlist.
-**Episodes:** upload the thumbnail. **Shorts:** set **Related video** = that episode, and replace `[paste EP N link]` with the episode's link (Studio shows it the moment you schedule the episode).
+**Episodes:** upload the thumbnail. **Shorts:** set **Related video** = that episode (that's the tappable link under the Short). Nothing to paste.
 Files are in `interview-editor/exports/`. Thumbnails in `social/thumbnails/`.
 
 ## 1. Wed 23 Dec, 12pm · EP 7
@@ -71,9 +71,14 @@ Fight on Friday, GCSEs on Monday 😭 #shorts
 ```
 **Description**
 ```
-16 years old, in fight camp during his GCSEs. How would you balance it? 👇
+He's 16. Fight on Friday, GCSEs on Monday.
 
-Full episode: [paste EP 8 link]
+Fight camp and revision at the same time.
+
+Could you have done it at 16? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #gcses #mhrconnects
 ```
@@ -87,11 +92,16 @@ Boxing Doesn't Make You Violent. It Does the Opposite #shorts
 ```
 **Description**
 ```
-"You actually become way more chill." King of the Ring champ Dani Bobo on what boxing really does to you.
+People think boxing makes you violent. A King of the Ring champ says it does the opposite.
 
-Full episode: [paste EP 7 link]
+"You actually become way more chill."
 
-#shorts #boxing #confidence #mhrconnects
+Agree or disagree? 👇
+
+🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
+🔔 Subscribe for real people, real talk
+
+#shorts #boxing #mindset #mhrconnects
 ```
 
 ## 5. Sun 27 Dec, 12pm · Short
@@ -103,9 +113,14 @@ Why This 16-Year-Old Won't Cut Weight Like UFC Fighters #shorts
 ```
 **Description**
 ```
-"Mentally you're drained." Lucas on cutting 5kg slowly instead of the day before.
+A 16-year-old boxer on why he won't cut weight the way UFC fighters do.
 
-Full episode: [paste EP 8 link]
+"Mentally you're drained." 5kg slowly, never the day before.
+
+Who's right, him or the UFC? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #weightcut #mhrconnects
 ```
@@ -119,9 +134,14 @@ Full episode: [paste EP 8 link]
 ```
 **Description**
 ```
-Even to this day he thinks about quitting. What made him stay? "Heart. Just heart."
+Just won the belt, and he still thinks about quitting.
 
-Full episode: [paste EP 7 link]
+What keeps him going? "Heart. Just heart."
+
+What keeps you going? 👇
+
+🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #nevergiveup #mhrconnects
 ```
@@ -135,9 +155,14 @@ You Learn More From Losses Than Wins 🥊 #shorts
 ```
 **Description**
 ```
-"When you lose, you look into everything." A 16-year-old boxer on why losing makes you better.
+16 years old, and he says losing taught him more than winning.
 
-Full episode: [paste EP 8 link]
+"When you lose, you look into everything."
+
+Do you learn more from losing or winning? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #mindset #mhrconnects
 ```
@@ -151,9 +176,14 @@ Full episode: [paste EP 8 link]
 ```
 **Description**
 ```
-"You've got to be able to enjoy pain." Dani Bobo minutes after winning the belt.
+Minutes after winning King of the Ring, he told us what it really costs.
 
-Full episode: [paste EP 7 link]
+"You've got to be able to enjoy pain."
+
+What have you sacrificed for something you love? 👇
+
+🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #sacrifice #mhrconnects
 ```
@@ -167,9 +197,14 @@ How a Boxer Warms Up Before a Fight #shorts
 ```
 **Description**
 ```
-Stretch, skip, shadow box, light pads. "You don't want to tire yourself out before a fight."
+How a 16-year-old boxer warms up before a fight: stretch, skip, shadow box, light pads.
 
-Full episode: [paste EP 8 link]
+"You don't want to tire yourself out before a fight."
+
+What's your warm-up? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #boxingtraining #mhrconnects
 ```
@@ -183,9 +218,14 @@ Advice to His Younger Self: Take the Downs Like the Ups #shorts
 ```
 **Description**
 ```
+A champ's advice to his younger self.
+
 "Take the ups the same way you take the downs." And in 5 years? "Hopefully alive." 😂
 
-Full episode: [paste EP 7 link]
+What would you tell your younger self? 👇
+
+🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #advice #mhrconnects
 ```
@@ -199,9 +239,14 @@ Gym or School? His Teachers vs His Parents #shorts
 ```
 **Description**
 ```
-"I would've rather been in the gym than going to school." What would your parents say? 👇
+He'd rather be in the gym than at school. So what do his teachers and parents think?
 
-Full episode: [paste EP 8 link]
+"I would've rather been in the gym than going to school."
+
+What would your parents say? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #school #mhrconnects
 ```
@@ -215,9 +260,14 @@ Full episode: [paste EP 8 link]
 ```
 **Description**
 ```
-"Do you want to fight this guy?" One call, and he's been in the gym every day since.
+One phone call changed everything for him.
 
-Full episode: [paste EP 8 link]
+"Do you want to fight this guy?" He's been in the gym every day since. He's 16.
+
+What was your one phone call moment? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #motivation #mhrconnects
 ```
@@ -231,9 +281,14 @@ What Boxing Really Teaches You #shorts
 ```
 **Description**
 ```
-"It teaches you more than just boxing." Humble, respectful, calmer. It changes your whole life.
+What a 16-year-old learnt from the ring.
 
-Full episode: [paste EP 8 link]
+"It teaches you more than just boxing." Humble, respectful, calmer.
+
+What has your sport taught you? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #lifelessons #mhrconnects
 ```
@@ -279,11 +334,16 @@ Pro Boxer AND an 8-Figure Business? #shorts
 ```
 **Description**
 ```
+He's 23. In 5 years he wants to go pro AND build an eight-figure brand.
+
 "In five years, inshallah, I do want to go pro." Then eight figures and 1,000 stores.
 
-Full episode: [paste EP 9 link]
+Realistic, or too much at once? 👇
 
-#shorts #boxing #goals #mhrconnects
+🎥 Full interview: Ringside Real Talk EP 9 with Zakir Khan (tap the video link above)
+🔔 Subscribe for real people, real talk
+
+#shorts #boxing #entrepreneur #mhrconnects
 ```
 
 ## 16. Thu 7 Jan, 12pm · Short
@@ -295,9 +355,14 @@ He Used AI to Name His Brand 🤖 #shorts
 ```
 **Description**
 ```
-"I had to think about a good name, a catchy name that I could promote." Would you use AI? 👇
+A 23-year-old boxer used AI to name his supplement brand.
 
-Full episode: [paste EP 9 link]
+"I had to think about a good name, a catchy name that I could promote."
+
+Smart or lazy? 👇
+
+🎥 Full interview: Ringside Real Talk EP 9 with Zakir Khan (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #business #entrepreneur #mhrconnects
 ```
@@ -311,9 +376,14 @@ How a 23-Year-Old Priced His Own Product 💰 #shorts
 ```
 **Description**
 ```
+How a 23-year-old priced his own product.
+
 "I had to get something that was affordable, and I had to, like, do my research."
 
-Full episode: [paste EP 9 link]
+Would you start a business at 23? 👇
+
+🎥 Full interview: Ringside Real Talk EP 9 with Zakir Khan (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #business #smallbusiness #mhrconnects
 ```
@@ -327,9 +397,14 @@ No Discipline? Change Your Crowd #shorts
 ```
 **Description**
 ```
+No discipline? A 23-year-old boxer and business owner says start with who you hang around with.
+
 "Choose your crowd correctly, and small steps. Try achieving something every day."
 
-Full episode: [paste EP 9 link]
+Agree? 👇
+
+🎥 Full interview: Ringside Real Talk EP 9 with Zakir Khan (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #discipline #mindset #mhrconnects
 ```
@@ -343,9 +418,14 @@ One Spar All Camp… Still Won #shorts
 ```
 **Description**
 ```
+One spar all fight camp. He still won.
+
 "That's about the confidence you have in yourself. And then that showed."
 
-Full episode: [paste EP 9 link]
+Confidence or crazy? 👇
+
+🎥 Full interview: Ringside Real Talk EP 9 with Zakir Khan (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #confidence #mhrconnects
 ```
@@ -359,9 +439,14 @@ Full episode: [paste EP 9 link]
 ```
 **Description**
 ```
-"If you do lose, come back stronger." A 16-year-old boxer's message to anyone starting out.
+A 16-year-old boxer's message to anyone starting out.
 
-Full episode: [paste EP 8 link]
+"If you do lose, come back stronger."
+
+Who needs to hear this? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
 
 #shorts #boxing #nevergiveup #mhrconnects
 ```

@@ -1,6 +1,6 @@
 # Video improvements: running audit
 
-Updated: 22 Dec 2026, 21:15. Source: AIsa live post list (last 25 YouTube). TikTok skipped: on hold per Hafizur (22 Dec).
+Updated: 23 Dec 2026, 21:15. Source: AIsa live post list (last 25 YouTube). TikTok skipped: on hold per Hafizur (22 Dec).
 Re-run after every upload. Newest findings at the top.
 
 > **21 Dec, Hafizur:** the Conor Shorts are already scheduled. Leave them as they are. The fixes below apply **from the next episode**.
@@ -13,6 +13,25 @@ Re-run after every upload. Newest findings at the top.
 - x6-xbbcUePw: proper title + #shorts description
 - Set to private: n9WmkW5Tj-M (repeat of u1PDhljRmNY) + 4 junk "copy" uploads
 - Still open: AP-era Shorts (13–16 Dec) say "playlist" with no link. They need the AP episode link (not in the last 25 uploads). TikTok captions (#mhrconnect typo, spelling) can't be edited through AIsa; fix them in the TikTok app.
+
+## 🗓️ Daily audit: 23 Dec, 21:15 (new since the last audit)
+YouTube is manual now: Hafizur uploaded all 20 backlog videos on 23 Dec (2 a day, 23 Dec–1 Jan). TikTok paused.
+
+**Went live today**
+| Time | Post | Problem | Fix |
+|---|---|---|---|
+| 15:00 | n9WmkW5Tj-M "Never Held a Glove. Now 150 Fights Deep" (Conor) | ⚠️ **This is the repeat we set to private on 21 Dec.** It's public again. Same footage as u1PDhljRmNY, same title as izajtb9bBa0, no #shorts, no link. Repeated footage loses reach. | Set it back to **Private** in Studio (Hafizur, needs his yes). |
+| 16:00 | Ti3ra-x_EN4 EP 7 Dani Bobo | Went out at **4pm, not 12pm**. 0 likes so far. Title, chapters and description are fine. | Hafizur: add the EP 7 thumbnail + playlist if not done. |
+| 18:00 | K7RFylBCLcA Dani "boxing makes you calm" | **4 likes in 3h**, a good start. Only **2h after EP 7** and 3h after n9W, so 3 uploads in 3 hours. | Fine from tomorrow if the 12pm/6pm schedule holds. |
+
+**The other 18 scheduled ones** are all there with the new descriptions (story → quote → question → full interview line → subscribe). They're still private/scheduled.
+
+**What's working (likes · comments)**
+- **"113 Losses and He Never Quit"** (HGY56bLDce0): **14 · 2**, still climbing. The best Short since the Allah one. Big number + never quit.
+- **Dani "boxing makes you calm"**: 4 likes in 3h, ahead of the other Dani Short ("nearly pulled out", 2 likes in a day). The new description style (story + question) is a possible reason.
+- EP 7 long-form: 0 so far, as expected; long-form is slow.
+
+**Platform news:** nothing new this week. The last Shorts update (June 2026) replaced the thumbs-up with a heart and removed dislike in favour of "Not interested", so likes/hearts and comments remain the signals to watch ([YouTube Blog](https://blog.youtube/news-and-events/youtube-shorts-experience-updates-features/)).
 
 ## 🗓️ Daily audit: 22 Dec, 21:15 (new since the last audit)
 

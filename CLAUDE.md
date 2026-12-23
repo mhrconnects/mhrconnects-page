@@ -117,6 +117,12 @@ Always run brand-checker before calling anything ready to post.
 `.claude/skills/grow-big/SKILL.md`: content strategy, scriptwriting, camera presence, editing, storytelling.
 Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
 Posting rhythm: 2 a day, 12pm + 6pm UK.
+**FRESH START PLAN (Hafizur, 23 Dec):** once the Dani/Lucas/Zakir backlog is uploaded, every new clip goes on **all three: YouTube, Instagram, X**, as the same clip on the same day:
+- **YouTube Short, 12pm:** Hafizur uploads it manually from the pack. Subscribe end card version.
+- **Instagram Reel, 5pm:** trial reel with automatic graduation, after Hafizur's yes. "Drop a follow" end card.
+- **X, 8pm:** Claude posts it, no end card or an X-native one. Caption written as a question that starts replies.
+Captions are written natively for each platform (never copied across) and the brand rules apply. Track every clip's views on all 3 in WHAT-WORKS.md so we learn which platform each type of clip wins on. TikTok stays paused.
+
 **WHO DECIDES WHAT (Hafizur, 22 Dec, latest, overrides earlier):**
 - **X: Claude runs it fully, no permission needed.** "You manage the X account fully without my permission. Just try to get me more followers and views." Post, edit, reschedule, write, test.
 - **YouTube: Hafizur uploads MANUALLY himself (22 Dec).** Don't post or schedule YouTube through Buffer at all. Claude makes the files, titles, descriptions, thumbnails and dates, all in `social/YT-UPLOAD-PACK.md`. The old Buffer YouTube posts are drafts.

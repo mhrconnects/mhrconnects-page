@@ -1,13 +1,41 @@
-# YouTube upload pack: 20 videos, you upload by hand
+# YouTube upload pack: 20 videos, 2 a day (12pm + 6pm), you upload by hand
 
 Hafizur uploads these himself in YouTube Studio. Buffer is OFF for YouTube (the 10 old Buffer posts are drafts, not deleted).
 
-**How:** upload each one in Studio, set **Schedule** for its date at **12:00pm**. One a day, nothing else on YouTube that day.
+**How:** upload each one in Studio, set **Schedule** for its date and time below. **2 a day: 12pm and 6pm**, never closer than 6 hours, nothing else on YouTube.
 **Every video:** Not made for kids · Category: Sports · add to the **Ringside Real Talk** playlist.
 **Episodes:** upload the thumbnail. **Shorts:** set **Related video** = that episode (that's the tappable link under the Short). Nothing to paste.
 Files are in `interview-editor/exports/`. Thumbnails in `social/thumbnails/`.
 
-## 1. Wed 23 Dec, 12pm · EP 7
+## Upload order (2 a day)
+The file numbers on your downloads stay the same. Just follow this order and time.
+
+| # | When | File you have | What |
+|---|---|---|---|
+| 1 | Wed 23 Dec, 12pm | `01-…ep7-dani-bobo-yt-upload.mp4` | Injured, Still Won the Belt \| Dani Bobo \| Ringside Real Talk EP 7 |
+| 2 | Wed 23 Dec, 6pm | `04-…dani-03-boxing-wont-make-you-violent.mp4` | Boxing Doesn't Make You Violent. It Does the Opposite #shorts |
+| 3 | Thu 24 Dec, 12pm | `02-…ep8-lucas-yt-upload.mp4` | 16, Fight on Friday, GCSEs on Monday \| Lucas \| Ringside Real Talk EP 8 |
+| 4 | Thu 24 Dec, 6pm | `03-…lucas-01-fight-friday-gcses-monday.mp4` | Fight on Friday, GCSEs on Monday 😭 #shorts |
+| 5 | Fri 25 Dec, 12pm | `06-…dani-01-wanted-to-quit.mp4` | "Should I Quit This?" What Kept the Champ Going #shorts |
+| 6 | Fri 25 Dec, 6pm | `05-…lucas-06-dont-cut-weight-last-minute.mp4` | Why This 16-Year-Old Won't Cut Weight Like UFC Fighters #shorts |
+| 7 | Sat 26 Dec, 12pm | `08-…dani-05-sacrifice-is-pain.mp4` | "Sacrifice Is Just Pain" (King of the Ring Champ) #shorts |
+| 8 | Sat 26 Dec, 6pm | `07-…lucas-02-learn-more-from-losses.mp4` | You Learn More From Losses Than Wins 🥊 #shorts |
+| 9 | Sun 27 Dec, 12pm | `10-…dani-04-take-the-ups-like-the-downs.mp4` | Advice to His Younger Self: Take the Downs Like the Ups #shorts |
+| 10 | Sun 27 Dec, 6pm | `09-…lucas-05-warm-up-before-a-fight.mp4` | How a Boxer Warms Up Before a Fight #shorts |
+| 11 | Mon 28 Dec, 12pm | `11-…lucas-04-gym-over-school.mp4` | Gym or School? His Teachers vs His Parents #shorts |
+| 12 | Mon 28 Dec, 6pm | `12-…lucas-03-16-gym-every-day.mp4` | 16 and in the Gym Every Day Since One Phone Call #shorts |
+| 13 | Tue 29 Dec, 12pm | `14-…ep9-zakir-yt-upload.mp4` | 23, Boxer and Building an 8-Figure Brand \| Zakir Khan \| Ringside Real Talk EP 9 |
+| 14 | Tue 29 Dec, 6pm | `15-…zakir-yt-07-pro-boxer-eight-figures.mp4` | Pro Boxer AND an 8-Figure Business? #shorts |
+| 15 | Wed 30 Dec, 12pm | `16-…zakir-yt-05-named-his-brand-with-ai.mp4` | He Used AI to Name His Brand 🤖 #shorts |
+| 16 | Wed 30 Dec, 6pm | `17-…zakir-yt-06-pricing-and-profit.mp4` | How a 23-Year-Old Priced His Own Product 💰 #shorts |
+| 17 | Thu 31 Dec, 12pm | `18-…zakir-yt-03-discipline-pick-your-crowd.mp4` | No Discipline? Change Your Crowd #shorts |
+| 18 | Thu 31 Dec, 6pm | `13-…lucas-07-biggest-lesson.mp4` | What Boxing Really Teaches You #shorts |
+| 19 | Fri 1 Jan, 12pm | `19-…zakir-yt-04-won-with-one-spar.mp4` | One Spar All Camp… Still Won #shorts |
+| 20 | Fri 1 Jan, 6pm | `20-…lucas-08-come-back-stronger.mp4` | 16-Year-Old's Advice: If You Lose, Come Back Stronger #shorts |
+
+Each episode goes out at 12pm with its first Short at 6pm the same day.
+
+## 1. Wed 23 Dec, 12pm · EP 7 (file 01)
 **File:** `ep7-dani-bobo-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep7-dani-bobo.jpg`
 
 **Title**
@@ -33,7 +61,28 @@ Subscribe for the next Ringside Real Talk.
 #RingsideRealTalk #boxing #kingofthering #manchester #mhrconnects
 ```
 
-## 2. Thu 24 Dec, 12pm · EP 8
+## 2. Wed 23 Dec, 6pm · Short (file 04)
+**File:** `dani-03-boxing-wont-make-you-violent.mp4`
+
+**Title**
+```
+Boxing Doesn't Make You Violent. It Does the Opposite #shorts
+```
+**Description**
+```
+People think boxing makes you violent. A King of the Ring champ says it does the opposite.
+
+"You actually become way more chill."
+
+Agree or disagree? 👇
+
+🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
+🔔 Subscribe for real people, real talk
+
+#shorts #boxing #mindset #mhrconnects
+```
+
+## 3. Thu 24 Dec, 12pm · EP 8 (file 02)
 **File:** `ep8-lucas-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep8-lucas.jpg`
 
 **Title**
@@ -62,7 +111,7 @@ Subscribe for the next Ringside Real Talk.
 #RingsideRealTalk #boxing #youngboxer #manchester #mhrconnects
 ```
 
-## 3. Fri 25 Dec, 12pm · Short
+## 4. Thu 24 Dec, 6pm · Short (file 03)
 **File:** `lucas-01-fight-friday-gcses-monday.mp4`
 
 **Title**
@@ -83,49 +132,7 @@ Could you have done it at 16? 👇
 #shorts #boxing #gcses #mhrconnects
 ```
 
-## 4. Sat 26 Dec, 12pm · Short
-**File:** `dani-03-boxing-wont-make-you-violent.mp4`
-
-**Title**
-```
-Boxing Doesn't Make You Violent. It Does the Opposite #shorts
-```
-**Description**
-```
-People think boxing makes you violent. A King of the Ring champ says it does the opposite.
-
-"You actually become way more chill."
-
-Agree or disagree? 👇
-
-🎥 Full interview: Ringside Real Talk EP 7 with Dani Bobo (tap the video link above)
-🔔 Subscribe for real people, real talk
-
-#shorts #boxing #mindset #mhrconnects
-```
-
-## 5. Sun 27 Dec, 12pm · Short
-**File:** `lucas-06-dont-cut-weight-last-minute.mp4`
-
-**Title**
-```
-Why This 16-Year-Old Won't Cut Weight Like UFC Fighters #shorts
-```
-**Description**
-```
-A 16-year-old boxer on why he won't cut weight the way UFC fighters do.
-
-"Mentally you're drained." 5kg slowly, never the day before.
-
-Who's right, him or the UFC? 👇
-
-🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
-🔔 Subscribe for real people, real talk
-
-#shorts #boxing #weightcut #mhrconnects
-```
-
-## 6. Mon 28 Dec, 12pm · Short
+## 5. Fri 25 Dec, 12pm · Short (file 06)
 **File:** `dani-01-wanted-to-quit.mp4`
 
 **Title**
@@ -146,28 +153,28 @@ What keeps you going? 👇
 #shorts #boxing #nevergiveup #mhrconnects
 ```
 
-## 7. Tue 29 Dec, 12pm · Short
-**File:** `lucas-02-learn-more-from-losses.mp4`
+## 6. Fri 25 Dec, 6pm · Short (file 05)
+**File:** `lucas-06-dont-cut-weight-last-minute.mp4`
 
 **Title**
 ```
-You Learn More From Losses Than Wins 🥊 #shorts
+Why This 16-Year-Old Won't Cut Weight Like UFC Fighters #shorts
 ```
 **Description**
 ```
-16 years old, and he says losing taught him more than winning.
+A 16-year-old boxer on why he won't cut weight the way UFC fighters do.
 
-"When you lose, you look into everything."
+"Mentally you're drained." 5kg slowly, never the day before.
 
-Do you learn more from losing or winning? 👇
+Who's right, him or the UFC? 👇
 
 🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
 🔔 Subscribe for real people, real talk
 
-#shorts #boxing #mindset #mhrconnects
+#shorts #boxing #weightcut #mhrconnects
 ```
 
-## 8. Wed 30 Dec, 12pm · Short
+## 7. Sat 26 Dec, 12pm · Short (file 08)
 **File:** `dani-05-sacrifice-is-pain.mp4`
 
 **Title**
@@ -188,28 +195,28 @@ What have you sacrificed for something you love? 👇
 #shorts #boxing #sacrifice #mhrconnects
 ```
 
-## 9. Thu 31 Dec, 12pm · Short
-**File:** `lucas-05-warm-up-before-a-fight.mp4`
+## 8. Sat 26 Dec, 6pm · Short (file 07)
+**File:** `lucas-02-learn-more-from-losses.mp4`
 
 **Title**
 ```
-How a Boxer Warms Up Before a Fight #shorts
+You Learn More From Losses Than Wins 🥊 #shorts
 ```
 **Description**
 ```
-How a 16-year-old boxer warms up before a fight: stretch, skip, shadow box, light pads.
+16 years old, and he says losing taught him more than winning.
 
-"You don't want to tire yourself out before a fight."
+"When you lose, you look into everything."
 
-What's your warm-up? 👇
+Do you learn more from losing or winning? 👇
 
 🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
 🔔 Subscribe for real people, real talk
 
-#shorts #boxing #boxingtraining #mhrconnects
+#shorts #boxing #mindset #mhrconnects
 ```
 
-## 10. Fri 1 Jan, 12pm · Short
+## 9. Sun 27 Dec, 12pm · Short (file 10)
 **File:** `dani-04-take-the-ups-like-the-downs.mp4`
 
 **Title**
@@ -230,7 +237,28 @@ What would you tell your younger self? 👇
 #shorts #boxing #advice #mhrconnects
 ```
 
-## 11. Sat 2 Jan, 12pm · Short
+## 10. Sun 27 Dec, 6pm · Short (file 09)
+**File:** `lucas-05-warm-up-before-a-fight.mp4`
+
+**Title**
+```
+How a Boxer Warms Up Before a Fight #shorts
+```
+**Description**
+```
+How a 16-year-old boxer warms up before a fight: stretch, skip, shadow box, light pads.
+
+"You don't want to tire yourself out before a fight."
+
+What's your warm-up? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
+
+#shorts #boxing #boxingtraining #mhrconnects
+```
+
+## 11. Mon 28 Dec, 12pm · Short (file 11)
 **File:** `lucas-04-gym-over-school.mp4`
 
 **Title**
@@ -251,7 +279,7 @@ What would your parents say? 👇
 #shorts #boxing #school #mhrconnects
 ```
 
-## 12. Sun 3 Jan, 12pm · Short
+## 12. Mon 28 Dec, 6pm · Short (file 12)
 **File:** `lucas-03-16-gym-every-day.mp4`
 
 **Title**
@@ -272,28 +300,7 @@ What was your one phone call moment? 👇
 #shorts #boxing #motivation #mhrconnects
 ```
 
-## 13. Mon 4 Jan, 12pm · Short
-**File:** `lucas-07-biggest-lesson.mp4`
-
-**Title**
-```
-What Boxing Really Teaches You #shorts
-```
-**Description**
-```
-What a 16-year-old learnt from the ring.
-
-"It teaches you more than just boxing." Humble, respectful, calmer.
-
-What has your sport taught you? 👇
-
-🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
-🔔 Subscribe for real people, real talk
-
-#shorts #boxing #lifelessons #mhrconnects
-```
-
-## 14. Tue 5 Jan, 12pm · EP 9
+## 13. Tue 29 Dec, 12pm · EP 9 (file 14)
 **File:** `ep9-zakir-yt-upload.mp4` · **Thumbnail:** `thumbnails/ep9-zakir.jpg`
 
 **Title**
@@ -325,7 +332,7 @@ Subscribe for the next Ringside Real Talk.
 #RingsideRealTalk #boxing #entrepreneur #manchester #mhrconnects
 ```
 
-## 15. Wed 6 Jan, 12pm · Short
+## 14. Tue 29 Dec, 6pm · Short (file 15)
 **File:** `zakir-yt-07-pro-boxer-eight-figures.mp4`
 
 **Title**
@@ -346,7 +353,7 @@ Realistic, or too much at once? 👇
 #shorts #boxing #entrepreneur #mhrconnects
 ```
 
-## 16. Thu 7 Jan, 12pm · Short
+## 15. Wed 30 Dec, 12pm · Short (file 16)
 **File:** `zakir-yt-05-named-his-brand-with-ai.mp4`
 
 **Title**
@@ -367,7 +374,7 @@ Smart or lazy? 👇
 #shorts #business #entrepreneur #mhrconnects
 ```
 
-## 17. Fri 8 Jan, 12pm · Short
+## 16. Wed 30 Dec, 6pm · Short (file 17)
 **File:** `zakir-yt-06-pricing-and-profit.mp4`
 
 **Title**
@@ -388,7 +395,7 @@ Would you start a business at 23? 👇
 #shorts #business #smallbusiness #mhrconnects
 ```
 
-## 18. Sat 9 Jan, 12pm · Short
+## 17. Thu 31 Dec, 12pm · Short (file 18)
 **File:** `zakir-yt-03-discipline-pick-your-crowd.mp4`
 
 **Title**
@@ -409,7 +416,28 @@ Agree? 👇
 #shorts #discipline #mindset #mhrconnects
 ```
 
-## 19. Sun 10 Jan, 12pm · Short
+## 18. Thu 31 Dec, 6pm · Short (file 13)
+**File:** `lucas-07-biggest-lesson.mp4`
+
+**Title**
+```
+What Boxing Really Teaches You #shorts
+```
+**Description**
+```
+What a 16-year-old learnt from the ring.
+
+"It teaches you more than just boxing." Humble, respectful, calmer.
+
+What has your sport taught you? 👇
+
+🎥 Full interview: Ringside Real Talk EP 8 with Lucas (tap the video link above)
+🔔 Subscribe for real people, real talk
+
+#shorts #boxing #lifelessons #mhrconnects
+```
+
+## 19. Fri 1 Jan, 12pm · Short (file 19)
 **File:** `zakir-yt-04-won-with-one-spar.mp4`
 
 **Title**
@@ -430,7 +458,7 @@ Confidence or crazy? 👇
 #shorts #boxing #confidence #mhrconnects
 ```
 
-## 20. Mon 11 Jan, 12pm · Short
+## 20. Fri 1 Jan, 6pm · Short (file 20)
 **File:** `lucas-08-come-back-stronger.mp4`
 
 **Title**

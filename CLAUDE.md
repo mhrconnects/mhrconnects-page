@@ -116,7 +116,7 @@ Always run brand-checker before calling anything ready to post.
 ## Grow big (Hafizur's 50 creator skills)
 `.claude/skills/grow-big/SKILL.md`: content strategy, scriptwriting, camera presence, editing, storytelling.
 Check every pitch, clip and caption against it, and run its clip check before calling anything ready.
-Posting rhythm: 2 a day, 12pm + 6pm UK.
+Posting rhythm: 2 a day, 12pm + 6pm UK. YouTube backlog (Hafizur, 23 Dec): 2 a day 12pm + 6pm, 23 Dec–1 Jan, order in social/YT-UPLOAD-PACK.md.
 **FRESH START PLAN (Hafizur, 23 Dec):** once the Dani/Lucas/Zakir backlog is uploaded, every new clip goes on **all three: YouTube, Instagram, X**, as the same clip on the same day:
 - **YouTube Short, 12pm:** Hafizur uploads it manually from the pack. Subscribe end card version.
 - **Instagram Reel, 5pm:** trial reel with automatic graduation, after Hafizur's yes. "Drop a follow" end card.

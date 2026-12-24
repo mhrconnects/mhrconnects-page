@@ -209,7 +209,7 @@ const HostTag: React.FC<{ name: string; role: string; side?: "left" | "right" }>
   const pop = interpolate(frame, [0, 0.45 * fps], [0, 1], { ...clamp, easing: overshoot });
   const ring = (frame % 30) / 30;
   return (
-    <AbsoluteFill style={{ top: 640, ...(right ? { alignItems: "flex-end", right: 90 } : { left: 90 }) }}>
+    <AbsoluteFill style={{ paddingTop: 620, ...(right ? { alignItems: "flex-end", paddingRight: 110 } : { alignItems: "flex-start", paddingLeft: 110 }) }}>
       <Interactive.Div
         name="Host tag"
         style={{
@@ -681,7 +681,7 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
         </Sequence>
       ))}
       {data.hostTag ? (
-        <Sequence name="Host tag" from={Math.max(ms(data.hostTag.ms), ms(data.nameTagMs) + Math.round(4.5 * fps))} durationInFrames={Math.round(3.5 * fps)}>
+        <Sequence name="Host tag" from={data.hostTag.style === "mic" ? Math.max(ms(data.hostTag.ms), hookFrom + hookLen) : Math.max(ms(data.hostTag.ms), ms(data.nameTagMs) + Math.round(4.5 * fps))} durationInFrames={Math.round(3.5 * fps)}>
           {data.hostTag.style === "mic" ? (
             <HostTag name={data.hostTag.name} role={data.hostTag.role} side={data.hostTag.side} />
           ) : (

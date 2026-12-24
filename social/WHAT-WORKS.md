@@ -1,3 +1,12 @@
+## 24 Dec: YouTube, all 40 videos (Buffer sync, free)
+**Shorts are working:** 21 of 32 Shorts got 900–1,640 views. **Long-form isn't:** EP 2–8 got 0–85 views each (EP 5 85, EP 4 75, EP 6 43, Sharky 24, EP 7/8 0 so far).
+Top Shorts: 113 losses (1,639), 150 fights "underdog" (1,311), "Look him in his eyes" (1,281), unbeaten "don't slack" (1,237). Most liked: the faith quote p65bfQAE0tw (30 likes, 4 comments).
+Flops (160–370): Shorts that open on Hafizur's own take ("People tell me interviewing is useless" 237, "A lot of people give me hate" 365) and generic tips ("Strength and conditioning, pads…" 189, "comfort zone" 163, "Just turn up" 212).
+**Changes I'm applying (editing):**
+1. Every Short opens on the guest's number + struggle (113 losses, 150 fights, 6 months in hospital). No host-opinion or generic-tip openers.
+2. Episode titles and thumbnails use the same hook as the best Short from that episode.
+3. Every Short is made to send people to the episode: Hafizur sets Related video to the full episode on every Short (that's the only route; Shorts get 1k+, episodes get under 100).
+
 ## 24 Dec: Instagram, the 14 reels posted this morning (Buffer metrics, 7h in)
 | Reel | Length | Views | Avg watch | Likes |
 |---|---|---|---|---|

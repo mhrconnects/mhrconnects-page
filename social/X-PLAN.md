@@ -23,15 +23,19 @@ Buffer channel: 6b2ac0a601be4a856cb670cd (twitter). **3 posts a day: 12pm, 5pm, 
 | Thu 25, 12pm | Zakir: one spar | 6b2ac157d6281654a145056f |
 | Thu 25, 5pm | Lucas: warm-up | 6b2ac15962a275bb1b0c825d |
 | Thu 25, 9pm | Zakir: boxing + full-time job | 6b2ac15b411dac8c342d3a9b |
+| Sat 26, 12pm | Conor: 113 losses | 6b2d1f3c2880381f195c7ee1 |
+| Sat 26, 5pm | Dani: boxing makes you chill | 6b2d1f57f4651c6202fe8dd7 |
+| Sat 26, 9pm | Lucas: learn from losses | 6b2d1f59a67e7d5caa962883 |
+| Sun 27, 12pm | Conor: never held a glove | 6b2d1f5b19ced2050ab9c61d |
 
 ## X queue (next up, in order). Mark `done <post id>` when scheduled.
 `//` = blank line.
 | # | Asset | Text | Status |
 |---|---|---|---|
-| 1 | 6b2ac1b800ef63fd6673fbde (Conor 113 losses) | 113 losses. Never quit. 🥊 // "It's not the size of the dog in the fight, it's the size of the fight in the dog." // What keeps you going? | pending |
-| 2 | 6b2aa8a191d357732c3c69fc (Dani chill) | People think boxing makes you violent. // A King of the Ring champ says the opposite: "You actually become way more chill." // Agree? | pending |
-| 3 | 6b2aa8a24330f69be8e2d849 (Lucas losses) | 16 years old: "When you lose, you look into everything." // Do you learn more from losing or winning? | pending |
-| 4 | 6b2ac1b95a32ec001ea90201 (Conor never held a glove) | Never picked up a glove. 4 years later: 150 fights. // "I thought, why not? Let's give it a go." // What's stopping you starting? | pending |
+| 1 | 6b2ac1b800ef63fd6673fbde (Conor 113 losses) | 113 losses. Never quit. 🥊 // "It's not the size of the dog in the fight, it's the size of the fight in the dog." // What keeps you going? | done 6b2d1f3c2880381f195c7ee1 |
+| 2 | 6b2aa8a191d357732c3c69fc (Dani chill) | People think boxing makes you violent. // A King of the Ring champ says the opposite: "You actually become way more chill." // Agree? | done 6b2d1f57f4651c6202fe8dd7 |
+| 3 | 6b2aa8a24330f69be8e2d849 (Lucas losses) | 16 years old: "When you lose, you look into everything." // Do you learn more from losing or winning? | done 6b2d1f59a67e7d5caa962883 |
+| 4 | 6b2ac1b95a32ec001ea90201 (Conor never held a glove) | Never picked up a glove. 4 years later: 150 fights. // "I thought, why not? Let's give it a go." // What's stopping you starting? | done 6b2d1f5b19ced2050ab9c61d |
 | 5 | 6b2aa8a2f36eb5dbe7587f5c (Dani quit) | Just won the belt and he still thinks about quitting. // What made him stay? "Heart. Just heart." | pending |
 | 6 | 6b2ac1b800ef63fd6673fbdf (Conor better person) | "It's made me a better person, a better partner, a better father." // 150 fights in, that's what boxing gave him. | pending |
 | 7 | 6b2aaa71f36eb5dbe758827c (Lucas one call) | One phone call: "Do you want to fight this guy?" // He's been in the gym every day since. He's 16. | pending |

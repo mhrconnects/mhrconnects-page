@@ -1,3 +1,7 @@
+## 24 Dec: repeat removed
+- n9WmkW5Tj-M (repeat of the Conor "better person" Short u1PDhljRmNY, same title as izajtb9bBa0, no #shorts) set to **Private** on Hafizur's "if there's any repeats delete it". It's off the channel; he can delete it for good in Studio. No other repeats found.
+- EP 8 zanZSoqCisc went live at 1pm (scheduled 12pm). EP 7 went at 4pm.
+
 # Video improvements: running audit
 
 Updated: 23 Dec 2026, 21:15. Source: AIsa live post list (last 25 YouTube). TikTok skipped: on hold per Hafizur (22 Dec).

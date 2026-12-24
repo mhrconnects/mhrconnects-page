@@ -43,7 +43,7 @@ export type FullInterview = {
   hookPosition?: "top" | "bottom";
   quotePunchIn?: boolean;
   frame?: { y: number; w: number; right: number } | null;
-  hostTag?: { ms: number; name: string; role: string } | null;
+  hostTag?: { ms: number; name: string; role: string; style?: string; side?: "left" | "right" } | null;
   thumbnail: { frameSec: number; cropX: number; cropY: number; cropW: number; lines: [string, string] } | null;
 };
 
@@ -197,6 +197,58 @@ const NameTag: React.FC<{ name: string; role: string; color?: string }> = ({ nam
           <span style={{ fontSize: 60, textTransform: "uppercase" }}>{name}</span>
           <span style={{ fontSize: 42, fontWeight: 700, opacity: 0.8 }}>{role}</span>
         </Pill>
+      </Interactive.Div>
+    </AbsoluteFill>
+  );
+};
+
+const HostTag: React.FC<{ name: string; role: string; side?: "left" | "right" }> = ({ name, role, side = "right" }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const right = side === "right";
+  const pop = interpolate(frame, [0, 0.45 * fps], [0, 1], { ...clamp, easing: overshoot });
+  const ring = (frame % 30) / 30;
+  return (
+    <AbsoluteFill style={{ top: 640, ...(right ? { alignItems: "flex-end", right: 90 } : { left: 90 }) }}>
+      <Interactive.Div
+        name="Host tag"
+        style={{
+          display: "flex",
+          flexDirection: right ? "row-reverse" : "row",
+          alignItems: "center",
+          gap: 22,
+          opacity: inOut(frame, durationInFrames),
+          translate: interpolate(frame, [0, 0.4 * fps], [right ? "60px 0px" : "-60px 0px", "0px 0px"], { ...clamp, easing: ease }),
+        }}
+      >
+        <div style={{ position: "relative", width: 124, height: 124, scale: String(pop) }}>
+          <div style={{ position: "absolute", inset: 0, borderRadius: 999, border: `5px solid ${COLORS.host}`, opacity: 1 - ring, scale: String(1 + ring * 0.45) }} />
+          <div style={{ position: "absolute", inset: 0, borderRadius: 999, backgroundColor: COLORS.host, boxShadow: "0 12px 36px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="#0B0B0B" />
+              <path d="M5 11a7 7 0 0 0 14 0" />
+              <path d="M12 18v4" />
+              <path d="M8 22h8" />
+            </svg>
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: right ? "flex-end" : "flex-start",
+            padding: "14px 30px 12px",
+            backgroundColor: "rgba(8,8,8,0.82)",
+            border: `4px solid ${COLORS.host}`,
+            borderRadius: 26,
+            boxShadow: "0 14px 40px rgba(0,0,0,0.45)",
+            lineHeight: 1,
+            gap: 8,
+          }}
+        >
+          <span style={{ fontFamily: headlineFont, fontSize: 70, color: "white", letterSpacing: 2, textTransform: "uppercase" }}>{name}</span>
+          <span style={{ fontFamily: bodyFont, fontWeight: 900, fontSize: 32, color: COLORS.host, letterSpacing: 8, textTransform: "uppercase" }}>{role}</span>
+        </div>
       </Interactive.Div>
     </AbsoluteFill>
   );
@@ -630,7 +682,11 @@ export const FullInterviewVideo: React.FC<{ data: FullInterview }> = ({ data }) 
       ))}
       {data.hostTag ? (
         <Sequence name="Host tag" from={Math.max(ms(data.hostTag.ms), ms(data.nameTagMs) + Math.round(4.5 * fps))} durationInFrames={Math.round(3.5 * fps)}>
-          <NameTag name={data.hostTag.name} role={data.hostTag.role} color={COLORS.host} />
+          {data.hostTag.style === "mic" ? (
+            <HostTag name={data.hostTag.name} role={data.hostTag.role} side={data.hostTag.side} />
+          ) : (
+            <NameTag name={data.hostTag.name} role={data.hostTag.role} color={COLORS.host} />
+          )}
         </Sequence>
       ) : null}
       {data.stickers.map((s, i) => (

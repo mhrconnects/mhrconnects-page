@@ -200,7 +200,7 @@ const build = (slug) => {
     quotes,
     stickers,
     guestTags: Object.entries(c.guestTags ?? {}).filter(([n]) => at(n)).map(([n, [name, role]]) => ({ ms: at(n).startMs, name, role })),
-    hostTag: c.hostTag && at(c.hostTag.line) ? { ms: at(c.hostTag.line).startMs, name: c.hostTag.name, role: c.hostTag.role } : null,
+    hostTag: c.hostTag && at(c.hostTag.line) ? { ms: at(c.hostTag.line).startMs, name: c.hostTag.name, role: c.hostTag.role, style: c.hostTag.style, side: c.hostTag.side } : null,
     thumbnail: c.thumbnail ?? null,
     frame: c.frame ?? null,
     sections,

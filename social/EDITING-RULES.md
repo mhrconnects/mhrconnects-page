@@ -21,3 +21,9 @@ Latest version. Supersedes the earlier Mode A / Mode B and dual-output drafts.
 - Add music in-app on TikTok/IG (licensed library), not baked into the file.
 - Never post the same footage on two TikTok accounts (main vs MHR Daily).
 - Bleep swears on YouTube.
+
+
+## Audio clean-up (every video from EP 10, Hafizur 24 Dec: "reduce the background noise, nice and clear voices")
+ffmpeg chain: `highpass=f=90,lowpass=f=13000,arnndn=m=models/cb.rnnn,afftdn=nr=12:nf=-40:tn=1,equalizer=f=3000:t=q:w=1.2:g=2.5,equalizer=f=250:t=q:w=1:g=-2`, then **two-pass linear loudnorm** to -16 LUFS / -1.5 dBTP (no compressor: it pumps the crowd noise back up).
+rnnoise model: github.com/richardpl/arnndn-models `cb.rnnn`. On Rhys it cut the background ~10 dB (gap 18 → 28 dB) at the same voice level.
+Send Hafizur a 15s before/after sample on a new venue before the full render.

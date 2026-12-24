@@ -1,3 +1,24 @@
+## 24 Dec: Instagram, the 14 reels posted this morning (Buffer metrics, 7h in)
+| Reel | Length | Views | Avg watch | Likes |
+|---|---|---|---|---|
+| Never worn a glove, 150 fights (Conor) | 14.9s | **1,852** | 9.6s | 18 |
+| I asked a CEO his real age 😂 | 12.5s | **1,708** | 7.6s | 7 |
+| How boxing made him a better dad | 10.5s | **1,359** | 7.6s | 16 |
+| You don't need talent. You need this. | 11.3s | **1,285** | 5.6s | 6 |
+| I'm 18 and I asked a CEO for his best advice | 13.7s | 454 | 6.3s | 3 |
+| Bagel shop to help his kids | 9.3s | 377 | 5.0s | 2 |
+| Boxer's fight prediction | 11.1s | 310 | 5.5s | 0 |
+| Scared of being judged? / stop caring / lost the final / business partner / happy where you are / business costs | 6.9–15.6s | 130–242 | 2.7–4.8s | 0–2 |
+**Winners:** a real person + a specific number or a surprise (150 fights, real age, better dad). **Losers:** generic advice hooks ("how to stop caring", "business partner"), under 10s, nothing specific.
+**Big problem:** all 14 went out in 14 minutes (05:18–05:32). They fought each other for reach. Rule is one at a time, max 3 a day, 2–3h apart.
+Shares are 0 on all 14, so nobody is sending these to friends yet.
+
+**Changes I'm applying**
+1. Hooks lead with a number or a surprise about the person ("113 losses", "150 fights", "real age"), never a generic advice line.
+2. Instagram cuts 12–20s, not 7–9s. Every winner was 10.5s or longer with 7.5s+ watched.
+3. Never more than 3 reels a day.
+4. Every caption asks for a send or tag tied to the clip ("Send this to someone who…") to get shares going.
+
 # What works: MHRCONNECTS growth log
 
 Append a new week at the top. Never delete old weeks.

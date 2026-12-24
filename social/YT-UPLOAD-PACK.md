@@ -478,3 +478,36 @@ Who needs to hear this? 👇
 
 #shorts #boxing #nevergiveup #mhrconnects
 ```
+
+---
+
+## 21. Fri 2 Jan, 12pm · EP 10 (file 21) — NEW STYLE (mic host tag, clean audio)
+**File:** `21-ep10-rhys-yt-upload.mp4` · **Thumbnail:** `21-thumbnail-ep10.jpg`
+
+**Title**
+```
+6 Months in Hospital, Then Back in the Ring | Rhys Cropper | Ringside Real Talk EP 10
+```
+**Description**
+```
+Rhys Cropper, the Celtic Warrior. At the start of 2025 his mental health got bad and he spent six months in hospital. In there he started going to the gym and found his love for boxing again. Ringside at Big Hitters Promotions: his first fight out of hospital, why he never says no to a fight, fighting for his kids, training twice a day for January, and his advice for young people thinking about stepping into a gym.
+
+Real people, real talk.
+
+0:00 Who is Rhys Cropper?
+0:15 How he started boxing
+0:35 6 months in hospital
+0:59 Finding boxing again
+1:38 The Celtic Warrior
+2:01 Fighting for his kids
+2:37 Back in the ring in January
+3:12 Advice for young people
+4:25 Biggest lesson in boxing
+5:20 One message
+5:35 To his son and daughter
+
+Subscribe for the next Ringside Real Talk.
+
+#RingsideRealTalk #boxing #mentalhealth #manchester #mhrconnects
+```
+**Settings:** Made for kids = No · Category: People & Blogs · Add to the Ringside Real Talk playlist.

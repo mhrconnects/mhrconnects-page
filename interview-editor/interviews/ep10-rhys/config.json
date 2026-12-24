@@ -343,6 +343,15 @@
  "subscribeAt": [
   80
  ],
- "thumbnail": null,
+ "thumbnail": {
+  "frameSec": 210,
+  "cropX": 60,
+  "cropY": 110,
+  "cropW": 960,
+  "lines": [
+   "HOSPITAL",
+   "TO THE RING"
+  ]
+ },
  "captionFixes": {}
 }

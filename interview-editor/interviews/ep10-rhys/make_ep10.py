@@ -122,7 +122,7 @@ cfg = {
     "hookPosition": "bottom",
     "quotePunchIn": True,
     "subscribeAt": [80],
-    "thumbnail": None,
+    "thumbnail": {"frameSec": 210, "cropX": 60, "cropY": 110, "cropW": 960, "lines": ["HOSPITAL", "TO THE RING"]},
     "captionFixes": {},
 }
 cfg["teaserAngle"] = angles.get(ln(114.0)) or single(*[pos(lines[find(114.0) - 1])[k] for k in ("guest", "host")], True)

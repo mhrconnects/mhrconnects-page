@@ -24,6 +24,7 @@ Latest version. Supersedes the earlier Mode A / Mode B and dual-output drafts.
 
 
 ## Audio clean-up (every video from EP 10, Hafizur 24 Dec: "reduce the background noise, nice and clear voices")
-ffmpeg chain: `highpass=f=90,lowpass=f=13000,arnndn=m=models/cb.rnnn,afftdn=nr=12:nf=-40:tn=1,equalizer=f=3000:t=q:w=1.2:g=2.5,equalizer=f=250:t=q:w=1:g=-2`, then **two-pass linear loudnorm** to -16 LUFS / -1.5 dBTP (no compressor: it pumps the crowd noise back up).
-rnnoise model: github.com/richardpl/arnndn-models `cb.rnnn`. On Rhys it cut the background ~10 dB (gap 18 → 28 dB) at the same voice level.
+ffmpeg chain: `highpass=f=90,arnndn=m=models/cb.rnnn:mix=0.7,equalizer=f=3000:t=q:w=1.2:g=2.5,equalizer=f=250:t=q:w=1:g=-2`, then **two-pass linear loudnorm** to -16 LUFS / -1.5 dBTP.
+**NEVER use a noise gate (agate), a double rnnoise pass, or mix=1 with afftdn on top.** On Rhys, v2 (gate + double AI) swallowed 259 of 1,266 words and Hafizur said "half the words are cutting out".
+**Word check before sending:** `wc.py` compares each whisper word's energy, cleaned vs raw; there must be 0 words more than 9 dB below the median. v3 = 0/1266 lost, background gap 18 → 23 dB.
 Send Hafizur a 15s before/after sample on a new venue before the full render.

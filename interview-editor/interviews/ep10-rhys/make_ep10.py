@@ -6,7 +6,7 @@ import json, os, re, sys
 
 S = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__))
 HOST = [(0, 12.7), (125.8, 127.45), (172.7, 175.1), (287.95, 290.7), (343.3, 348.0), (358.3, 360.6), (385.0, 402)]
-WFIX = {206.58: "Guerrilla", 105.84: "lion", 228.84: "self-respect,"}
+WFIX = {2.22: "Show", 184.44: "Gorilla", 186.58: "Gorilla", 204.96: "Gorilla,", 206.58: "Gorilla", 105.84: "lion", 228.84: "self-respect,"}
 WDROP = {229.22}
 FORCE = [87.5, 94.05, 99.5, 101.05, 125.8, 137.25, 175.4, 183.05, 366.45, 367.5, 383.6]
 # dropped: coach shout-out (private names), age Q + unclear answer, unclear 5-year line, kids' names, private name, thank-yous

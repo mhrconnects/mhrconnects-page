@@ -5,6 +5,7 @@
 - **Claude's ONLY job:** edit full YouTube episodes (EP 10 Rhys style: EP 9 grade, v3 audio clean-up, mic host tag, name tag, captions, chapters, thumbnail, title + description) and cut short clips from them. Deliver the files, and Hafizur posts everything himself.
 - **TikTok + Instagram: Hafizur edits and uploads those himself. Another chat makes his Instagram trial reels.** So my short clips are **YouTube Shorts only** (vertical, Subscribe end card). Don't make IG/TikTok versions unless he asks.
 - **Stopped:** X (all 9 scheduled posts moved to drafts, account left quiet), posting or scheduling on Instagram/YouTube, the daily analysis, the weekly review and the X top-up scheduled tasks (all disabled). Don't restart any of it unless he asks.
+- **Every Short builds up (Hafizur, 25 Dec: "make the videos build up and make people follow, like, share"):** hook (number + struggle) → the struggle → the turning point → the payoff/lesson, ending on the strongest line. End card: "SUBSCRIBE 🔔 / LIKE + SHARE". Descriptions end with a share line ("Send this to someone who…").
 - All the editing rules below still apply (captions match audio, bleep swears, no private names, no repeats, real-still thumbnails, word-checked audio, short-form never opens on a greeting or repeats the hook).
 
 

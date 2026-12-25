@@ -511,3 +511,58 @@ Subscribe for the next Ringside Real Talk.
 #RingsideRealTalk #boxing #mentalhealth #manchester #mhrconnects
 ```
 **Settings:** Made for kids = No · Category: People & Blogs · Add to the Ringside Real Talk playlist.
+
+---
+## 22–26 · Rhys Cropper YouTube Shorts (post AFTER EP 10 is live on 2 Jan)
+Upload each Short and set **Related video = EP 10 (Rhys Cropper full episode)**. Made for kids: No.
+Suggested: one a day, 12pm, 3–7 Jan.
+
+### 22 · Sat 3 Jan 12pm · `22-rhys-yt-01-six-months-in-hospital.mp4` (41s)
+**Title:** 6 months in hospital. Then he found boxing again 🥊 #shorts
+**Description:**
+"I was in hospital for six months." Rhys Cropper, The Celtic Warrior, on hitting his lowest point with his mental health, and how the hospital gym brought him back to boxing.
+
+Full episode: Ringside Real Talk EP 10 (Related video above).
+Send this to someone who's going through it right now.
+
+#shorts #boxing #mentalhealth #mhrconnects #RingsideRealTalk
+
+### 23 · Sun 4 Jan 12pm · `23-rhys-yt-02-never-say-no-to-a-fight.mp4` (31s)
+**Title:** "I never say no to a fight." 🥊 #shorts
+**Description:**
+Bigger, smaller, taller, shorter. Rhys Cropper will fight anyone. Where The Celtic Warrior name really comes from, and his rule: no matter what gets you down, you get back up.
+
+Full episode: Ringside Real Talk EP 10 (Related video above).
+Send this to the friend who never gives up.
+
+#shorts #boxing #boxer #mhrconnects #RingsideRealTalk
+
+### 24 · Mon 5 Jan 12pm · `24-rhys-yt-03-hardest-step-is-the-thinking.mp4` (36s)
+**Title:** Thinking about boxing? Watch this first 🥊 #shorts
+**Description:**
+"The hardest step is the thinking. The easiest is one step into that gym." Rhys Cropper's advice to anyone scared to start: nobody's perfect, it's always learning.
+
+Full episode: Ringside Real Talk EP 10 (Related video above).
+Send this to someone who keeps saying they'll start the gym.
+
+#shorts #boxing #gym #motivation #mhrconnects
+
+### 25 · Tue 6 Jan 12pm · `25-rhys-yt-04-dont-be-a-sheep.mp4` (24s)
+**Title:** "Don't be that sheep. Be the shepherd." 🥊 #shorts
+**Description:**
+The biggest lesson boxing taught Rhys Cropper: respect, discipline, routine, and don't follow anybody.
+
+Full episode: Ringside Real Talk EP 10 (Related video above).
+Send this to someone who needs to hear it.
+
+#shorts #boxing #discipline #mindset #mhrconnects
+
+### 26 · Wed 7 Jan 12pm · `26-rhys-yt-05-lost-last-week-back-in-january.mp4` (35s)
+**Title:** Lost his debut. Back in 6 weeks 🥊 #shorts
+**Description:**
+Rhys Cropper lost his Gorilla Promotions debut to a ref stoppage. Now he's training twice a day, three times on Sundays, and wants back on the 29th of January.
+
+Full episode: Ringside Real Talk EP 10 (Related video above).
+Send this to someone who just took an L.
+
+#shorts #boxing #comeback #mhrconnects #RingsideRealTalk

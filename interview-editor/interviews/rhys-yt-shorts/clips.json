@@ -1,16 +1,213 @@
 {
  "layout": "speaker",
  "maxPause": 0.6,
- "nameTag": "Rhys Cropper · The Celtic Warrior",
- "endCard": "SUBSCRIBE 🔔\\NLIKE + SHARE",
- "green": ["LOVE", "BOXING", "AGAIN", "HEART", "LION", "WARRIOR", "BACK", "UP", "FIGHTING", "SHEPHERD", "RESPECT", "DISCIPLINE", "ROUTINE", "EASIEST", "REGRET", "HUNGRIER", "TWICE", "THREE", "JANUARY", "LEARNING", "GYM"],
- "red": ["HOSPITAL", "SIX", "MONTHS", "BAD", "STRESS", "NEVER", "SHEEP", "HARDEST", "THINKING", "LOST", "STOPPAGE", "DOWN", "PERFECT"],
- "fixes": {"105.84": "lion", "184.44": "Gorilla", "186.58": "Gorilla", "204.96": "Gorilla,", "206.58": "Gorilla", "228.84": "self-respect,", "229.22": ""},
+ "nameTag": "Rhys Cropper \u00b7 The Celtic Warrior",
+ "endCard": "SUBSCRIBE \ud83d\udd14\\NLIKE + SHARE",
+ "green": [
+  "LOVE",
+  "BOXING",
+  "HEART",
+  "LION",
+  "WARRIOR",
+  "FIGHTING",
+  "SHEPHERD",
+  "RESPECT",
+  "DISCIPLINE",
+  "ROUTINE",
+  "EASIEST",
+  "REGRET",
+  "HUNGRIER",
+  "TWICE",
+  "THREE",
+  "JANUARY",
+  "LEARNING",
+  "GYM"
+ ],
+ "red": [
+  "HOSPITAL",
+  "SIX",
+  "MONTHS",
+  "BAD",
+  "STRESS",
+  "NEVER",
+  "SHEEP",
+  "HARDEST",
+  "THINKING",
+  "LOST",
+  "STOPPAGE",
+  "DOWN",
+  "PERFECT"
+ ],
+ "fixes": {
+  "105.84": "lion",
+  "184.44": "Gorilla",
+  "186.58": "Gorilla",
+  "204.96": "Gorilla,",
+  "206.58": "Gorilla",
+  "228.84": "self-respect,",
+  "229.22": ""
+ },
  "clips": [
-  {"id": "rhys-yt-01-six-months-in-hospital", "segs": [[47.36, 49.98, "guest"], [33.06, 47.3, "guest"], [56.8, 71.2, "guest"], [75.42, 84.5, "guest"]]},
-  {"id": "rhys-yt-02-never-say-no-to-a-fight", "segs": [[113.98, 116.25, "guest"], [103.16, 113.8, "guest"], [116.32, 124.95, "guest"], [163.9, 171.7, "guest"]]},
-  {"id": "rhys-yt-03-hardest-step-is-the-thinking", "segs": [[259.9, 265.3, "guest"], [217.34, 233.35, "guest"], [270.08, 280.3, "guest"], [284.44, 287.1, "guest"]]},
-  {"id": "rhys-yt-04-dont-be-a-sheep", "segs": [[338.08, 340.6, "guest"], [288.04, 290.4, "host"], [291.9, 303.55, "guest"], [330.4, 337.95, "guest"]]},
-  {"id": "rhys-yt-05-lost-last-week-back-in-january", "segs": [[209.18, 210.8, "guest"], [172.76, 175.0, "host"], [183.1, 209.0, "guest"], [211.46, 214.5, "guest"]]}
- ]
+  {
+   "id": "rhys-yt-01-six-months-in-hospital",
+   "segs": [
+    [
+     47.36,
+     49.98,
+     "guest"
+    ],
+    [
+     33.06,
+     47.0,
+     "guest"
+    ],
+    [
+     56.8,
+     70.95,
+     "guest"
+    ],
+    [
+     75.42,
+     84.5,
+     "guest"
+    ]
+   ],
+   "endAt": {
+    "49.98": 50.25,
+    "47.0": 47.3,
+    "70.95": 71.22,
+    "84.5": 84.7
+   },
+   "startAt": {}
+  },
+  {
+   "id": "rhys-yt-02-never-say-no-to-a-fight",
+   "segs": [
+    [
+     113.98,
+     116.1,
+     "guest"
+    ],
+    [
+     103.16,
+     113.6,
+     "guest"
+    ],
+    [
+     116.32,
+     124.95,
+     "guest"
+    ],
+    [
+     163.9,
+     171.7,
+     "guest"
+    ]
+   ],
+   "endAt": {
+    "116.1": 116.27,
+    "113.6": 113.88,
+    "171.7": 172.05
+   },
+   "startAt": {
+    "116.32": 116.29
+   }
+  },
+  {
+   "id": "rhys-yt-03-hardest-step-is-the-thinking",
+   "segs": [
+    [
+     259.9,
+     265.3,
+     "guest"
+    ],
+    [
+     217.34,
+     233.35,
+     "guest"
+    ],
+    [
+     270.08,
+     280.1,
+     "guest"
+    ],
+    [
+     284.44,
+     287.6,
+     "guest"
+    ]
+   ],
+   "endAt": {
+    "265.3": 265.75,
+    "280.1": 280.42,
+    "287.6": 287.85
+   },
+   "startAt": {}
+  },
+  {
+   "id": "rhys-yt-04-dont-be-a-sheep",
+   "segs": [
+    [
+     338.08,
+     340.4,
+     "guest"
+    ],
+    [
+     288.04,
+     290.4,
+     "host"
+    ],
+    [
+     291.9,
+     303.0,
+     "guest"
+    ],
+    [
+     330.4,
+     337.8,
+     "guest"
+    ]
+   ],
+   "endAt": {
+    "340.4": 340.85,
+    "303.0": 302.9,
+    "337.8": 338.02
+   },
+   "startAt": {}
+  },
+  {
+   "id": "rhys-yt-05-lost-last-week-back-in-january",
+   "segs": [
+    [
+     209.18,
+     210.8,
+     "guest"
+    ],
+    [
+     172.76,
+     175.0,
+     "host"
+    ],
+    [
+     183.1,
+     208.9,
+     "guest"
+    ],
+    [
+     211.46,
+     214.5,
+     "guest"
+    ]
+   ],
+   "endAt": {
+    "210.8": 211.2,
+    "175.0": 175.3,
+    "208.9": 209.06
+   },
+   "startAt": {
+    "211.46": 211.36
+   }
+  }
+ ],
+ "endCardV": 1290
 }

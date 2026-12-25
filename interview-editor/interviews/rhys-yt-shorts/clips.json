@@ -2,7 +2,6 @@
  "layout": "speaker",
  "maxPause": 0.6,
  "nameTag": "Rhys Cropper \u00b7 The Celtic Warrior",
- "endCard": "SUBSCRIBE \ud83d\udd14\\NLIKE + SHARE",
  "green": [
   "LOVE",
   "BOXING",
@@ -208,6 +207,5 @@
     "211.46": 211.36
    }
   }
- ],
- "endCardV": 1290
+ ]
 }

@@ -523,7 +523,6 @@ Suggested: one a day, 12pm, 3–7 Jan.
 "I was in hospital for six months." Rhys Cropper, The Celtic Warrior, on hitting his lowest point with his mental health, and how the hospital gym brought him back to boxing.
 
 Full episode: Ringside Real Talk EP 10 (Related video above).
-Send this to someone who's going through it right now.
 
 #shorts #boxing #mentalhealth #mhrconnects #RingsideRealTalk
 
@@ -533,7 +532,6 @@ Send this to someone who's going through it right now.
 Bigger, smaller, taller, shorter. Rhys Cropper will fight anyone. Where The Celtic Warrior name really comes from, and his rule: no matter what gets you down, you get back up.
 
 Full episode: Ringside Real Talk EP 10 (Related video above).
-Send this to the friend who never gives up.
 
 #shorts #boxing #boxer #mhrconnects #RingsideRealTalk
 
@@ -543,7 +541,6 @@ Send this to the friend who never gives up.
 "The hardest step is the thinking. The easiest is one step into that gym." Rhys Cropper's advice to anyone scared to start: nobody's perfect, it's always learning.
 
 Full episode: Ringside Real Talk EP 10 (Related video above).
-Send this to someone who keeps saying they'll start the gym.
 
 #shorts #boxing #gym #motivation #mhrconnects
 
@@ -553,7 +550,6 @@ Send this to someone who keeps saying they'll start the gym.
 The biggest lesson boxing taught Rhys Cropper: respect, discipline, routine, and don't follow anybody.
 
 Full episode: Ringside Real Talk EP 10 (Related video above).
-Send this to someone who needs to hear it.
 
 #shorts #boxing #discipline #mindset #mhrconnects
 
@@ -563,6 +559,5 @@ Send this to someone who needs to hear it.
 Rhys Cropper lost his Gorilla Promotions debut to a ref stoppage. Now he's training twice a day, three times on Sundays, and wants back on the 29th of January.
 
 Full episode: Ringside Real Talk EP 10 (Related video above).
-Send this to someone who just took an L.
 
 #shorts #boxing #comeback #mhrconnects #RingsideRealTalk

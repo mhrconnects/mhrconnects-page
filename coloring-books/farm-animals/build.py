@@ -237,7 +237,7 @@ def butterfly():
     b+=p('M425 440C470 440 480 520 475 620C470 740 450 820 425 840C400 820 380 740 375 620C370 520 380 440 425 440Z','#8a6bbf')+p('M375 580Q425 610 475 580M376 660Q425 690 474 660M385 740Q425 765 465 740')
     b+=el(425,360,100,100,'#f7d9b8')+smile(395,30)
     return b+eyes(42,350,18)
-def ladybug():
+def ladybird():
     b=mir(p('M230 520L130 470M215 640L105 640M245 755L150 820'))
     b+=mir(p('M370 195C360 140 325 110 290 110')+el(272,110,22,22,'#5b4a42'))
     sh=circ(425,610,245,265)
@@ -316,8 +316,8 @@ extra={'COW':lambda:cloud(75,140,.8)+cloud(650,125,.8)+flower(120,745)+flower(74
  'RABBIT':lambda:SUNCLOUD()+flower(110,755,.9),'CAT':lambda:sky2()+flower(110,755,.9),'DONKEY':lambda:sky2()+flower(110,755,.9),
  'SNAIL':lambda:sun(160,190)+cloud(350,200,.9),'TURTLE':lambda:sun(160,190)+cloud(420,200),'FOX':lambda:flower(110,755,.9),
  'SQUIRREL':lambda:sky2()+flower(110,755,.9),'CATERPILLAR':lambda:sun(680,190)+cloud(500,420,.8),
- 'LLAMA':lambda:SUNCLOUD()+fl(),'GOAT':lambda:fl(),'DEER':lambda:fl(),'MOUSE':lambda:flower(110,755,.9),'LADYBUG':lambda:cloud(60,250,.8)+cloud(665,250,.8)}
-art=[(d.__name__.upper(),d) for d in (cow,pig,sheep,chick,duck,horse,cat,dog,rabbit,goat,hen,rooster,donkey,mouse,goose,turkey,llama,frog,bee,ladybug,butterfly,snail,caterpillar,owl,hedgehog,squirrel,fox,deer,turtle,fish)]
+ 'LLAMA':lambda:SUNCLOUD()+fl(),'GOAT':lambda:fl(),'DEER':lambda:fl(),'MOUSE':lambda:flower(110,755,.9),'LADYBIRD':lambda:cloud(60,250,.8)+cloud(665,250,.8)}
+art=[(d.__name__.upper(),d) for d in (cow,pig,sheep,chick,duck,horse,cat,dog,rabbit,goat,hen,rooster,donkey,mouse,goose,turkey,llama,frog,bee,ladybird,butterfly,snail,caterpillar,owl,hedgehog,squirrel,fox,deer,turtle,fish)]
 font=base64.b64encode(open('fredoka-700.woff2','rb').read()).decode()
 def css(w,h): return f'''<meta charset="utf-8"><style>@font-face{{font-family:F;src:url(data:font/woff2;base64,{font})}}@page{{size:{w}in {h}in;margin:0}}*{{margin:0}}svg{{display:block;width:{w}in;height:{h}in;break-after:page}}svg:last-child{{break-after:auto}}text{{font-family:F;font-weight:700;text-anchor:middle}}</style>'''
 G='<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'
@@ -327,10 +327,10 @@ def word(n):
     return f'<text x="425" y="1030" font-size="{s:.0f}" letter-spacing="14" fill="#fff" stroke-width="14" paint-order="stroke">{n}</text>'
 def plain(y,s,t): return f'<text x="425" y="{y}" font-size="{s}" fill="#111" stroke="none">{t}</text>'
 out=css(8.5,11)
-out+=svg(G+plain(170,70,'My First')+plain(275,96,'Farm Animals')+plain(350,56,'&amp; Friends Coloring Book')
- +f'<g transform="translate(170 370) scale(.6)">{chick()}</g>'+plain(985,44,'This book belongs to')+p('M150 1050H700')+'</g>')+svg(plain(560,24,'Best with crayons and colored pencils.')+plain(600,24,'If you use markers, slip a sheet of paper behind the page.'))
+out+=svg(G+plain(170,70,'My First')+plain(275,96,'Farm Animals')+plain(350,56,'&amp; Friends Colouring Book')
+ +f'<g transform="translate(170 370) scale(.6)">{chick()}</g>'+plain(985,44,'This book belongs to')+p('M150 1050H700')+'</g>')+svg(plain(560,24,'Best with crayons and coloured pencils.')+plain(600,24,'If you use markers, slip a sheet of paper behind the page.'))
 for n,d in art: out+=svg(G+extra.get(n,lambda:'')()+d()+word(n)+'</g>')+svg('')   # blank back stops bleed-through
-out+=svg(G+plain(190,96,'Great job!')+plain(265,46,'You colored all 30 animals')+f'<g transform="translate(70 300) scale(.38)">{cow()}</g><g transform="translate(425 300) scale(.38)">{pig()}</g><g transform="translate(70 610) scale(.38)">{dog()}</g><g transform="translate(425 610) scale(.38)">{cat()}</g>'+plain(990,40,'My favorite was')+p('M200 1050H650')+'</g>')+svg('')
+out+=svg(G+plain(190,96,'Great job!')+plain(265,46,'You coloured all 30 animals')+f'<g transform="translate(70 300) scale(.38)">{cow()}</g><g transform="translate(425 300) scale(.38)">{pig()}</g><g transform="translate(70 610) scale(.38)">{dog()}</g><g transform="translate(425 610) scale(.38)">{cat()}</g>'+plain(990,40,'My favourite was')+p('M200 1050H650')+'</g>')+svg('')
 PAGES=2+2*len(art)+2
 open('interior.html','w').write(out)
 COLOR=True
@@ -345,7 +345,7 @@ c='<rect width="850" height="1100" fill="#8fd6f7"/>'
 c+=G+sun(775,72)+cloud(45,130,.8)+p('M-20 700Q220 560 450 660T870 620V1120H-20Z','#a5dc74')+p('M-20 880Q300 780 870 870V1120H-20Z','#7fc852')
 c+=put(nog(sheep),10,395,.46)+put(nog(pig),445,400,.46)+put(nog(cow),165,425,.62)+put(nog(chick),25,735,.29)+put(nog(chick),580,735,.29)+'</g>'
 t=lambda y,s,w,fill:f'<text x="425" y="{y}" font-size="{s}" fill="{fill}" stroke="#16324a" stroke-width="{w}" stroke-linejoin="round" paint-order="stroke">'
-c+=t(175,82,20,'#fff')+'My First</text>'+t(290,118,26,'#ffd84d')+'Farm Animals</text>'+t(375,56,18,'#fff')+'&amp; Friends Coloring Book</text>'
+c+=t(175,82,20,'#fff')+'My First</text>'+t(290,118,26,'#ffd84d')+'Farm Animals</text>'+t(375,56,18,'#fff')+'&amp; Friends Colouring Book</text>'
 c+='<rect x="150" y="1000" width="550" height="62" rx="31" fill="#16324a"/><text x="425" y="1043" font-size="34" fill="#fff">30 big, easy pictures • Ages 2–5</text>'
 open('front.html','w').write(css(8.5,11)+svg(c))
 # KDP wraparound: back + spine + front, 0.125in bleed. Units are 1/100 inch.
@@ -353,7 +353,7 @@ SP=PAGES*0.2252; W=12.5*2+1700+SP; H=1125
 fx=12.5+850+SP
 hills='<rect width="100%" height="1125" fill="#8fd6f7"/>'+G+p(f'M-20 780Q{fx/2} 600 {fx+20} 712V1200H-20Z','#a5dc74')+p(f'M-20 900Q{fx/2} 800 {fx+20} 897V1200H-20Z','#7fc852')+'</g>'
 back=f'<g transform="translate(12.5 12.5)">'+t(140,64,18,'#ffd84d')+'Big shapes. Bold lines.</text>'+t(215,64,18,'#fff')+'Little hands welcome!</text>'
-for y,x in ((300,'30 friendly animals, from cow to caterpillar'),(348,'One big picture at a time'),(396,'Animal names to read and color'),(444,'Blank backs to help with bleed-through')): back+=f'<text x="425" y="{y}" font-size="31" fill="#16324a">{x}</text>'
+for y,x in ((300,'30 friendly animals, from cow to caterpillar'),(348,'One big picture at a time'),(396,'Animal names to read and colour'),(444,'Blank backs to help with bleed-through')): back+=f'<text x="425" y="{y}" font-size="31" fill="#16324a">{x}</text>'
 back+=G+put(nog(dog),60,500,.42)+put(nog(rabbit),425,500,.42)+put(nog(frog),265,800,.27)+'</g><rect x="610" y="945" width="215" height="130" fill="#fff"/></g>'
 front=f'<svg x="{fx}" y="0" width="{850+12.5}" height="1125" viewBox="0 -12.5 862.5 1125">{c.replace('<rect width="850" height="1100"','<rect width="0" height="0"',1)}</svg>'
 open('cover.html','w').write(css(round(W/100,4),H/100).replace('svg{','body>svg{').replace('svg:last','body>svg:last')+f'<body><svg viewBox="0 0 {W} {H}">{hills}{back}{front}</svg>')
